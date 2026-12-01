@@ -6,13 +6,14 @@
     "max_dwell_seconds": 24,
     "max_words_per_screen": 60,
     "consecutive_repeat": false,
-    "loop_target_seconds": 300,
+    "loop_target_seconds": 480,
     "audio_allowed": false,
     "group_rotation": [
       "making",
       "conversation",
       "theatre"
-    ]
+    ],
+    "_loop_note": "Raised 300 -> 480 on 27 Nov 2026: the set-build feature, rehearsal, Casper and the six drinks cards roughly double the post-show content. The bar stays open well beyond eight minutes."
   },
   "items": [
     {
@@ -21,6 +22,196 @@
       "template": "thank-you",
       "trigger": "start",
       "dwell_seconds": 15
+    },
+    {
+      "kind": "anchor",
+      "id": "company-1",
+      "template": "photo-set",
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "The cast of Shakespeare in Love",
+        "footline": "Dress-rehearsal photographs by Chris Firth",
+        "photos": [
+          {
+            "source": "assets/photos/dress-01.jpg",
+            "alt": "Viola on the balcony, Will below in green light"
+          },
+          {
+            "source": "assets/photos/dress-02.jpg",
+            "alt": "Viola, Henslowe and Wessex in a golden-lit scene"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs, sent to David 30 Nov 2026 (WeTransfer 'showpics'). Pairs in photo-set rows (about 2.5x larger than cast-gallery frames). dress-08 (IMG_1288) and Will.jpg (near-duplicate of Will2) left out.",
+      "every_n": 5
+    },
+    {
+      "kind": "anchor",
+      "id": "company-2",
+      "template": "photo-set",
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "The cast of Shakespeare in Love",
+        "footline": "Dress-rehearsal photographs by Chris Firth",
+        "photos": [
+          {
+            "source": "assets/photos/dress-03.jpg",
+            "alt": "Queen Elizabeth seated in her ruff, courtiers around her"
+          },
+          {
+            "source": "assets/photos/dress-04.jpg",
+            "alt": "Casper the chihuahua begging for a treat from a kneeling actor"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs, sent to David 30 Nov 2026 (WeTransfer 'showpics'). Pairs in photo-set rows (about 2.5x larger than cast-gallery frames). dress-08 (IMG_1288) and Will.jpg (near-duplicate of Will2) left out.",
+      "every_n": 5
+    },
+    {
+      "kind": "wildcard",
+      "id": "company-3",
+      "template": "photo-set",
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "The cast of Shakespeare in Love",
+        "footline": "Dress-rehearsal photographs by Chris Firth",
+        "photos": [
+          {
+            "source": "assets/photos/dress-05.jpg",
+            "alt": "The company drinking in the tavern"
+          },
+          {
+            "source": "assets/photos/dress-06.jpg",
+            "alt": "Viola and the Nurse in pink light"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs, sent to David 30 Nov 2026 (WeTransfer 'showpics'). Pairs in photo-set rows (about 2.5x larger than cast-gallery frames). dress-08 (IMG_1288) and Will.jpg (near-duplicate of Will2) left out.",
+      "tag": "making",
+      "weight": 1
+    },
+    {
+      "kind": "wildcard",
+      "id": "company-4",
+      "template": "photo-set",
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "The cast of Shakespeare in Love",
+        "footline": "Dress-rehearsal photographs by Chris Firth",
+        "photos": [
+          {
+            "source": "assets/photos/dress-07.jpg",
+            "alt": "Three players seated, one gesturing"
+          },
+          {
+            "source": "assets/photos/dress-09.jpg",
+            "alt": "Viola in a nightgown, Will close behind her"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs, sent to David 30 Nov 2026 (WeTransfer 'showpics'). Pairs in photo-set rows (about 2.5x larger than cast-gallery frames). dress-08 (IMG_1288) and Will.jpg (near-duplicate of Will2) left out.",
+      "tag": "making",
+      "weight": 1
+    },
+    {
+      "kind": "wildcard",
+      "id": "company-5",
+      "template": "photo-set",
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "The cast of Shakespeare in Love",
+        "footline": "Dress-rehearsal photographs by Chris Firth",
+        "photos": [
+          {
+            "source": "assets/photos/dress-10.jpg",
+            "alt": "The tavern, tankards raised"
+          },
+          {
+            "source": "assets/photos/dress-11.jpg",
+            "alt": "Two players high-fiving in the tavern"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs, sent to David 30 Nov 2026 (WeTransfer 'showpics'). Pairs in photo-set rows (about 2.5x larger than cast-gallery frames). dress-08 (IMG_1288) and Will.jpg (near-duplicate of Will2) left out.",
+      "tag": "making",
+      "weight": 1
+    },
+    {
+      "kind": "wildcard",
+      "id": "company-6",
+      "template": "photo-set",
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "The cast of Shakespeare in Love",
+        "footline": "Dress-rehearsal photographs by Chris Firth",
+        "photos": [
+          {
+            "source": "assets/photos/dress-12.jpg",
+            "alt": "Queen Elizabeth standing with her court"
+          },
+          {
+            "source": "assets/photos/dress-13.jpg",
+            "alt": "Viola and the Nurse smiling"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs, sent to David 30 Nov 2026 (WeTransfer 'showpics'). Pairs in photo-set rows (about 2.5x larger than cast-gallery frames). dress-08 (IMG_1288) and Will.jpg (near-duplicate of Will2) left out.",
+      "tag": "making",
+      "weight": 1
+    },
+    {
+      "kind": "wildcard",
+      "id": "company-7",
+      "template": "photo-set",
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "The cast of Shakespeare in Love",
+        "footline": "Dress-rehearsal photographs by Chris Firth",
+        "photos": [
+          {
+            "source": "assets/photos/dress-14.jpg",
+            "alt": "The company gathered on stage"
+          },
+          {
+            "source": "assets/photos/dress-15.jpg",
+            "alt": "A player on a swing, the company watching"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs, sent to David 30 Nov 2026 (WeTransfer 'showpics'). Pairs in photo-set rows (about 2.5x larger than cast-gallery frames). dress-08 (IMG_1288) and Will.jpg (near-duplicate of Will2) left out.",
+      "tag": "making",
+      "weight": 1
+    },
+    {
+      "kind": "wildcard",
+      "id": "company-8",
+      "template": "photo-set",
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "The cast of Shakespeare in Love",
+        "footline": "Dress-rehearsal photographs by Chris Firth",
+        "photos": [
+          {
+            "source": "assets/photos/dress-16.jpg",
+            "alt": "Viola disguised beside a man in a great ruff"
+          },
+          {
+            "source": "assets/photos/dress-17.jpg",
+            "alt": "Players in doublets watching, one in a red-lit hat"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs, sent to David 30 Nov 2026 (WeTransfer 'showpics'). Pairs in photo-set rows (about 2.5x larger than cast-gallery frames). dress-08 (IMG_1288) and Will.jpg (near-duplicate of Will2) left out.",
+      "tag": "making",
+      "weight": 1
     },
     {
       "kind": "anchor",
@@ -33,38 +224,256 @@
     },
     {
       "kind": "wildcard",
-      "id": "set-build",
-      "template": "story-montage",
+      "id": "will-hero",
+      "template": "photo-set",
       "tag": "making",
       "weight": 2,
-      "dwell_seconds": 21,
-      "review_status": "draft",
-      "draft_owner": "the set-build team",
-      "draft_label": "photographs to come from the set-build team",
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "Will Shakespeare",
+        "footline": "Ted McGowan <span class=\"sep\">&#8226;</span> photograph by Chris Firth",
+        "align": "centre",
+        "photos": [
+          {
+            "source": "assets/photos/dress-will.jpg",
+            "alt": "Will Shakespeare at his desk, quill in hand, mid-speech"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs, sent to David 30 Nov 2026 (WeTransfer 'showpics')."
+    },
+    {
+      "kind": "wildcard",
+      "id": "set-build-flat",
+      "template": "photo-set",
+      "tag": "making",
+      "weight": 2,
+      "dwell_seconds": 15,
       "content": {
         "eyebrow": "Behind the scenes",
         "headline": "Building the set",
-        "body": "Photographs from the set-building team to come.",
-        "frames": [
+        "footline": "It all starts as flat sheets and timber",
+        "photos": [
           {
-            "source": "assets/placeholders/set-build-1.svg",
-            "caption": "To come",
-            "alt": "Placeholder for a set-building photograph"
+            "source": "assets/set-build/flat-marking.jpg",
+            "alt": "A set builder marking out a large sheet on the workbench"
           },
           {
-            "source": "assets/placeholders/set-build-2.svg",
-            "caption": "To come",
-            "alt": "Placeholder for a set-building photograph"
+            "source": "assets/set-build/flat-cutting.jpg",
+            "alt": "A set builder cutting timber on trestles"
           },
           {
-            "source": "assets/placeholders/set-build-3.svg",
-            "caption": "Finished",
-            "alt": "Placeholder for a photograph of the finished set"
+            "source": "assets/set-build/flat-panel.jpg",
+            "alt": "A long curved panel laid out on the stage floor"
+          }
+        ]
+      },
+      "_source": "Simon Sharpe's set-build photographs (WhatsApp, 7-23 Oct 2026), supplied by David Chapman 27 Nov 2026 with permission for the screen and preview.",
+      "_layout_note": "photo-set row rather than story-montage (27 Nov): the montage's small frames undersold the set build; the row shows each photo about twice as large."
+    },
+    {
+      "kind": "wildcard",
+      "id": "set-build-boat",
+      "template": "photo-set",
+      "tag": "making",
+      "weight": 2,
+      "dwell_seconds": 15,
+      "content": {
+        "eyebrow": "Behind the scenes",
+        "headline": "Building the boat",
+        "footline": "From flat sheets to a boat you can sit in",
+        "photos": [
+          {
+            "source": "assets/set-build/boat-hull.jpg",
+            "alt": "Two set builders with the bare hull of the boat on stage"
+          },
+          {
+            "source": "assets/set-build/boat-aboard.jpg",
+            "alt": "A set builder sitting in the unpainted boat holding an oar"
+          },
+          {
+            "source": "assets/set-build/boat-painted.jpg",
+            "alt": "The finished boat, painted dark wood"
+          }
+        ]
+      },
+      "_source": "Simon Sharpe's set-build photographs (WhatsApp, 7-23 Oct 2026), supplied by David Chapman 27 Nov 2026 with permission for the screen and preview.",
+      "_layout_note": "photo-set row rather than story-montage (27 Nov): the montage's small frames undersold the set build; the row shows each photo about twice as large."
+    },
+    {
+      "kind": "wildcard",
+      "id": "set-build-circle",
+      "template": "photo-set",
+      "tag": "making",
+      "weight": 1,
+      "dwell_seconds": 15,
+      "review_status": "draft",
+      "draft_owner": "David",
+      "draft_label": "what the platform becomes - to confirm at rehearsal",
+      "content": {
+        "eyebrow": "Behind the scenes",
+        "headline": "Going round in circles",
+        "footline": "A round platform on castors - what does it become?",
+        "photos": [
+          {
+            "source": "assets/set-build/circle-castors.jpg",
+            "alt": "A set builder fixing a large round plywood platform on castors"
+          },
+          {
+            "source": "assets/set-build/circle-routing.jpg",
+            "alt": "A router cutting a curve in a plywood sheet"
+          },
+          {
+            "source": "assets/set-build/circle-fixing.jpg",
+            "alt": "A set builder screwing down the round platform"
+          }
+        ]
+      },
+      "_note": "Draft until David confirms at rehearsal what the round platform is (a bed at least once). Body is deliberately non-committal.",
+      "_layout_note": "photo-set row rather than story-montage (27 Nov): the montage's small frames undersold the set build; the row shows each photo about twice as large."
+    },
+    {
+      "kind": "wildcard",
+      "id": "set-build-team",
+      "template": "photo-set",
+      "tag": "making",
+      "weight": 1,
+      "dwell_seconds": 15,
+      "content": {
+        "eyebrow": "Behind the scenes",
+        "headline": "The set-building team",
+        "footline": "Led by Mandy Sutton and Leo Hernon",
+        "photos": [
+          {
+            "source": "assets/set-build/team-1.jpg",
+            "alt": "A smiling set builder on stage beside the scaffold"
+          },
+          {
+            "source": "assets/set-build/team-2.jpg",
+            "alt": "Three set builders in the workshop"
+          },
+          {
+            "source": "assets/set-build/team-3.jpg",
+            "alt": "Set builders sitting in the boat during a break"
+          }
+        ]
+      },
+      "_source": "Simon Sharpe's set-build photographs (WhatsApp, 7-23 Oct 2026), supplied by David Chapman 27 Nov 2026 with permission for the screen and preview."
+    },
+    {
+      "kind": "wildcard",
+      "id": "set-build-credits",
+      "template": "did-you-know-criterion",
+      "tag": "making",
+      "weight": 1,
+      "dwell_seconds": 15,
+      "content": {
+        "eyebrow": "Built by",
+        "headline": "The set-building team",
+        "body": "Jane Doran, Hannah Burns, Hilary Folkes, Keith Williams, Simon Sharpe, James Skerrett, Leo Hernon, Chris Hernon, Mark Ward, Frances Dixon, Mike Waterson, Rowan Hotham-Gough",
+        "footline": "Designed by Simon Sharpe <span class=\"sep\">&#8226;</span> led by Mandy Sutton and Leo Hernon"
+      },
+      "_source": "Production Information Sheet (SiL), supplied by David 27 Nov 2026. Corrected two typos in the sheet: 'Keith WIlliams', 'SImon Sharpe'. 25 words, under the 30-word ceiling. 28 Nov: designer changed from Hugh Sorrill (the director) to Simon Sharpe on David's word - to confirm at rehearsal."
+    },
+    {
+      "kind": "wildcard",
+      "id": "strike-timelapse",
+      "template": "photo-set",
+      "tag": "making",
+      "weight": 1,
+      "dwell_seconds": 12,
+      "content": {
+        "eyebrow": "And when it's over",
+        "headline": "Every set comes down",
+        "footline": "Springboard 2026's set, sped up about five times",
+        "photos": [
+          {
+            "video": "videos/springboard-strike-timelapse.webm",
+            "poster": "videos/springboard-strike-timelapse.jpg",
+            "alt": "Time-lapse of volunteers striking the Springboard 2026 set"
           }
         ],
-        "footline": "Set built by the Criterion set-building team"
+        "align": "centre"
       },
-      "_note": "R7 slot, one card for now; grows to a 4-6 card sequence when the team's photographs arrive (count, credits owed)."
+      "_source": "time-lapse.mp4 supplied by David 27 Nov 2026 (Springboard 2026 strike). Cropped to the 4:3 picture, timestamp removed, 58 s sped up 4.8x to 12 s, VP9, no audio, 2.1 MB. Strike date from the Production Information Sheet.",
+      "_dwell_note": "12 s = the clip's length (12.17 s), so it plays once and moves on instead of restarting briefly (1 Dec)."
+    },
+    {
+      "kind": "wildcard",
+      "id": "rehearsal-1",
+      "template": "photo-set",
+      "tag": "making",
+      "weight": 1,
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "In rehearsal",
+        "headline": "Finding the play",
+        "footline": "Early rehearsals",
+        "photos": [
+          {
+            "source": "assets/photos/rehearsal-01.jpg",
+            "alt": "Two actors in rehearsal, one holding a tankard"
+          },
+          {
+            "source": "assets/photos/rehearsal-02.jpg",
+            "alt": "An actor delivering a line in rehearsal"
+          },
+          {
+            "source": "assets/photos/rehearsal-03.jpg",
+            "alt": "An actor seated in a carved chair in rehearsal"
+          },
+          {
+            "source": "assets/photos/rehearsal-04.jpg",
+            "alt": "Two actors sitting together in rehearsal"
+          }
+        ]
+      },
+      "_source": "IMG_3413-3416, supplied by David 27 Nov 2026 with permission."
+    },
+    {
+      "kind": "wildcard",
+      "id": "rehearsal-2",
+      "template": "photo-set",
+      "tag": "making",
+      "weight": 1,
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "In rehearsal",
+        "headline": "Finding the play",
+        "body": "The company at work, weeks before the costumes and lights arrive.",
+        "footline": "Early rehearsals",
+        "photos": [
+          {
+            "source": "assets/photos/rehearsal-05.jpg",
+            "alt": "An actor standing centre stage while the company watches"
+          }
+        ]
+      },
+      "_source": "IMG_3417, supplied by David 27 Nov 2026 with permission. Single portrait so the card can carry a line of copy; the two-portrait layout squeezed its text column (seen 27 Nov)."
+    },
+    {
+      "kind": "wildcard",
+      "id": "star-of-the-show-postshow",
+      "template": "photo-set",
+      "tag": "making",
+      "weight": 2,
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Star of the show",
+        "headline": "Casper as Spot",
+        "body": "Every company needs a crowd-pleaser. Ours has four legs, works for treats and never misses a cue.",
+        "footline": "Casper appears with thanks to Paige Jacobs",
+        "photos": [
+          {
+            "source": "assets/photos/casper.jpg",
+            "alt": "Casper the chihuahua leaping up in rehearsal",
+            "focus": "50% 40%"
+          }
+        ],
+        "flourish": "stars"
+      },
+      "_source": "IMG_3418, supplied by David 27 Nov 2026. Casper's owner is Paige Jacobs (also in the cast). Wording is Claude's draft for David."
     },
     {
       "kind": "wildcard",
@@ -184,6 +593,176 @@
     },
     {
       "kind": "wildcard",
+      "id": "drinks-wine-postshow",
+      "template": "photo-set",
+      "sales_intent": true,
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 12,
+      "content": {
+        "eyebrow": "At the bar",
+        "headline": "Wines and Prosecco",
+        "footline": "Red, white, ros\u00e9 and Prosecco",
+        "photos": [
+          {
+            "source": "assets/bar/drinks-wine-white-trio.jpg",
+            "alt": "White wines"
+          },
+          {
+            "source": "assets/bar/drinks-wine-red-trio.jpg",
+            "alt": "Red wines"
+          },
+          {
+            "source": "assets/bar/drinks-wine-prosecco.jpg",
+            "alt": "Ros\u00e9 and Prosecco"
+          }
+        ]
+      },
+      "_source": "Dave C's bar photographs and wording (Stock_pics.docx), supplied by David Chapman 27 Nov 2026."
+    },
+    {
+      "kind": "wildcard",
+      "id": "drinks-optics-postshow",
+      "template": "photo-set",
+      "sales_intent": true,
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 12,
+      "content": {
+        "eyebrow": "At the bar",
+        "headline": "On optic",
+        "footline": "Rums, whiskies, gins and brandy",
+        "photos": [
+          {
+            "source": "assets/bar/drinks-optics-left.jpg",
+            "alt": "Rums and whisky on optic"
+          },
+          {
+            "source": "assets/bar/drinks-optics-right.jpg",
+            "alt": "Gins and brandy on optic"
+          }
+        ]
+      },
+      "_source": "Dave C's bar photographs and wording (Stock_pics.docx), supplied by David Chapman 27 Nov 2026."
+    },
+    {
+      "kind": "wildcard",
+      "id": "drinks-spirits-postshow",
+      "template": "photo-set",
+      "sales_intent": true,
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 12,
+      "content": {
+        "eyebrow": "At the bar",
+        "headline": "Spirits and liqueurs",
+        "footline": "More on the bar",
+        "photos": [
+          {
+            "source": "assets/bar/drinks-liqueurs.jpg",
+            "alt": "Liqueurs"
+          },
+          {
+            "source": "assets/bar/drinks-spirits-whisky-gin.jpg",
+            "alt": "Whisky, gin and vodka"
+          },
+          {
+            "source": "assets/bar/drinks-spirits-amaretto.jpg",
+            "alt": "Amaretto, ginger wine and Cointreau"
+          }
+        ]
+      },
+      "_source": "Dave C's bar photographs and wording (Stock_pics.docx), supplied by David Chapman 27 Nov 2026."
+    },
+    {
+      "kind": "wildcard",
+      "id": "drinks-beer-postshow",
+      "template": "photo-set",
+      "sales_intent": true,
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 12,
+      "content": {
+        "eyebrow": "At the bar",
+        "headline": "Lagers, stouts and ciders",
+        "footline": "Including low- and no-alcohol",
+        "photos": [
+          {
+            "source": "assets/bar/drinks-beer-lager-stout.jpg",
+            "alt": "Bottled lagers and stout"
+          },
+          {
+            "source": "assets/bar/drinks-cider-ginger.jpg",
+            "alt": "Cider and ginger beer"
+          },
+          {
+            "source": "assets/bar/drinks-beer-low-no.jpg",
+            "alt": "Low- and no-alcohol beers"
+          }
+        ]
+      },
+      "_source": "Dave C's bar photographs and wording (Stock_pics.docx), supplied by David Chapman 27 Nov 2026."
+    },
+    {
+      "kind": "wildcard",
+      "id": "drinks-fruit-postshow",
+      "template": "photo-set",
+      "sales_intent": true,
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 12,
+      "content": {
+        "eyebrow": "At the bar",
+        "headline": "Premium fruit drinks",
+        "footline": "Including Folkington's and Fentimans",
+        "photos": [
+          {
+            "source": "assets/bar/drinks-fentimans.jpg",
+            "alt": "Fentimans"
+          },
+          {
+            "source": "assets/bar/drinks-folkingtons.jpg",
+            "alt": "Folkington's juices"
+          },
+          {
+            "source": "assets/bar/drinks-j2o.jpg",
+            "alt": "J2O"
+          }
+        ]
+      },
+      "_source": "Dave C's bar photographs and wording (Stock_pics.docx), supplied by David Chapman 27 Nov 2026."
+    },
+    {
+      "kind": "wildcard",
+      "id": "drinks-soft-postshow",
+      "template": "photo-set",
+      "sales_intent": true,
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 12,
+      "content": {
+        "eyebrow": "At the bar",
+        "headline": "Tonics and soft drinks",
+        "footline": "Fever-Tree tonic waters and fizzy soft drinks",
+        "photos": [
+          {
+            "source": "assets/bar/drinks-fever-tree.jpg",
+            "alt": "Fever-Tree tonic waters"
+          },
+          {
+            "source": "assets/bar/drinks-cans.jpg",
+            "alt": "Canned soft drinks"
+          },
+          {
+            "source": "assets/bar/drinks-schweppes.jpg",
+            "alt": "Mixers"
+          }
+        ]
+      },
+      "_source": "Dave C's bar photographs and wording (Stock_pics.docx), supplied by David Chapman 27 Nov 2026."
+    },
+    {
+      "kind": "wildcard",
       "id": "season-2027-postshow",
       "template": "date-list",
       "tag": "theatre",
@@ -264,63 +843,83 @@
     },
     {
       "kind": "wildcard",
-      "id": "archive-crime-punishment-1971",
-      "template": "archive-memory",
+      "id": "archive-mary-stuart-2022",
+      "template": "photo-set",
       "tag": "theatre",
       "weight": 1,
-      "source": "assets/archive/crime-and-punishment-1971.jpg",
-      "dwell_seconds": 12,
-      "_source": "Copied from the default pack (archive_memories.json) - the theatre's longer memory."
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "From the theatre archive",
+        "headline": "Mary Stuart, 2022",
+        "body": "Hugh Sorrill's Tudor court before this one. Leonie Slater was Mary; Ted McGowan was Mortimer.",
+        "footline": "Tonight: Viola and Will",
+        "photos": [
+          {
+            "source": "assets/archive/mary-stuart-2022.jpg",
+            "alt": "Production photograph from Mary Stuart, 2022"
+          }
+        ]
+      },
+      "_source": "Credits from https://criteriontheatre.co.uk/production/521 (checked 1 Dec 2026); photo 4219. Card does not identify anyone in the photo."
     },
     {
       "kind": "wildcard",
-      "id": "archive-single-spies-2012",
-      "template": "archive-memory",
+      "id": "archive-i-am-shakespeare-2018",
+      "template": "photo-set",
       "tag": "theatre",
       "weight": 1,
-      "source": "assets/archive/single-spies-2012.jpg",
-      "dwell_seconds": 12,
-      "_source": "Copied from the default pack (archive_memories.json) - the theatre's longer memory."
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "From the theatre archive",
+        "headline": "I Am Shakespeare, 2018",
+        "body": "Anne-marie Greene directed Mark Rylance's comedy about who really wrote Shakespeare's plays.",
+        "footline": "Tonight she plays the Queen",
+        "photos": [
+          {
+            "source": "assets/archive/i-am-shakespeare-2018.jpg",
+            "alt": "Production photograph from I Am Shakespeare, 2018"
+          }
+        ]
+      },
+      "_source": "Credits from https://criteriontheatre.co.uk/production/498 (checked 1 Dec 2026); photo 3778."
     },
     {
       "kind": "wildcard",
-      "id": "archive-funny-peculiar-1981",
+      "id": "archive-daisy-2006",
       "template": "archive-memory",
       "tag": "theatre",
       "weight": 1,
-      "source": "assets/archive/funny-peculiar-1981.jpg",
-      "dwell_seconds": 12,
-      "_source": "Copied from the default pack (archive_memories.json) - the theatre's longer memory."
+      "dwell_seconds": 14,
+      "review_status": "draft",
+      "draft_owner": "Pete Gillam",
+      "draft_label": "verbatim memory - David to ask Pete for a yes",
+      "content": {
+        "production": "Daisy Pulls It Off (2006)",
+        "quote": "This was my first production at the Criterion and my first anywhere.",
+        "author": "Pete Gillam",
+        "role": "Mr Thompson then; Wessex tonight",
+        "image_local": "assets/archive/daisy-pulls-it-off-2006.jpg"
+      },
+      "_source": "Pete Gillam's memory (archive lists him as Peter; David: 'Pete', 1 Dec), verbatim, from https://criteriontheatre.co.uk/archive/find/memory; role from production/368. Draft until Pete says yes (consent SOP: quotes need permission)."
     },
     {
       "kind": "wildcard",
-      "id": "archive-arsenic-1997",
+      "id": "archive-forbidden-planet-2005",
       "template": "archive-memory",
       "tag": "theatre",
       "weight": 1,
-      "source": "assets/archive/arsenic-and-old-lace-1997.jpg",
-      "dwell_seconds": 12,
-      "_source": "Copied from the default pack (archive_memories.json) - the theatre's longer memory."
-    },
-    {
-      "kind": "wildcard",
-      "id": "archive-babes-wood-1988",
-      "template": "archive-memory",
-      "tag": "theatre",
-      "weight": 1,
-      "source": "assets/archive/babes-in-the-wood-1988.jpg",
-      "dwell_seconds": 12,
-      "_source": "Copied from the default pack (archive_memories.json) - the theatre's longer memory."
-    },
-    {
-      "kind": "wildcard",
-      "id": "archive-guys-dolls-1973",
-      "template": "archive-memory",
-      "tag": "theatre",
-      "weight": 1,
-      "source": "assets/archive/guys-and-dolls-1973.jpg",
-      "dwell_seconds": 13,
-      "_source": "Copied from the default pack (archive_memories.json) - the theatre's longer memory."
+      "dwell_seconds": 14,
+      "review_status": "draft",
+      "draft_owner": "Anne-marie Greene",
+      "draft_label": "verbatim memory - David to ask Anne-marie for a yes",
+      "content": {
+        "production": "Return To The Forbidden Planet (2005)",
+        "quote": "Drying our sweaty costumes in the sun between matinee and evening.",
+        "author": "Anne-marie Greene",
+        "role": "Crew then; Queen Elizabeth I tonight",
+        "image_local": "assets/archive/forbidden-planet-2005.jpg"
+      },
+      "_source": "Part of Anne-marie Greene's memory, verbatim, from production/364 (Shakespeare's Tempest as a rock musical). Draft until she says yes."
     }
   ],
   "_phase_purpose": "Something to say about what they have just watched: the making revealed, the history as talking points, the archive; stay at the bar; come back (Appropriate, 2027); take part (volunteer)."

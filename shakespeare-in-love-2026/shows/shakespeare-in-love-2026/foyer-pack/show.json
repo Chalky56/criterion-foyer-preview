@@ -30,11 +30,95 @@
   "_tickets_note": "Not confirmed on sale on 11 October 2026; ticket prices not published. Leave false until a current tickets page shows them.",
   "cast": [
     {
-      "role": "Cast list",
-      "actor": "to come from Hugh"
+      "role": "Will Shakespeare",
+      "actor": "Ted McGowan"
+    },
+    {
+      "role": "Viola de Lesseps",
+      "actor": "Leonie Slater"
+    },
+    {
+      "role": "Henslowe",
+      "actor": "Dave Grove"
+    },
+    {
+      "role": "Marlowe",
+      "actor": "Robert Jones"
+    },
+    {
+      "role": "Wessex",
+      "actor": "Peter Gillam"
+    },
+    {
+      "role": "Nurse",
+      "actor": "Caroline Spencer"
+    },
+    {
+      "role": "Fennyman",
+      "actor": "Brian Goredema-Braid"
+    },
+    {
+      "role": "Queen Elizabeth I",
+      "actor": "Anne-marie Greene"
+    },
+    {
+      "role": "Burbage",
+      "actor": "James Hammond"
+    },
+    {
+      "role": "Sam",
+      "actor": "Dana McCutcheon"
+    },
+    {
+      "role": "Webster",
+      "actor": "Verity Gillam-Greene"
+    },
+    {
+      "role": "Alleyn",
+      "actor": "Mike Skinner"
+    },
+    {
+      "role": "Molly / Peter",
+      "actor": "Judi Garland"
+    },
+    {
+      "role": "Tilney / Robert de Lesseps",
+      "actor": "Martin Swain"
+    },
+    {
+      "role": "Ralph / Barman",
+      "actor": "Jonathan Wells"
+    },
+    {
+      "role": "Wabash / Kate / Nol",
+      "actor": "Lilian McGrath"
+    },
+    {
+      "role": "Frees / Robin",
+      "actor": "Nathan Holden"
+    },
+    {
+      "role": "Adam / Boatman",
+      "actor": "Christine Ingall"
+    },
+    {
+      "role": "Lambert / Catling",
+      "actor": "Jak Lynch"
+    },
+    {
+      "role": "Various roles",
+      "actor": "Anne Bevan"
+    },
+    {
+      "role": "Various roles",
+      "actor": "Paige Jacobs"
+    },
+    {
+      "role": "Spot",
+      "actor": "Casper"
     }
   ],
-  "_cast_source": "PLACEHOLDER, owed by Hugh. The production page publishes no cast. Replace this single row with the cast in programme order.",
+  "_cast_source": "Production Information Sheet (SiL), supplied by David 27 Nov 2026. Programme order as on the sheet; doubled roles grouped by actor. 'Ted McGowan' corrected from the sheet's 'Mcgowan' by David, 28 Nov.",
   "credits": {
     "lines": [
       "Adapted for the stage by Lee Hall",

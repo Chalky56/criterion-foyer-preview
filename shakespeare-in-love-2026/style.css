@@ -1444,6 +1444,64 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
     opacity: 1;
   }
 }
+/* photo-set options (28 Nov 2026, SiL):
+   content.align = "centre" - centre a row that does not fill the card.
+   content.flourish = "stars" - "star turn": twinkling gold stars and a gold
+   glow pulsing round the photo. Still (not hidden) under reduced motion. */
+.nextgen-foyer .photo-set-row.photo-set-row--centre {
+  justify-content: center;
+}
+.nextgen-foyer .photo-set--star {
+  position: relative;
+}
+.nextgen-foyer .photo-set--star > :not(.star-turn) {
+  position: relative;
+  z-index: 1;
+}
+.nextgen-foyer .photo-set--star {
+  --star-turn-colour: #F2C66D;
+}
+.nextgen-foyer .photo-set--star .photo-set-frame {
+  box-shadow: 0 0 46px 8px color-mix(in srgb, var(--star-turn-colour) 38%, transparent);
+  animation: star-turn-glow 5s ease-in-out infinite;
+}
+.nextgen-foyer .star-turn {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.nextgen-foyer .star-turn-star {
+  position: absolute;
+  left: var(--st-left);
+  top: var(--st-top);
+  width: var(--st-size);
+  height: var(--st-size);
+  margin: calc(var(--st-size) / -2) 0 0 calc(var(--st-size) / -2);
+  fill: var(--star-turn-colour, #F2C66D);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--star-turn-colour, #F2C66D) 80%, transparent));
+  opacity: 0.85;
+  animation: star-turn-twinkle var(--st-dur, 3s) ease-in-out infinite;
+  animation-delay: var(--st-delay, 0s);
+}
+@keyframes star-turn-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.55) rotate(0deg); }
+  50%      { opacity: 1;    transform: scale(1.1) rotate(25deg); }
+}
+@keyframes star-turn-glow {
+  0%, 100% { box-shadow: 0 0 30px 4px color-mix(in srgb, var(--star-turn-colour) 25%, transparent); }
+  50%      { box-shadow: 0 0 64px 14px color-mix(in srgb, var(--star-turn-colour) 50%, transparent); }
+}
+.nextgen-foyer.motion-reduced .star-turn-star,
+.nextgen-foyer.motion-reduced .photo-set--star .photo-set-frame {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nextgen-foyer:not(.motion-full) .star-turn-star,
+  .nextgen-foyer:not(.motion-full) .photo-set--star .photo-set-frame {
+    animation: none !important;
+  }
+}
 /* Preview pause (#stage.motion-paused) needs nothing extra: the blanket
    animation-play-state rule freezes the fade and zoom wherever they are,
    and resume lets them finish - the same path C17 gave story frames. */

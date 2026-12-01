@@ -47,10 +47,19 @@
       "template": "cast",
       "every_n": 3,
       "dwell_seconds": 13,
-      "review_status": "draft",
-      "draft_owner": "Hugh",
-      "draft_label": "for Hugh's approval",
-      "_note": "Placeholder row until Hugh supplies the cast."
+      "_note": "Cast from the Production Information Sheet, 27 Nov 2026 (see show.json _cast_source).",
+      "limit": 11,
+      "offset": 0
+    },
+    {
+      "kind": "anchor",
+      "id": "cast-2",
+      "template": "cast",
+      "every_n": 3,
+      "dwell_seconds": 13,
+      "_note": "Second half of the cast (rows 12-22). Split because 22 rows overflow one card (seen 27 Nov); needs the cast limit/offset engine change on this branch.",
+      "limit": 11,
+      "offset": 11
     },
     {
       "kind": "anchor",
@@ -353,6 +362,111 @@
       "tag": "theatre",
       "weight": 1,
       "dwell_seconds": 11
+    },
+    {
+      "kind": "wildcard",
+      "id": "star-of-the-show-preshow",
+      "template": "photo-set",
+      "tag": "production",
+      "weight": 1,
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Star of the show",
+        "headline": "Casper as Spot",
+        "body": "Every company needs a crowd-pleaser. Ours has four legs, works for treats and never misses a cue.",
+        "footline": "Casper appears with thanks to Paige Jacobs",
+        "photos": [
+          {
+            "source": "assets/photos/casper.jpg",
+            "alt": "Casper the chihuahua leaping up in rehearsal",
+            "focus": "50% 40%"
+          }
+        ],
+        "flourish": "stars"
+      },
+      "_source": "IMG_3418, supplied by David 27 Nov 2026. Casper's owner is Paige Jacobs (also in the cast). Wording is Claude's draft for David."
+    },
+    {
+      "kind": "wildcard",
+      "id": "bar-composite",
+      "template": "photo-set",
+      "sales_intent": true,
+      "tag": "theatre",
+      "weight": 2,
+      "dwell_seconds": 13,
+      "content": {
+        "eyebrow": "At the bar",
+        "headline": "Something for everyone",
+        "footline": "Wines, spirits, beers and ciders, soft drinks",
+        "photos": [
+          {
+            "source": "assets/bar/drinks-wine-prosecco.jpg",
+            "alt": "Ros\u00e9 and Prosecco"
+          },
+          {
+            "source": "assets/bar/drinks-spirits-whisky-gin.jpg",
+            "alt": "Whisky, gin and vodka"
+          },
+          {
+            "source": "assets/bar/drinks-beer-lager-stout.jpg",
+            "alt": "Bottled lagers and stout"
+          },
+          {
+            "source": "assets/bar/drinks-fever-tree.jpg",
+            "alt": "Fever-Tree tonic waters"
+          }
+        ],
+        "align": "centre"
+      },
+      "_source": "Dave C's photographs; one of each kind on one card for pre-show (1 Dec)."
+    },
+    {
+      "kind": "wildcard",
+      "id": "company-preshow-1",
+      "template": "photo-set",
+      "tag": "production",
+      "weight": 1,
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "The cast of Shakespeare in Love",
+        "footline": "Dress-rehearsal photographs by Chris Firth",
+        "photos": [
+          {
+            "source": "assets/photos/dress-05.jpg",
+            "alt": "The company drinking in the tavern"
+          },
+          {
+            "source": "assets/photos/dress-11.jpg",
+            "alt": "Two players high-fiving in the tavern"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs. A taste for pre-show only - the big moments (balcony, the Queen) stay for post-show (1 Dec)."
+    },
+    {
+      "kind": "wildcard",
+      "id": "company-preshow-2",
+      "template": "photo-set",
+      "tag": "production",
+      "weight": 1,
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "The cast of Shakespeare in Love",
+        "footline": "Dress-rehearsal photographs by Chris Firth",
+        "photos": [
+          {
+            "source": "assets/photos/dress-06.jpg",
+            "alt": "Viola and the Nurse in pink light"
+          },
+          {
+            "source": "assets/photos/dress-07.jpg",
+            "alt": "Three players seated, one gesturing"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs. A taste for pre-show only - the big moments (balcony, the Queen) stay for post-show (1 Dec)."
     }
   ],
   "_show_info_note": "show-info is left out of the draft until S4 gives the running time (its 'not yet confirmed' fallback spills the card in IM Fell). Put it back as an every_n 3 anchor then.",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-10-11",
+  "generated": "2026-12-01",
   "sizes": {
     "assets/archive/arsenic-and-old-lace-1997.jpg": [
       269,
@@ -14,6 +14,14 @@
       270,
       400
     ],
+    "assets/archive/daisy-pulls-it-off-2006.jpg": [
+      1600,
+      1137
+    ],
+    "assets/archive/forbidden-planet-2005.jpg": [
+      1600,
+      1066
+    ],
     "assets/archive/funny-peculiar-1981.jpg": [
       273,
       400
@@ -21,6 +29,14 @@
     "assets/archive/guys-and-dolls-1973.jpg": [
       247,
       400
+    ],
+    "assets/archive/i-am-shakespeare-2018.jpg": [
+      1200,
+      1500
+    ],
+    "assets/archive/mary-stuart-2022.jpg": [
+      1200,
+      1500
     ],
     "assets/archive/single-spies-2012.jpg": [
       800,
@@ -49,6 +65,74 @@
     "assets/bar/dave-wine.jpg": [
       1399,
       903
+    ],
+    "assets/bar/drinks-beer-lager-stout.jpg": [
+      1265,
+      1294
+    ],
+    "assets/bar/drinks-beer-low-no.jpg": [
+      1295,
+      1280
+    ],
+    "assets/bar/drinks-cans.jpg": [
+      1219,
+      901
+    ],
+    "assets/bar/drinks-cider-ginger.jpg": [
+      850,
+      1301
+    ],
+    "assets/bar/drinks-fentimans.jpg": [
+      1021,
+      1031
+    ],
+    "assets/bar/drinks-fever-tree.jpg": [
+      1016,
+      1032
+    ],
+    "assets/bar/drinks-folkingtons.jpg": [
+      1374,
+      1032
+    ],
+    "assets/bar/drinks-j2o.jpg": [
+      973,
+      1039
+    ],
+    "assets/bar/drinks-liqueurs.jpg": [
+      888,
+      1400
+    ],
+    "assets/bar/drinks-optics-left.jpg": [
+      1400,
+      1146
+    ],
+    "assets/bar/drinks-optics-right.jpg": [
+      1400,
+      1106
+    ],
+    "assets/bar/drinks-schweppes.jpg": [
+      1115,
+      1051
+    ],
+    "assets/bar/drinks-spirits-amaretto.jpg": [
+      984,
+      1400
+    ],
+    "assets/bar/drinks-spirits-whisky-gin.jpg": [
+      1400,
+      1303
+    ],
+    "assets/bar/drinks-wine-prosecco.jpg": [
+      730,
+      1400
+    ],
+    "assets/bar/drinks-wine-red-trio.jpg": [
+      869,
+      1400
+    ],
+    "assets/bar/drinks-wine-white-trio.jpg": [
+      837,
+      1400
     ],
     "assets/bar/ice-cream-chocolate.jpg": [
       712,
@@ -82,6 +166,98 @@
       1400,
       933
     ],
+    "assets/photos/casper.jpg": [
+      961,
+      1200
+    ],
+    "assets/photos/dress-01.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-02.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-03.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-04.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-05.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-06.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-07.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-09.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-10.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-11.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-12.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-13.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-14.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-15.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-16.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-17.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/dress-will.jpg": [
+      1920,
+      1280
+    ],
+    "assets/photos/rehearsal-01.jpg": [
+      961,
+      1200
+    ],
+    "assets/photos/rehearsal-02.jpg": [
+      961,
+      1200
+    ],
+    "assets/photos/rehearsal-03.jpg": [
+      962,
+      1200
+    ],
+    "assets/photos/rehearsal-04.jpg": [
+      1121,
+      1400
+    ],
+    "assets/photos/rehearsal-05.jpg": [
+      961,
+      1200
+    ],
     "assets/posters/appropriate-2027.jpg": [
       600,
       600
@@ -89,6 +265,58 @@
     "assets/posters/shakespeare-in-love-2026.jpg": [
       600,
       600
+    ],
+    "assets/set-build/boat-aboard.jpg": [
+      1593,
+      1200
+    ],
+    "assets/set-build/boat-hull.jpg": [
+      1600,
+      1200
+    ],
+    "assets/set-build/boat-painted.jpg": [
+      1593,
+      1200
+    ],
+    "assets/set-build/circle-castors.jpg": [
+      1598,
+      1200
+    ],
+    "assets/set-build/circle-fixing.jpg": [
+      1593,
+      1200
+    ],
+    "assets/set-build/circle-routing.jpg": [
+      1598,
+      1200
+    ],
+    "assets/set-build/flat-cutting.jpg": [
+      1593,
+      1200
+    ],
+    "assets/set-build/flat-marking.jpg": [
+      1593,
+      1200
+    ],
+    "assets/set-build/flat-panel.jpg": [
+      1593,
+      1200
+    ],
+    "assets/set-build/team-1.jpg": [
+      1593,
+      1200
+    ],
+    "assets/set-build/team-2.jpg": [
+      1593,
+      1200
+    ],
+    "assets/set-build/team-3.jpg": [
+      1593,
+      1200
+    ],
+    "videos/springboard-strike-timelapse.jpg": [
+      1280,
+      950
     ]
   }
 }

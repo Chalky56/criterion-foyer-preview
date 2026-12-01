@@ -80,6 +80,64 @@
       "production_ref": "next_productions.json#appropriate-2027",
       "dwell_seconds": 12,
       "_note": "R14 interval anchor-weight."
+    },
+    {
+      "kind": "wildcard",
+      "id": "drinks-beer-interval",
+      "template": "photo-set",
+      "sales_intent": true,
+      "tag": "service",
+      "weight": 1,
+      "dwell_seconds": 12,
+      "content": {
+        "eyebrow": "At the bar",
+        "headline": "Lagers, stouts and ciders",
+        "footline": "Including low- and no-alcohol",
+        "photos": [
+          {
+            "source": "assets/bar/drinks-beer-lager-stout.jpg",
+            "alt": "Bottled lagers and stout"
+          },
+          {
+            "source": "assets/bar/drinks-cider-ginger.jpg",
+            "alt": "Cider and ginger beer"
+          },
+          {
+            "source": "assets/bar/drinks-beer-low-no.jpg",
+            "alt": "Low- and no-alcohol beers"
+          }
+        ]
+      },
+      "_source": "Dave C's bar photographs and wording (Stock_pics.docx), supplied by David Chapman 27 Nov 2026."
+    },
+    {
+      "kind": "wildcard",
+      "id": "drinks-soft-interval",
+      "template": "photo-set",
+      "sales_intent": true,
+      "tag": "service",
+      "weight": 1,
+      "dwell_seconds": 12,
+      "content": {
+        "eyebrow": "At the bar",
+        "headline": "Tonics and soft drinks",
+        "footline": "Fever-Tree tonic waters and fizzy soft drinks",
+        "photos": [
+          {
+            "source": "assets/bar/drinks-fever-tree.jpg",
+            "alt": "Fever-Tree tonic waters"
+          },
+          {
+            "source": "assets/bar/drinks-cans.jpg",
+            "alt": "Canned soft drinks"
+          },
+          {
+            "source": "assets/bar/drinks-schweppes.jpg",
+            "alt": "Mixers"
+          }
+        ]
+      },
+      "_source": "Dave C's bar photographs and wording (Stock_pics.docx), supplied by David Chapman 27 Nov 2026."
     }
   ],
   "_phase_purpose": "Twenty minutes and one decision: what is served, and when to be back. Underdog's interval, unchanged in shape."

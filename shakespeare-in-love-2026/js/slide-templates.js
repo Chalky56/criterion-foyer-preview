@@ -1554,6 +1554,26 @@ export function photoSetPlan(photos, sizes) {
   return plan;
 }
 
+// "Star turn" flourish for photo-set (SiL Casper card, 28 Nov 2026):
+// content.flourish = "stars" adds a few hand-placed four-point stars that
+// twinkle round the photo, and a gold glow that pulses round it. Positions are fixed
+// (not random) so the card looks the same every night; stars stay clear
+// of the text column. Reduced motion shows them still.
+const STAR_TURN_STARS = [
+  // left%, top%, size px, delay s, duration s
+  [53, 12, 64, 0.0, 3.2], [94, 16, 42, 1.1, 2.6], [56, 82, 48, 0.6, 3.6],
+  [96, 66, 70, 1.8, 3.0], [50, 46, 30, 2.4, 2.8], [90, 93, 34, 0.9, 3.4],
+  [73, 3, 36, 2.0, 2.9], [8, 14, 38, 1.4, 3.3], [42, 88, 28, 0.3, 2.7],
+  [27, 9, 24, 1.6, 3.1], [99, 40, 28, 0.4, 2.5],
+];
+function starTurnOverlay() {
+  const path = "M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z";
+  const stars = STAR_TURN_STARS.map(([left, top, size, delay, dur], i) =>
+    `<svg class="star-turn-star" viewBox="0 0 24 24" style="--st-left:${left}%;--st-top:${top}%;--st-size:${size}px;--st-delay:${delay}s;--st-dur:${dur}s;" data-star="${i}"><path d="${path}"/></svg>`
+  );
+  return `<div class="star-turn" aria-hidden="true">${stars.join("")}</div>`;
+}
+
 function photoSetTemplate(item, ctx) {
   const content = item.content || {};
   const id = item.id || item.tag || "photo-set";
@@ -1583,6 +1603,12 @@ function photoSetTemplate(item, ctx) {
   const headline = content.headline || titleFromAsset(plan.photos[0].key);
   const body = plan.layout === "one-portrait" ? content.body || "" : "";
   const footline = content.footline || "";
+  const starTurn = content.flourish === "stars";
+  const flourish = starTurn ? starTurnOverlay() : "";
+  const starClass = starTurn ? " photo-set--star" : "";
+  // content.align = "centre" centres a row that does not fill the card
+  // (default stays left-aligned, decision 2 of the photo-set design).
+  const centre = /^cent(re|er)$/i.test(String(content.align || "")) ? " photo-set-row--centre" : "";
   const framesHtml = plan.photos.map((entry, i) => {
     const photo = entry.photo;
     const alt = photo.alt || titleFromAsset(entry.key);
@@ -1596,7 +1622,8 @@ function photoSetTemplate(item, ctx) {
       : photoFrame(ctx, { src: photo.source, alt, classes: "photo-set-frame", style, fallback });
   }).join("\n        ");
   if (plan.layout !== "row") {
-    return `<div class="photo-set photo-set-side" style="--ps-dwell:${dwell}s;">
+    return `<div class="photo-set photo-set-side${starClass}" style="--ps-dwell:${dwell}s;">
+      ${flourish}
       <div class="photo-set-text">
         ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
         <h2 class="headline tiny">${upper(headline)}</h2>
@@ -1610,12 +1637,13 @@ function photoSetTemplate(item, ctx) {
   }
   // --ps-h carries the width-fit term only; height: min(--ps-h, 100%) lets
   // the DOM cap the row at the real remaining height above the footline.
-  return `<div class="photo-set photo-set-rows" style="--ps-dwell:${dwell}s;">
+  return `<div class="photo-set photo-set-rows${starClass}" style="--ps-dwell:${dwell}s;">
+    ${flourish}
     <div class="photo-set-head">
       ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
       <h2 class="headline tiny">${upper(headline)}</h2>
     </div>
-    <div class="photo-set-row" style="--ps-h:${Math.round(plan.widthFit)}px;">
+    <div class="photo-set-row${centre}" style="--ps-h:${Math.round(plan.widthFit)}px;">
       ${framesHtml}
     </div>
     ${footline ? `<p class="footline">${footline}</p>` : ""}
@@ -1696,7 +1724,10 @@ export const slideTemplates = {
 
   // P03 — tonight's cast
   "cast": (item, ctx) => {
-    const cast = (ctx.show && ctx.show.cast) || [];
+    // item.limit / item.offset split a long cast across cards (SiL, 22 rows,
+    // 27 Nov 2026). Without them the whole cast renders, as before.
+    const cast = paginateSources((ctx.show && ctx.show.cast) || [], item);
+    if (!cast.length && item.offset) return "";
     const rows = cast.map(member => `<div class="cast-row"><span class="cast-role">${member.role}</span><span class="cast-actor">${member.actor}</span></div>`).join("\n          ");
     return `<p class="eyebrow">Tonight's cast</p>
       <h2 class="headline small">${upper("The company")}</h2>

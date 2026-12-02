@@ -378,6 +378,28 @@
     },
     {
       "kind": "wildcard",
+      "id": "set-builders-unite",
+      "template": "photo-set",
+      "tag": "making",
+      "weight": 1,
+      "dwell_seconds": 9,
+      "content": {
+        "eyebrow": "Join the team",
+        "headline": "Set builders unite",
+        "footline": "Tuesday evenings: welcome@criteriontheatre.co.uk",
+        "align": "centre",
+        "photos": [
+          {
+            "video": "videos/set-builders-unite.webm",
+            "poster": "videos/set-builders-unite.jpg",
+            "alt": "Hands sanding timber beside the text Set builders unite"
+          }
+        ]
+      },
+      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Clip 01:04-01:12, 8 s plus a 1.5 s hold on the last frame, silent; dwell 9 s, so it never loops."
+    },
+    {
+      "kind": "wildcard",
       "id": "strike-timelapse",
       "template": "photo-set",
       "tag": "making",
@@ -466,33 +488,14 @@
         "footline": "Casper appears with thanks to Paige Jacobs",
         "photos": [
           {
-            "source": "assets/photos/casper.jpg",
-            "alt": "Casper the chihuahua leaping up in rehearsal",
-            "focus": "50% 40%"
+            "video": "videos/casper-dance.webm",
+            "poster": "videos/casper-dance.jpg",
+            "alt": "Casper in his ruff dancing on his hind legs for a treat"
           }
         ],
         "flourish": "stars"
       },
-      "_source": "IMG_3418, supplied by David 27 Nov 2026. Casper's owner is Paige Jacobs (also in the cast). Wording is Claude's draft for David."
-    },
-    {
-      "kind": "wildcard",
-      "id": "prop-clip-1-postshow",
-      "template": "feature",
-      "tag": "making",
-      "weight": 1,
-      "dwell_seconds": 14,
-      "source": "assets/placeholders/prop-clip.svg",
-      "content": {
-        "eyebrow": "Made on stage",
-        "headline": "Props made in front of you",
-        "body": "The cast make some of tonight's props on stage.",
-        "footline": "Clip to come from the company"
-      },
-      "review_status": "draft",
-      "draft_owner": "the company",
-      "draft_label": "clip to come from the company",
-      "_note": "R9 placeholder. When clips arrive: item.video (videos/*.webm, landscape, 4-5 s, under 3 MB) + item.poster; one card per clip."
+      "_source": "IMG_3418, supplied by David 27 Nov 2026. Casper's owner is Paige Jacobs (also in the cast). Wording is Claude's draft for David. 2 Dec: photo swapped for a 7 s loop from Paige's video (Caspar2.mp4, 1-8 s, cropped 4:5, silent)."
     },
     {
       "kind": "wildcard",
@@ -890,9 +893,6 @@
       "tag": "theatre",
       "weight": 1,
       "dwell_seconds": 14,
-      "review_status": "draft",
-      "draft_owner": "Pete Gillam",
-      "draft_label": "verbatim memory - David to ask Pete for a yes",
       "content": {
         "production": "Daisy Pulls It Off (2006)",
         "quote": "This was my first production at the Criterion and my first anywhere.",
@@ -900,7 +900,7 @@
         "role": "Mr Thompson then; Wessex tonight",
         "image_local": "assets/archive/daisy-pulls-it-off-2006.jpg"
       },
-      "_source": "Pete Gillam's memory (archive lists him as Peter; David: 'Pete', 1 Dec), verbatim, from https://criteriontheatre.co.uk/archive/find/memory; role from production/368. Draft until Pete says yes (consent SOP: quotes need permission)."
+      "_source": "Pete Gillam's memory (archive lists him as Peter; David: 'Pete', 1 Dec), verbatim, from https://criteriontheatre.co.uk/archive/find/memory; role from production/368. Draft until Pete says yes (consent SOP: quotes need permission). Permission: Pete Gillam said yes to David at rehearsal, 1 Dec 2026."
     },
     {
       "kind": "wildcard",
@@ -909,9 +909,6 @@
       "tag": "theatre",
       "weight": 1,
       "dwell_seconds": 14,
-      "review_status": "draft",
-      "draft_owner": "Anne-marie Greene",
-      "draft_label": "verbatim memory - David to ask Anne-marie for a yes",
       "content": {
         "production": "Return To The Forbidden Planet (2005)",
         "quote": "Drying our sweaty costumes in the sun between matinee and evening.",
@@ -919,7 +916,130 @@
         "role": "Crew then; Queen Elizabeth I tonight",
         "image_local": "assets/archive/forbidden-planet-2005.jpg"
       },
-      "_source": "Part of Anne-marie Greene's memory, verbatim, from production/364 (Shakespeare's Tempest as a rock musical). Draft until she says yes."
+      "_source": "Part of Anne-marie Greene's memory, verbatim, from production/364 (Shakespeare's Tempest as a rock musical). Draft until she says yes. Permission: Anne-marie Greene said yes to David at rehearsal, 1 Dec 2026."
+    },
+    {
+      "kind": "wildcard",
+      "id": "house-video-postshow",
+      "tag": "theatre",
+      "weight": 1,
+      "source": "videos/chris/sil-house-video.mp4",
+      "dwell_seconds": null,
+      "treatment": "no-overlay",
+      "captions": {
+        "required": false,
+        "format": "none",
+        "language": "en-GB",
+        "verified": true,
+        "_note": "Every message is on-screen text; the engine plays foyer video muted."
+      },
+      "_notes": "Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Played as is, full-frame, once, then back to the loop. Re-encoded H.264 CRF 27, no audio (about 40 MB) so it fits the GitHub preview."
+    },
+    {
+      "kind": "wildcard",
+      "id": "library-postshow",
+      "template": "photo-set",
+      "tag": "theatre",
+      "weight": 2,
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Our neighbours",
+        "headline": "Earlsdon Carnegie Community Library",
+        "body": "So much more than books. Blues at the Library: Abi Budgen, Saturday 19 December, 7.30pm. Tickets \u00a310.",
+        "footline": "earlsdonlibrary.org.uk/whatson",
+        "photos": [
+          {
+            "source": "assets/house-video/library-abi-budgen.jpg",
+            "alt": "Poster: Blues at the Library with Abi Budgen"
+          }
+        ]
+      },
+      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Still at 01:20; details from the poster."
+    },
+    {
+      "kind": "wildcard",
+      "id": "carols-postshow",
+      "template": "photo-set",
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 13,
+      "content": {
+        "eyebrow": "Coming up at the Criterion",
+        "headline": "Criterion Carols Night",
+        "footline": "Sunday 20 December, 8pm",
+        "align": "centre",
+        "photos": [
+          {
+            "source": "assets/house-video/carols-night.jpg",
+            "alt": "Criterion Carols Night poster: Santa with a guitar in the snow"
+          }
+        ]
+      },
+      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Still at 00:33."
+    },
+    {
+      "kind": "wildcard",
+      "id": "coffee-mornings",
+      "template": "photo-set",
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 13,
+      "content": {
+        "eyebrow": "Coming up at the Criterion",
+        "headline": "Coffee mornings",
+        "body": "Coffee, cake and community. First Saturday of every month, 10.30am to 12 noon.",
+        "footline": "6 February and 6 March",
+        "photos": [
+          {
+            "source": "assets/house-video/coffee-morning.jpg",
+            "alt": "Coffee being poured into an orange cup"
+          }
+        ]
+      },
+      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Still at 00:46; dates as on the video ('Feb 6th : Mar 6th')."
+    },
+    {
+      "kind": "wildcard",
+      "id": "open-evening",
+      "template": "photo-set",
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 13,
+      "content": {
+        "eyebrow": "Join us",
+        "headline": "Open evening, 22 January 2027",
+        "footline": "Find out about volunteering: welcome@criteriontheatre.co.uk",
+        "align": "centre",
+        "photos": [
+          {
+            "source": "assets/house-video/open-evening.jpg",
+            "alt": "Open evenings poster: Would you like to volunteer at the Criterion?"
+          }
+        ]
+      },
+      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Still at 00:57."
+    },
+    {
+      "kind": "wildcard",
+      "id": "merry-christmas-postshow",
+      "template": "photo-set",
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 10,
+      "content": {
+        "eyebrow": "From all of us",
+        "headline": "Merry Christmas",
+        "footline": "From our Chair, Jon Elves, and everyone at the Criterion",
+        "align": "centre",
+        "photos": [
+          {
+            "video": "videos/merry-christmas.webm",
+            "poster": "videos/merry-christmas.jpg",
+            "alt": "Merry Christmas in sparkling letters beside our Chair, Jon Elves, dressed as an elf"
+          }
+        ]
+      },
+      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Clip 01:40.5-01:49.8 plus a 1.7 s hold on the last frame (11 s, silent); dwell 10 s, so it never reaches the loop point (2 Dec fix: Jon flickered as the clip restarted)."
     }
   ],
   "_phase_purpose": "Something to say about what they have just watched: the making revealed, the history as talking points, the archive; stay at the bar; come back (Appropriate, 2027); take part (volunteer)."

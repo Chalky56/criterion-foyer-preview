@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "sizes": {
     "assets/archive/arsenic-and-old-lace-1997.jpg": [
       269,
@@ -166,6 +166,26 @@
       1400,
       933
     ],
+    "assets/house-video/carols-night.jpg": [
+      1920,
+      1080
+    ],
+    "assets/house-video/coffee-morning.jpg": [
+      620,
+      775
+    ],
+    "assets/house-video/library-abi-budgen.jpg": [
+      832,
+      1040
+    ],
+    "assets/house-video/open-evening.jpg": [
+      1920,
+      1080
+    ],
+    "assets/people/hugh-sorrill.jpg": [
+      800,
+      1010
+    ],
     "assets/photos/casper.jpg": [
       961,
       1200
@@ -313,6 +333,18 @@
     "assets/set-build/team-3.jpg": [
       1593,
       1200
+    ],
+    "videos/casper-dance.jpg": [
+      720,
+      900
+    ],
+    "videos/merry-christmas.jpg": [
+      1280,
+      720
+    ],
+    "videos/set-builders-unite.jpg": [
+      1280,
+      720
     ],
     "videos/springboard-strike-timelapse.jpg": [
       1280,

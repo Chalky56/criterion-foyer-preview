@@ -25,14 +25,17 @@
     {
       "kind": "anchor",
       "id": "content-notice",
-      "template": "content-advice-gap",
+      "template": "warning-full",
       "every_n": 3,
       "weight": 2,
-      "dwell_seconds": 14,
-      "review_status": "draft",
-      "draft_owner": "Hugh",
-      "draft_label": "for Hugh's approval",
-      "_note": "Content advice owed by Hugh. Replace with warning-full and the real notice (one weighted anchor, C5)."
+      "dwell_seconds": 16,
+      "content": {
+        "eyebrow": "Before you take your seat",
+        "headline": "Content notice",
+        "warning_ids": [],
+        "body": "This production contains sword fights, sexual innuendo and sexual sounds. Please speak to a member of front-of-house if you have any concerns."
+      },
+      "_source": "Hugh Sorrill via David at rehearsal, 1 Dec 2026: 'Sword fights, sexual innuendo and sexual noises (edit to suit)'."
     },
     {
       "kind": "anchor",
@@ -67,10 +70,7 @@
       "template": "director-quote",
       "every_n": 3,
       "dwell_seconds": 13,
-      "review_status": "draft",
-      "draft_owner": "Hugh",
-      "draft_label": "for Hugh's approval",
-      "_note": "L3: Cowork's draft, shown to Hugh for approval."
+      "_note": "Quote approved by Hugh Sorrill, 1 Dec 2026 (via David at rehearsal)."
     },
     {
       "kind": "one-shot",
@@ -78,25 +78,6 @@
       "template": "safety",
       "trigger": "start",
       "dwell_seconds": 10
-    },
-    {
-      "kind": "wildcard",
-      "id": "prop-clip-1",
-      "template": "feature",
-      "tag": "production",
-      "weight": 1,
-      "dwell_seconds": 14,
-      "source": "assets/placeholders/prop-clip.svg",
-      "content": {
-        "eyebrow": "Made on stage",
-        "headline": "Props made in front of you",
-        "body": "The cast make some of tonight's props on stage.",
-        "footline": "Clip to come from the company"
-      },
-      "review_status": "draft",
-      "draft_owner": "the company",
-      "draft_label": "clip to come from the company",
-      "_note": "R9 placeholder. When clips arrive: item.video (videos/*.webm, landscape, 4-5 s, under 3 MB) + item.poster; one card per clip."
     },
     {
       "kind": "wildcard",
@@ -377,9 +358,9 @@
         "footline": "Casper appears with thanks to Paige Jacobs",
         "photos": [
           {
-            "source": "assets/photos/casper.jpg",
-            "alt": "Casper the chihuahua leaping up in rehearsal",
-            "focus": "50% 40%"
+            "video": "videos/casper-dance.webm",
+            "poster": "videos/casper-dance.jpg",
+            "alt": "Casper in his ruff dancing on his hind legs for a treat"
           }
         ],
         "flourish": "stars"
@@ -467,6 +448,87 @@
         ]
       },
       "_source": "Chris Firth's dress-rehearsal photographs. A taste for pre-show only - the big moments (balcony, the Queen) stay for post-show (1 Dec)."
+    },
+    {
+      "kind": "wildcard",
+      "id": "house-video-preshow",
+      "tag": "theatre",
+      "weight": 1,
+      "source": "videos/chris/sil-house-video.mp4",
+      "dwell_seconds": null,
+      "treatment": "no-overlay",
+      "captions": {
+        "required": false,
+        "format": "none",
+        "language": "en-GB",
+        "verified": true,
+        "_note": "Every message is on-screen text; the engine plays foyer video muted."
+      },
+      "_notes": "Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Played as is, full-frame, once, then back to the loop. Re-encoded H.264 CRF 27, no audio (about 40 MB) so it fits the GitHub preview."
+    },
+    {
+      "kind": "wildcard",
+      "id": "library-preshow",
+      "template": "photo-set",
+      "tag": "theatre",
+      "weight": 2,
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Our neighbours",
+        "headline": "Earlsdon Carnegie Community Library",
+        "body": "So much more than books. Blues at the Library: Abi Budgen, Saturday 19 December, 7.30pm. Tickets \u00a310.",
+        "footline": "earlsdonlibrary.org.uk/whatson",
+        "photos": [
+          {
+            "source": "assets/house-video/library-abi-budgen.jpg",
+            "alt": "Poster: Blues at the Library with Abi Budgen"
+          }
+        ]
+      },
+      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Still at 01:20; details from the poster."
+    },
+    {
+      "kind": "wildcard",
+      "id": "carols-preshow",
+      "template": "photo-set",
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 13,
+      "content": {
+        "eyebrow": "Coming up at the Criterion",
+        "headline": "Criterion Carols Night",
+        "footline": "Sunday 20 December, 8pm",
+        "align": "centre",
+        "photos": [
+          {
+            "source": "assets/house-video/carols-night.jpg",
+            "alt": "Criterion Carols Night poster: Santa with a guitar in the snow"
+          }
+        ]
+      },
+      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Still at 00:33."
+    },
+    {
+      "kind": "wildcard",
+      "id": "merry-christmas-preshow",
+      "template": "photo-set",
+      "tag": "theatre",
+      "weight": 1,
+      "dwell_seconds": 10,
+      "content": {
+        "eyebrow": "From all of us",
+        "headline": "Merry Christmas",
+        "footline": "From our Chair, Jon Elves, and everyone at the Criterion",
+        "align": "centre",
+        "photos": [
+          {
+            "video": "videos/merry-christmas.webm",
+            "poster": "videos/merry-christmas.jpg",
+            "alt": "Merry Christmas in sparkling letters beside our Chair, Jon Elves, dressed as an elf"
+          }
+        ]
+      },
+      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Clip 01:40.5-01:49.8 plus a 1.7 s hold on the last frame (11 s, silent); dwell 10 s, so it never reaches the loop point (2 Dec fix: Jon flickered as the clip restarted)."
     }
   ],
   "_show_info_note": "show-info is left out of the draft until S4 gives the running time (its 'not yet confirmed' fallback spills the card in IM Fell). Put it back as an every_n 3 anchor then.",

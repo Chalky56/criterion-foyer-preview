@@ -461,8 +461,10 @@
     stage.appendChild(video);
   }
 
+  // Full-frame video items: .mp4, and .webm since 2 Dec 2026 (SiL Casper
+  // montage) - .mp4 is git-ignored as media, a small .webm can travel in git.
   function isVideo(item) {
-    return Boolean(item?.source && /\.mp4($|\?)/i.test(item.source));
+    return Boolean(item?.source && /\.(mp4|webm)($|\?)/i.test(item.source));
   }
 
   function dateAtTime(dateText, timeText) {

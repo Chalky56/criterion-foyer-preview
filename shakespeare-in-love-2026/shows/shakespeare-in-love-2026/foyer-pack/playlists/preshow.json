@@ -347,25 +347,19 @@
     {
       "kind": "wildcard",
       "id": "star-of-the-show-preshow",
-      "template": "photo-set",
       "tag": "production",
-      "weight": 1,
-      "dwell_seconds": 14,
-      "content": {
-        "eyebrow": "Star of the show",
-        "headline": "Casper as Spot",
-        "body": "Every company needs a crowd-pleaser. Ours has four legs, works for treats and never misses a cue.",
-        "footline": "Casper appears with thanks to Paige Jacobs",
-        "photos": [
-          {
-            "video": "videos/casper-dance.webm",
-            "poster": "videos/casper-dance.jpg",
-            "alt": "Casper in his ruff dancing on his hind legs for a treat"
-          }
-        ],
-        "flourish": "stars"
+      "weight": 2,
+      "source": "videos/casper-star-of-the-show.webm",
+      "dwell_seconds": null,
+      "treatment": "no-overlay",
+      "captions": {
+        "required": false,
+        "format": "none",
+        "language": "en-GB",
+        "verified": true,
+        "_note": "Silent; every word is on screen."
       },
-      "_source": "IMG_3418, supplied by David 27 Nov 2026. Casper's owner is Paige Jacobs (also in the cast). Wording is Claude's draft for David."
+      "_notes": "Casper's kitsch 'star of the show' montage, 16 s, full-frame, plays once (2 Dec 2026). Rendered by tools/foyer-montage/render_casper.py from Paige's photos (WhatsApp 2 Dec) and the casper-dance loop. Replaces the photo-set star card. Weight 2: everyone loves the dog."
     },
     {
       "kind": "wildcard",

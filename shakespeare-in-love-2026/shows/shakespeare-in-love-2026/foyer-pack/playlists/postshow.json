@@ -1019,7 +1019,7 @@
       "template": "photo-set",
       "tag": "theatre",
       "weight": 1,
-      "dwell_seconds": 10,
+      "dwell_seconds": 8,
       "content": {
         "eyebrow": "From all of us",
         "headline": "Merry Christmas",
@@ -1027,13 +1027,13 @@
         "align": "centre",
         "photos": [
           {
-            "video": "videos/merry-christmas-v2.webm",
-            "poster": "videos/merry-christmas-v2.jpg",
+            "video": "videos/merry-christmas-v3.webm",
+            "poster": "videos/merry-christmas-v3.jpg",
             "alt": "Merry Christmas in sparkling letters beside our Chair, Jon Elves, dressed as an elf"
           }
         ]
       },
-      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Clip 01:40.5-01:42.2 + 01:42.75-01:49.8 (skips the repeat of Jon dropping in), plus a 1.7 s hold, 10.4 s, silent; dwell 10 s."
+      "_source": "From Chris Firth's Criterion house video (SiL.mp4, 1920x1080, 120 s), sent to David for the foyer, 2 Dec 2026. Clip 01:42.8-01:49.8 (Jon already seated - the source video drops him in, then cuts to a second shot, which read as him appearing twice) plus a 1.5 s hold, 8.5 s, silent; dwell 8 s so it never loops."
     }
   ],
   "_phase_purpose": "Something to say about what they have just watched: the making revealed, the history as talking points, the archive; stay at the bar; come back (Appropriate, 2027); take part (volunteer)."

@@ -123,6 +123,51 @@
     },
     {
       "kind": "wildcard",
+      "id": "hist-plague",
+      "template": "did-you-know",
+      "tag": "history",
+      "weight": 1,
+      "dwell_seconds": 15,
+      "content": {
+        "eyebrow": "Did you know",
+        "headline": "Closed by plague",
+        "body": "In 1592 and 1593 plague kept London's playhouses shut for months on end.",
+        "image_local": "assets/posters/shakespeare-in-love-2026.jpg"
+      },
+      "_balance_note": "Copied from hist-plague-postshow, 3 Dec 2026: the preshow history group had three cards, each shown about every 3 minutes."
+    },
+    {
+      "kind": "wildcard",
+      "id": "hist-penny",
+      "template": "did-you-know",
+      "tag": "history",
+      "weight": 1,
+      "dwell_seconds": 15,
+      "content": {
+        "eyebrow": "Did you know",
+        "headline": "A penny to stand",
+        "body": "A penny bought standing room in the open yard, among the groundlings.",
+        "image_local": "assets/posters/shakespeare-in-love-2026.jpg"
+      },
+      "_balance_note": "Copied from hist-penny-postshow, 3 Dec 2026: the preshow history group had three cards, each shown about every 3 minutes."
+    },
+    {
+      "kind": "wildcard",
+      "id": "hist-revels",
+      "template": "did-you-know",
+      "tag": "history",
+      "weight": 1,
+      "dwell_seconds": 15,
+      "content": {
+        "eyebrow": "Did you know",
+        "headline": "The Master of the Revels",
+        "body": "Every play needed his licence, and he could cut it or ban it.",
+        "image_local": "assets/posters/shakespeare-in-love-2026.jpg"
+      },
+      "_balance_note": "Copied from hist-revels-postshow, 3 Dec 2026: the preshow history group had three cards, each shown about every 3 minutes."
+    },
+    {
+      "kind": "wildcard",
       "id": "bar-interval-order",
       "template": "feature",
       "sales_intent": true,
@@ -348,7 +393,7 @@
       "kind": "wildcard",
       "id": "star-of-the-show-preshow",
       "tag": "production",
-      "weight": 2,
+      "weight": 1,
       "source": "videos/casper-star-of-the-show.webm",
       "dwell_seconds": null,
       "treatment": "no-overlay",
@@ -359,7 +404,8 @@
         "verified": true,
         "_note": "Silent; every word is on screen."
       },
-      "_notes": "Casper's kitsch 'star of the show' montage, 16 s, full-frame, plays once (2 Dec 2026). Rendered by tools/foyer-montage/render_casper.py from Paige's photos (WhatsApp 2 Dec) and the casper-dance loop. Replaces the photo-set star card. Weight 2: everyone loves the dog."
+      "_notes": "Casper's kitsch 'star of the show' montage, 16 s, full-frame, plays once (2 Dec 2026). Rendered by tools/foyer-montage/render_casper.py from Paige's photos (WhatsApp 2 Dec) and the casper-dance loop. Replaces the photo-set star card. Weight 2: everyone loves the dog.",
+      "_balance_note": "Weight 2 -> 1, 3 Dec 2026: with only three production cards it played about 13 times in a 30-minute stay (tools/foyer-balance-report.py)."
     },
     {
       "kind": "wildcard",
@@ -442,6 +488,28 @@
         ]
       },
       "_source": "Chris Firth's dress-rehearsal photographs. A taste for pre-show only - the big moments (balcony, the Queen) stay for post-show (1 Dec)."
+    },
+    {
+      "kind": "wildcard",
+      "id": "will-hero-preshow",
+      "template": "photo-set",
+      "tag": "production",
+      "weight": 1,
+      "dwell_seconds": 14,
+      "content": {
+        "eyebrow": "Tonight's company",
+        "headline": "Will Shakespeare",
+        "footline": "Ted McGowan <span class=\"sep\">&#8226;</span> photograph by Chris Firth",
+        "align": "centre",
+        "photos": [
+          {
+            "source": "assets/photos/dress-will.jpg",
+            "alt": "Will Shakespeare at his desk, quill in hand, mid-speech"
+          }
+        ]
+      },
+      "_source": "Chris Firth's dress-rehearsal photographs, sent to David 30 Nov 2026 (WeTransfer 'showpics').",
+      "_balance_note": "Copied from postshow will-hero, 3 Dec 2026: a fourth production card so Casper's clip is not the production group's main card."
     },
     {
       "kind": "wildcard",

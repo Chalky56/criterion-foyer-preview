@@ -306,31 +306,28 @@
       "id": "set-build-circle",
       "template": "photo-set",
       "tag": "making",
-      "weight": 1,
+      "weight": 2,
       "dwell_seconds": 15,
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "what the platform becomes - to confirm at rehearsal",
       "content": {
         "eyebrow": "Behind the scenes",
-        "headline": "Going round in circles",
-        "footline": "A round platform on castors - what does it become?",
+        "headline": "Building the revolving stage",
+        "footline": "A round platform on castors, made by hand - did you see it turn?",
         "photos": [
           {
             "source": "assets/set-build/circle-castors.jpg",
-            "alt": "A set builder fixing a large round plywood platform on castors"
+            "alt": "The revolving stage: a set builder fixing the round plywood platform on its castors"
           },
           {
             "source": "assets/set-build/circle-routing.jpg",
-            "alt": "A router cutting a curve in a plywood sheet"
+            "alt": "A router cutting the curve of the revolving stage from a plywood sheet"
           },
           {
             "source": "assets/set-build/circle-fixing.jpg",
-            "alt": "A set builder screwing down the round platform"
+            "alt": "A set builder screwing down the deck of the revolving stage"
           }
         ]
       },
-      "_note": "Draft until David confirms at rehearsal what the round platform is (a bed at least once). Body is deliberately non-committal.",
+      "_note": "Approved 3 Dec 2026: David confirmed the round platform is a revolving stage. Weight 1 -> 2, level with the flat and boat cards. Kept postshow-only: the making is revealed after the show.",
       "_layout_note": "photo-set row rather than story-montage (27 Nov): the montage's small frames undersold the set build; the row shows each photo about twice as large."
     },
     {

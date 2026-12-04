@@ -405,7 +405,7 @@
       "content": {
         "eyebrow": "And when it's over",
         "headline": "Every set comes down",
-        "footline": "Springboard 2026's set, sped up about five times",
+        "footline": "Weeks to build. Many hands and half a day to take down.",
         "photos": [
           {
             "video": "videos/springboard-strike-timelapse.webm",
@@ -416,7 +416,8 @@
         "align": "centre"
       },
       "_source": "time-lapse.mp4 supplied by David 27 Nov 2026 (Springboard 2026 strike). Cropped to the 4:3 picture, timestamp removed, 58 s sped up 4.8x to 12 s, VP9, no audio, 2.1 MB. Strike date from the Production Information Sheet.",
-      "_dwell_note": "12 s = the clip's length (12.17 s), so it plays once and moves on instead of restarting briefly (1 Dec)."
+      "_dwell_note": "12 s = the clip's length (12.17 s), so it plays once and moves on instead of restarting briefly (1 Dec).",
+      "_copy_note": "4 Dec 2026 (David): 'sped up about five times' made no sense for a clip that was already a time-lapse."
     },
     {
       "kind": "wildcard",

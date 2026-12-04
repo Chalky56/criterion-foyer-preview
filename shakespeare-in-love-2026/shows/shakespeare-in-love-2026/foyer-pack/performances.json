@@ -2,7 +2,7 @@
   "schema_version": 1,
   "show_id": "shakespeare-in-love-2026",
   "_source": "Run dates Sat 5 - Sat 12 December 2026 from the production page (criteriontheatre.co.uk/production/550), checked 11 October 2026; the page lists no times.",
-  "_times_status": "PROVISIONAL, 11 October 2026 (Cowork, David's seed prompt job 2): every time, the Monday 7 December dark night, the Sunday 6 December 17:00 curtain and the two dress rehearsals (3 and 4 December) copy Underdog's pattern until S4 confirms them. Running time is not known, so no estimated_finish is given and interval times stay null. Sunday bar close is unknown (null), as it was for Underdog.",
+  "_times_status": "CONFIRMED 3-4 Dec 2026: the dates and curtains match the tickets page (Sun 6 Dec 17:00 matinee, the full show; Mon 7 Dec dark), and both dress rehearsals ran. Interval times stay null on purpose: showday.json offsets from each night's curtain drive them. Sunday bar close is unknown (null); the bar shuts soon after a matinee and the postshow loop running on is fine (David, 3 Dec).",
   "performances": [
     {
       "id": "shakespeare-in-love-2026-dress-1",

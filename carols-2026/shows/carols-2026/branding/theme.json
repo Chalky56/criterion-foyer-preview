@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "carols-2026",
+  "label": "The Christmas Cracker - vintage postcard",
+  "description": "Carols 2026 (design note D5): a vintage Christmas postcard over Direction A. Holly-green ground, cream words, gold for emphasis, cracker red as a motif only. IM Fell English throughout (an approved, installed font: a period printer's face that reads like an old card). Snow motes on.",
+  "colours": {
+    "ground": "#10261C",
+    "accent": "#E9C46A",
+    "secondary": "#B8232F",
+    "text": "#F5EEDC",
+    "muted_text": "#CFC4A4"
+  },
+  "_colour_notes": {
+    "method": "WCAG 2 relative luminance against the ground, measured 4 Dec 2026 (Cowork).",
+    "text": "Cream, 13.79:1 (body floor 10:1).",
+    "accent": "Gold, 9.55:1 (emphasis floor 7:1).",
+    "muted_text": "Parchment, 9.18:1 (muted floor 7:1).",
+    "secondary": "Cracker red, 2.52:1 - RULE AND MOTIF COLOUR ONLY, never text (C17 colour rule)."
+  },
+  "fonts": {
+    "headline": "IM Fell English",
+    "body": "IM Fell English"
+  },
+  "headline_case": "as_written",
+  "watermark": {
+    "image": null,
+    "opacity": 0.12,
+    "position": "bottom-right"
+  },
+  "texture": null,
+  "poster_frame": "mat",
+  "phase_intensity": {
+    "event": 1.0,
+    "preshow": 1.0,
+    "interval": 0.9,
+    "postshow": 0.7,
+    "holding": 0.4
+  },
+  "motion": {
+    "photos": true,
+    "particles": true
+  },
+  "_motion_notes": "Particles on: the house motes read as gentle snow on a green ground. Turn off if they look like Popcorn."
+}

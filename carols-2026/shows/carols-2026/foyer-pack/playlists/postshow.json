@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "phase": "postshow",
+  "_purpose": "Stub. A 'kind': 'event' pack doesn't use postshow; this exists only until C29's render check learns that.",
+  "policy": {
+    "max_words_per_screen": 45,
+    "audio_allowed": false
+  },
+  "items": [
+    {
+      "kind": "anchor",
+      "id": "postshow-greeting",
+      "template": "did-you-know-criterion",
+      "every_n": 1,
+      "dwell_seconds": 12,
+      "content": {
+        "eyebrow": "Season's greetings",
+        "headline": "Merry Christmas from the Criterion"
+      }
+    }
+  ]
+}

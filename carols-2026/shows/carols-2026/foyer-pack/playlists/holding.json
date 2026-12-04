@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "phase": "holding",
+  "_source": "Shape from the SiL holding.json (C9 copy-ready example). Carols is a single night, so the engine treats it as the 'final' variant: those three cards carry the Carols wording; the normal and dress variants are kept, reworded, in case the night is ever re-run.",
+  "policy": {
+    "min_dwell_seconds": 20,
+    "max_dwell_seconds": 60,
+    "wind_down_minutes": 15,
+    "wake_up_minutes": 60,
+    "max_words_per_screen": 12,
+    "audio_allowed": false
+  },
+  "items": [
+    {
+      "kind": "anchor",
+      "id": "wd-final-thanks",
+      "template": "holding-card",
+      "holding_state": "wind-down",
+      "variant": "final",
+      "dwell_seconds": 20,
+      "eyebrow": "Merry Christmas",
+      "headline": "Thank you for a wonderful evening",
+      "footline": "From everyone at the Criterion"
+    },
+    {
+      "kind": "anchor",
+      "id": "wd-final-next",
+      "template": "holding-card",
+      "holding_state": "wind-down",
+      "variant": "final",
+      "dwell_seconds": 20,
+      "eyebrow": "Next at the Criterion",
+      "headline": "{next_production}",
+      "body": "{next_production_dates}",
+      "footline": "criteriontheatre.co.uk",
+      "image": "next_production"
+    },
+    {
+      "kind": "anchor",
+      "id": "wd-final-goodnight",
+      "template": "holding-card",
+      "holding_state": "wind-down",
+      "variant": "final",
+      "dwell_seconds": 20,
+      "eyebrow": "Goodnight",
+      "headline": "Safe home, and Happy New Year",
+      "footline": "See you in 2027"
+    },
+    {
+      "kind": "anchor",
+      "id": "wd-thanks",
+      "template": "holding-card",
+      "holding_state": "wind-down",
+      "variant": "normal",
+      "dwell_seconds": 20,
+      "eyebrow": "Merry Christmas",
+      "headline": "Thank you for a wonderful evening",
+      "footline": "From everyone at the Criterion"
+    },
+    {
+      "kind": "anchor",
+      "id": "wd-goodnight",
+      "template": "holding-card",
+      "holding_state": "wind-down",
+      "variant": "normal",
+      "dwell_seconds": 20,
+      "eyebrow": "Goodnight",
+      "headline": "Safe home, and Happy New Year",
+      "footline": "See you in 2027"
+    },
+    {
+      "kind": "anchor",
+      "id": "wd-rehearsal-goodnight",
+      "template": "holding-card",
+      "holding_state": "wind-down",
+      "variant": "dress",
+      "dwell_seconds": 20,
+      "eyebrow": "Goodnight",
+      "headline": "Safe home",
+      "footline": "See you soon"
+    },
+    {
+      "kind": "anchor",
+      "id": "wake-up",
+      "template": "holding-wake-up",
+      "holding_state": "wake-up",
+      "dwell_seconds": 60
+    },
+    {
+      "kind": "anchor",
+      "id": "holding",
+      "template": "holding",
+      "holding_state": "overnight",
+      "show_when": "countdown",
+      "dwell_seconds": 60,
+      "message": "The Criterion",
+      "sub_countdown": "Display resumes in {countdown}"
+    },
+    {
+      "kind": "anchor",
+      "id": "final-holding",
+      "template": "holding",
+      "holding_state": "overnight",
+      "show_when": "final",
+      "dwell_seconds": 60,
+      "message": "The Criterion",
+      "sub_final": "Merry Christmas"
+    }
+  ]
+}

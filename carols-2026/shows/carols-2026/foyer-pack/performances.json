@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "show_id": "carols-2026",
+  "_source": "David, 4 Dec 2026: carols 20:00-23:00, people drift in (some to help set up) from about 19:00; shutdown ~23:30.",
+  "performances": [
+    {
+      "id": "carols-2026-night-1",
+      "date": "2026-12-20",
+      "weekday": "Sunday",
+      "curtain": "20:00",
+      "house_opens": "19:00",
+      "interval_at_estimated": null,
+      "act_2_at_estimated": null,
+      "bar_close": "23:00",
+      "press_night": false,
+      "matinee": false,
+      "notes": "One night. curtain = carols start; the event moods run from curtain-60 (19:00) to curtain+180 (23:00)."
+    }
+  ]
+}

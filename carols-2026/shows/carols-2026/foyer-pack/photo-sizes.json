@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-04",
+  "sizes": {
+    "assets/archive/arsenic-and-old-lace-1997.jpg": [
+      269,
+      400
+    ],
+    "assets/archive/babes-in-the-wood-1988.jpg": [
+      283,
+      400
+    ],
+    "assets/archive/crime-and-punishment-1971.jpg": [
+      270,
+      400
+    ],
+    "assets/archive/daisy-pulls-it-off-2006.jpg": [
+      1600,
+      1137
+    ],
+    "assets/archive/forbidden-planet-2005.jpg": [
+      1600,
+      1066
+    ],
+    "assets/archive/funny-peculiar-1981.jpg": [
+      273,
+      400
+    ],
+    "assets/archive/guys-and-dolls-1973.jpg": [
+      247,
+      400
+    ],
+    "assets/archive/i-am-shakespeare-2018.jpg": [
+      1200,
+      1500
+    ],
+    "assets/archive/inherit-the-wind-1962.jpg": [
+      267,
+      400
+    ],
+    "assets/archive/mary-stuart-2022.jpg": [
+      1200,
+      1500
+    ],
+    "assets/archive/meet-a-body-1955.jpg": [
+      723,
+      500
+    ],
+    "assets/archive/single-spies-2012.jpg": [
+      800,
+      321
+    ],
+    "assets/archive/the-devils-1965.jpg": [
+      392,
+      500
+    ],
+    "assets/bar/bar-welcome.jpg": [
+      1400,
+      933
+    ],
+    "assets/craft/pork-pie-finish.jpg": [
+      675,
+      1200
+    ],
+    "assets/craft/sugar-glass-finished.jpg": [
+      1200,
+      900
+    ],
+    "assets/house-video/carols-night.jpg": [
+      1920,
+      1080
+    ],
+    "assets/photos/sil-casper.jpg": [
+      961,
+      1200
+    ],
+    "assets/photos/sil-dress-01.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/sil-dress-02.jpg": [
+      1600,
+      1066
+    ],
+    "assets/photos/sil-rehearsal-01.jpg": [
+      961,
+      1200
+    ],
+    "assets/photos/sil-rehearsal-03.jpg": [
+      962,
+      1200
+    ],
+    "assets/photos/underdog-company-01.jpg": [
+      1400,
+      1400
+    ],
+    "assets/photos/underdog-company-04.jpg": [
+      1400,
+      1400
+    ],
+    "assets/posters/appropriate-2027.jpg": [
+      600,
+      600
+    ],
+    "assets/posters/lovett-tour-poster.jpg": [
+      760,
+      1066
+    ],
+    "assets/posters/popcorn-2026.jpg": [
+      800,
+      800
+    ],
+    "assets/posters/the-unfriend-2026.jpg": [
+      700,
+      700
+    ],
+    "assets/posters/tommy-2026.jpg": [
+      703,
+      700
+    ],
+    "assets/set-build/boat-aboard.jpg": [
+      1593,
+      1200
+    ],
+    "assets/set-build/boat-hull.jpg": [
+      1600,
+      1200
+    ],
+    "assets/set-build/boat-painted.jpg": [
+      1593,
+      1200
+    ],
+    "videos/casper-dance.jpg": [
+      720,
+      900
+    ],
+    "videos/cracker-pull.jpg": [
+      1280,
+      720
+    ],
+    "videos/jon-elf.jpg": [
+      1280,
+      720
+    ],
+    "videos/merry-christmas-v3.jpg": [
+      1280,
+      720
+    ],
+    "videos/reindeer-trot.jpg": [
+      1280,
+      720
+    ],
+    "videos/santa-roof.jpg": [
+      1280,
+      720
+    ],
+    "videos/set-builders-unite-v2.jpg": [
+      1280,
+      720
+    ],
+    "videos/snow-doors.jpg": [
+      1280,
+      720
+    ],
+    "videos/snowman-dance.jpg": [
+      1280,
+      720
+    ],
+    "videos/springboard-strike-timelapse.jpg": [
+      1280,
+      950
+    ]
+  }
+}

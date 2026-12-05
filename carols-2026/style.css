@@ -70,6 +70,38 @@
   src: url('assets/fonts/im-fell-english-italic-latin.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Mountains of Christmas';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/fonts/mountains-of-christmas-bold-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/fredoka-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('assets/fonts/fredoka-semibold-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Homemade Apple';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/homemade-apple-latin.woff2') format('woff2');
+}
+
 :root {
   --colour-primary: #1D4D4F;
   --colour-primary-text: #F3EFD2;
@@ -926,7 +958,9 @@ body.nextgen-foyer[data-phase="postshow"] .criterion-mark { opacity: 0.4; }
 @keyframes ng-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 .nextgen-foyer .eyebrow {
-  font-family: 'JetBrains Mono', monospace; /* fixed: house monospace kicker treatment, not themed */
+  /* House default is the long-standing JetBrains Mono kicker; theme.json may
+     opt into another approved face through fonts.eyebrow. */
+  font-family: var(--font-eyebrow, 'JetBrains Mono', monospace);
   font-weight: 400;
   font-size: 34px;
   letter-spacing: 6px;
@@ -1521,6 +1555,13 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
    headline or poster can't force horizontal overflow that clips the corner
    wordmark (.ng-topline). */
 .nextgen-foyer .split-text { min-width: 0; }
+
+body[data-phase="event"] .nextgen-foyer .split-layout.event-no-panel,
+.nextgen-foyer body[data-phase="event"] .split-layout.event-no-panel,
+body[data-phase="event"] .split-layout.event-no-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .nextgen-foyer .split-layout .poster-frame,
 .nextgen-foyer .split-layout .photo-presentation {
   aspect-ratio: 1 / 1;
@@ -2311,6 +2352,534 @@ body.nextgen-foyer[data-phase="performance"] .criterion-mark { opacity: 0.4; }
    print. Both beats use the running-copy floor; the answer is emphasised by
    weight and the theme's high-contrast primary text token rather than a new
    colour. The setup's box is fixed, so the answer never moves the question. */
+.nextgen-foyer .festive-layer,
+.nextgen-foyer .festive-static,
+.nextgen-foyer .festive-ground,
+.nextgen-foyer .festive-pattern-layer,
+.nextgen-foyer .festive-scene-layer,
+.nextgen-foyer .festive-snowline-layer,
+.nextgen-foyer .festive-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.nextgen-foyer .festive-layer {
+  overflow: hidden;
+}
+
+.nextgen-foyer .festive-pattern-layer,
+.nextgen-foyer .festive-scene-layer,
+.nextgen-foyer .festive-snowline-layer {
+  opacity: 0.92;
+}
+
+.nextgen-foyer .festive-pattern-layer svg,
+.nextgen-foyer .festive-scene-layer svg,
+.nextgen-foyer .festive-snowline-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nextgen-foyer .festive-snow-canvas {
+  z-index: 5;
+}
+
+.nextgen-foyer .festive-bulb {
+  animation: festive-bulb-twinkle 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.nextgen-foyer .festive-bulb-1 { animation-delay: -0.7s; }
+.nextgen-foyer .festive-bulb-2 { animation-delay: -1.4s; }
+.nextgen-foyer .festive-bulb-3 { animation-delay: -2.1s; }
+
+.nextgen-foyer .festive-window,
+.nextgen-foyer .festive-star {
+  animation: festive-soft-flicker 4.8s ease-in-out infinite;
+}
+.nextgen-foyer .festive-window-b,
+.nextgen-foyer .festive-star-b { animation-delay: -1.5s; }
+.nextgen-foyer .festive-window-c,
+.nextgen-foyer .festive-star-c { animation-delay: -2.9s; }
+
+@keyframes festive-bulb-twinkle {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes festive-soft-flicker {
+  0%, 100% { opacity: 0.45; }
+  45% { opacity: 1; }
+  60% { opacity: 0.65; }
+}
+
+.nextgen-foyer .festive-flyby {
+  position: absolute;
+  z-index: 8;
+  top: 78px;
+  left: 0;
+  width: 560px;
+  height: 200px;
+  pointer-events: none;
+  animation: festive-flyby-cross 8.8s linear forwards;
+  will-change: transform;
+}
+
+.nextgen-foyer .festive-flyby-bob {
+  width: 100%;
+  height: 100%;
+  animation: festive-flyby-bob 1s ease-in-out infinite;
+}
+
+.nextgen-foyer .festive-flyby svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes festive-flyby-cross {
+  /* Left to right, climbing gently, nose slightly up (David, 5 Dec 2026). */
+  0% { transform: translate(-660px, 36px) rotate(-4deg); }
+  100% { transform: translate(1960px, -64px) rotate(-4deg); }
+}
+
+.nextgen-foyer .festive-reindeer-leg {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: festive-reindeer-gallop 0.5s ease-in-out infinite;
+}
+.nextgen-foyer .festive-reindeer-leg-alt { animation-delay: 0.25s; }
+.nextgen-foyer .festive-lantern-glow { animation: festive-lantern-glow 1.2s ease-in-out infinite; }
+
+@keyframes festive-reindeer-gallop {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes festive-lantern-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes festive-flyby-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(16px); }
+}
+
+body.festive-snowline-active .ng-phase,
+body.festive-snowline-active .ng-show {
+  color: #10243d;
+  text-shadow: 0 1px 0 rgba(251,253,255,0.75);
+}
+
+body.motion-reduced .festive-bulb,
+body.motion-reduced .festive-window,
+body.motion-reduced .festive-star,
+body.motion-reduced .festive-flyby,
+body.motion-reduced .festive-flyby-bob,
+body.motion-reduced .festive-reindeer-leg,
+body.motion-reduced .festive-lantern-glow {
+  animation: none;
+}
+
+.slide[data-kind="feature"] .feature-layout.fullbleed-layout,
+.slide[data-kind="video"] .video-layout.fullbleed-layout {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  background: var(--colour-background);
+}
+
+.slide .fullbleed-media {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.slide .fullbleed-media .photo-window {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  padding: 0;
+  transform: none;
+}
+
+.slide .fullbleed-media .photo-fg,
+.slide .fullbleed-media .video-fg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--photo-focus, 50% 50%);
+}
+
+.slide .fullbleed-media[data-motion="true"] .photo-fg {
+  animation: fullbleed-photo-drift var(--fullbleed-dwell-time, 14s) linear infinite alternate;
+}
+
+@keyframes fullbleed-photo-drift {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.08) translate(-1.5%, -1%); }
+}
+
+body.motion-reduced .slide .fullbleed-media .photo-fg {
+  animation: none;
+  transform: none;
+}
+
+.slide .fullbleed-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 28px 9% 36px;
+  background: color-mix(in srgb, var(--colour-background) 78%, transparent);
+  border-top: 4px solid var(--colour-accent);
+  border-bottom: 4px solid var(--colour-accent);
+}
+
+.slide .fullbleed-banner .eyebrow {
+  margin: 0 0 10px;
+  font-size: clamp(34px, 2.3vw, 44px);
+}
+
+.slide .fullbleed-banner .headline {
+  margin: 0;
+  font-size: clamp(56px, 5.4vw, 94px);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.slide .fullbleed-banner .body {
+  margin-top: 12px;
+  font-size: clamp(42px, 3.5vw, 64px);
+  line-height: 1.12;
+}
+
+.nextgen-foyer .photo-presentation .photo-fg,
+.nextgen-foyer .video-presentation .video-fg {
+  object-position: var(--photo-focus, 50% 50%);
+}
+
+.two-beat-card.two-beat-event {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5vw;
+  text-align: left;
+}
+
+.two-beat-card.two-beat-event.two-beat-no-prop {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+}
+
+.two-beat-event .two-beat-copy {
+  min-width: 0;
+}
+
+.two-beat-event .two-beat-setup {
+  font-family: var(--font-headline);
+  font-size: clamp(56px, 4.8vw, 92px);
+  line-height: 1.05;
+  margin-bottom: 34px;
+}
+
+.two-beat-event .two-beat-reveal {
+  font-family: var(--font-headline);
+  font-size: clamp(64px, 6.1vw, 116px);
+  line-height: 1;
+  color: var(--colour-accent);
+  text-wrap: balance;
+}
+
+.two-beat-event .two-beat-reveal[hidden] {
+  display: none;
+}
+
+.two-beat-event .two-beat-reveal.shown {
+  animation: festive-reveal-pop 0.7s cubic-bezier(.16,.85,.28,1.2) both;
+  transform-origin: 0 50%;
+}
+
+@keyframes festive-reveal-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  72% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.cracker-prop {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  animation: cracker-sway 2.7s ease-in-out infinite;
+  transform-origin: 50% 78%;
+}
+
+.cracker-prop svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 18px 22px rgba(0,0,0,0.30));
+}
+
+.cracker-left,
+.cracker-right,
+.cracker-burst {
+  transition: transform 0.55s cubic-bezier(.2,.85,.22,1.12), opacity 0.5s ease;
+  transform-origin: 210px 210px;
+}
+
+.cracker-burst {
+  opacity: 0;
+  transform: scale(0.45);
+}
+
+.two-beat-card:has(.two-beat-reveal.shown) .cracker-left {
+  transform: translate(-34px, 20px) rotate(-16deg);
+}
+
+.two-beat-card:has(.two-beat-reveal.shown) .cracker-right {
+  transform: translate(34px, -12px) rotate(16deg);
+}
+
+.two-beat-card:has(.two-beat-reveal.shown) .cracker-burst {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+@keyframes cracker-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+body.motion-reduced .two-beat-event .two-beat-reveal.shown,
+body.motion-reduced .cracker-prop,
+body.motion-reduced .cracker-left,
+body.motion-reduced .cracker-right,
+body.motion-reduced .cracker-burst {
+  animation: none;
+  transition: none;
+}
+
+.archive-postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 5vw;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+}
+
+.postcard-photo-wrap {
+  position: relative;
+  width: 92%;
+  aspect-ratio: 4 / 3;
+  margin-inline: auto;
+  box-sizing: border-box;
+  display: flex;
+  padding: 82px 24px 54px;
+  background: #f3ead7;
+  border: 2px solid rgba(90, 68, 38, 0.35);
+  box-shadow: 0 24px 38px rgba(0,0,0,0.32);
+  transform: rotate(-4deg);
+}
+
+.postcard-photo-wrap .photo-presentation {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  box-shadow: none;
+  background: #ddd0b7;
+}
+
+.postcard-photo-wrap .photo-window {
+  border-radius: 0;
+  border: 0;
+  background: #ddd0b7;
+}
+
+.postcard-photo-wrap .photo-fg {
+  object-fit: contain;
+  filter: sepia(0.32) saturate(0.78) contrast(0.94);
+}
+
+.postcard-stamp {
+  position: absolute;
+  top: -34px;
+  right: -28px;
+  width: 132px;
+  height: 132px;
+  transform: rotate(12deg);
+  background: #b73036;
+  color: #fbfdff;
+  border: 7px dashed #fbfdff;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-headline);
+  font-size: 74px;
+  line-height: 1;
+  box-shadow: 0 12px 20px rgba(0,0,0,0.28);
+}
+
+.postcard-stamp svg {
+  width: 78px;
+  height: 78px;
+  display: block;
+}
+
+.postmark-cluster {
+  position: absolute;
+  top: 6px;
+  right: 112px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform: rotate(-8deg);
+}
+
+.postcard-postmark {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+  border: 4px double rgba(38, 52, 68, 0.62);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.postcard-postmark .postmark-waves {
+  position: absolute;
+  left: -24px;
+  top: 0;
+  width: 116px;
+  height: 76px;
+  transform: rotate(10deg);
+}
+
+.postcard-postmark-label {
+  max-width: 260px;
+  font-family: var(--font-headline);
+  font-size: 34px;
+  line-height: 0.95;
+  color: rgba(38, 52, 68, 0.72);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.postcard-text {
+  min-width: 0;
+}
+
+.postcard-production {
+  font-family: var(--font-body);
+  font-size: clamp(56px, 3vw, 64px);
+  line-height: 1.05;
+  color: var(--colour-muted-text);
+  margin-bottom: 24px;
+}
+
+.postcard-quote {
+  font-family: var(--font-handwriting, var(--font-body));
+  font-size: clamp(50px, 4.15vw, 82px);
+  line-height: 1.28;
+  color: var(--colour-text);
+  margin-bottom: 36px;
+}
+
+.postcard-quote::before {
+  content: "\201C";
+  color: var(--colour-accent);
+  margin-right: 8px;
+}
+
+.postcard-quote::after {
+  content: "\201D";
+  color: var(--colour-accent);
+  margin-left: 8px;
+}
+
+.postcard-author {
+  font-family: var(--font-body);
+  font-size: clamp(42px, 3vw, 58px);
+  line-height: 1.1;
+  color: var(--colour-accent);
+}
+
+.festive-banner-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.festive-banner-card::before {
+  content: "";
+  position: absolute;
+  inset: 6.5% 5.5% 8.5%;
+  border: 5px dotted var(--colour-accent);
+  border-radius: 34px;
+  pointer-events: none;
+}
+
+.festive-banner-eyebrow,
+.festive-banner-subline {
+  font-family: var(--font-body);
+  font-size: clamp(46px, 3.7vw, 70px);
+  line-height: 1.08;
+  color: var(--colour-muted-text);
+}
+
+.festive-banner-headline {
+  font-family: var(--font-headline);
+  font-size: clamp(76px, 8.4vw, 162px);
+  line-height: 0.94;
+  color: var(--colour-accent);
+  margin: 30px 0;
+  animation: festive-banner-pop 0.72s cubic-bezier(.16,.85,.28,1.2) both;
+  text-wrap: balance;
+}
+
+@keyframes festive-banner-pop {
+  0% { opacity: 0; transform: scale(0.7); }
+  72% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+body.motion-reduced .festive-banner-headline {
+  animation: none;
+}
+
+body.clean-preview .ng-preview-bar,
+body.clean-preview .ng-preview-now,
+body.clean-preview .ng-preview-badge,
+body.clean-preview .review-badge {
+  display: none !important;
+}
+
 .nextgen-foyer .two-beat-card {
   width: min(1420px, 82vw);
   text-align: center;

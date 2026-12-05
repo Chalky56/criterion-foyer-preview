@@ -211,6 +211,9 @@ function minutesToText(minutes) {
 }
 
 function posterFrame(ctx, { src, alt = "", classes = "", fallback }) {
+  if (ctx?.phase === "event") {
+    return "";
+  }
   return `<div class="poster-frame ${classes}">
       <img src="${asset(ctx, src)}" alt="${alt}" onerror="this.parentElement.classList.add('missing')">
       <div class="fallback">${fallback}</div>
@@ -275,7 +278,10 @@ function particleOverlay(item, ctx, { seed = "foyer", count = 15 } = {}) {
   return `<div class="gold-dust" aria-hidden="true" data-particle-seed="${seed}">${motes.join("")}</div>`;
 }
 
-function photoFrame(ctx, { src, alt = "", classes = "", fallback, motion = null, cover = false, style = "" }) {
+function photoFrame(ctx, { src, alt = "", classes = "", fallback, motion = null, cover = false, style = "", panel = false }) {
+  if (panel && ctx?.phase === "event") {
+    return "";
+  }
   const url = asset(ctx, src);
   const wantsMotion = motionEnabled(ctx, motion);
   const motionAttr = wantsMotion ? "true" : "false";
@@ -315,7 +321,7 @@ function videoFrame(ctx, { video, poster, alt = "", classes = "", fallback, moti
   const ext = clip.split(/[?#]/)[0].split(".").pop().toLowerCase();
   if (ext !== "webm" && ext !== "mp4") {
     warnClipOnce(`Foyer clip '${clip}' is not .webm or .mp4 - rendering its poster as a photo.`);
-    return photoFrame(ctx, { src: poster, alt, classes, fallback, motion, cover });
+    return photoFrame(ctx, { src: poster, alt, classes, fallback, motion, cover, style });
   }
   const url = asset(ctx, clip);
   const posterUrl = asset(ctx, poster);
@@ -518,7 +524,8 @@ function featureTemplate(item, ctx) {
   const showContent = show.foyer_content?.features?.[featureKey] || {};
   const eyebrow = content.eyebrow || showContent.eyebrow || "From tonight's production";
   const body = content.body || showContent.body || show.synopsis || "";
-  const footline = content.footline || showContent.footline || "Production feature";
+  const customFootline = content.footline || showContent.footline;
+  const footline = customFootline || "Production feature";
   const reviewStatus = item.review_status || content.review_status || "";
   const draftOwner = reviewStatus === "draft"
     ? (content.draft_owner || item.draft_owner || showContent.draft_owner || "Department")
@@ -530,29 +537,50 @@ function featureTemplate(item, ctx) {
     ? `<p class="review-badge">Draft \u2014 ${draftLabel}</p>`
     : "";
   const salesClass = item?.sales_intent === true ? " sales-card" : "";
+  const defaultLayout = ctx?.phase === "event" ? ctx?.theme?.festive?.default_layout : null;
+  const fullBleed = String(content.layout || item.layout || defaultLayout || "") === "full-bleed";
+  const focus = String(content.focus || "").trim();
+  const focusStyle = focus && /^[a-z0-9\s%.,-]+$/i.test(focus) ? `--photo-focus:${focus};` : "";
+  const frame = item.video
+    ? videoFrame(ctx, {
+        video: item.video,
+        poster: item.poster,
+        alt: `${title} clip`,
+        classes: fullBleed ? "feature feature-hero fullbleed-media" : "feature feature-hero contain",
+        fallback: `<strong>${caps(title)}</strong><span>${eyebrow}</span>`,
+        cover: fullBleed,
+        style: focusStyle,
+      })
+    : photoFrame(ctx, {
+        src: item.source,
+        alt: `${title} image`,
+        classes: fullBleed ? "feature feature-hero fullbleed-media" : "feature feature-hero contain",
+        fallback: `<strong>${caps(title)}</strong><span>${eyebrow}</span>`,
+        cover: fullBleed,
+        motion: fullBleed ? "drift" : null,
+        style: focusStyle,
+      });
+  if (fullBleed) {
+    return `<div class="feature-layout fullbleed-layout${salesClass}">
+      ${frame}
+      <div class="feature-caption fullbleed-banner">
+        <p class="eyebrow calm">${eyebrow}</p>
+        <h2 class="headline small" style="color:var(--poster-yellow);">${upper(title)}</h2>
+        <p class="body" style="max-width:none;">${body}</p>
+        ${badge}
+      </div>
+    </div>`;
+  }
   return `<div class="feature-layout${salesClass}">
       ${particleOverlay(item, ctx, { seed: item.id || "feature", count: 15 })}
       <div class="feature-hero">
-        ${item.video
-          ? videoFrame(ctx, {
-              video: item.video,
-              poster: item.poster,
-              alt: `${title} clip`,
-              classes: "feature feature-hero contain",
-              fallback: `<strong>${caps(title)}</strong><span>${eyebrow}</span>`,
-            })
-          : photoFrame(ctx, {
-              src: item.source,
-              alt: `${title} image`,
-              classes: "feature feature-hero contain",
-              fallback: `<strong>${caps(title)}</strong><span>${eyebrow}</span>`,
-            })}
+        ${frame}
       </div>
       <div class="feature-caption">
         <p class="eyebrow calm">${eyebrow}</p>
         <h2 class="headline small" style="color:var(--poster-yellow);">${upper(title)}</h2>
         <p class="body" style="max-width:none;">${body}</p>
-        <p class="footline">${footline}</p>
+        ${ctx?.cleanPreview === true && !customFootline ? "" : `<p class="footline">${footline}</p>`}
         ${badge}
       </div>
     </div>`;
@@ -565,7 +593,7 @@ function aboutWriterTemplate(item, ctx) {
   const body = content.body || writer.body || show.author_note || `Writer of ${show.title || "tonight's production"}.`;
   const footline = content.footline || writer.footline;
   const image_local = content.image_local || writer.image_local;
-  return `<div class="split-layout">
+  return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">About the writer</p>
           <h2 class="headline small">${upper(show.author || "The writer")}</h2>
@@ -578,6 +606,7 @@ function aboutWriterTemplate(item, ctx) {
           src: image_local,
           alt: show.author || "",
           classes: "contain",
+          panel: true,
           fallback: `<strong>${caps(show.author) || "WRITER"}</strong><span>Photo pending</span>`,
         })}
       </div>`;
@@ -1808,6 +1837,34 @@ function photoSetTemplate(item, ctx) {
   </div>`;
 }
 
+function splitLayoutClass(ctx, extra = "") {
+  return `split-layout${extra ? ` ${extra}` : ""}${ctx?.phase === "event" ? " event-no-panel" : ""}`;
+}
+
+function crackerProp() {
+  return `<div class="cracker-prop" aria-hidden="true">
+    <svg viewBox="0 0 420 420" focusable="false">
+      <g class="cracker-burst" fill="none" stroke="#e9c46a" stroke-linecap="round">
+        <path d="M210 82v-54M210 338v54M82 210H28M338 210h54" stroke-width="10"/>
+        <path d="M120 120l-40-40M300 120l40-40M120 300l-40 40M300 300l40 40" stroke-width="8"/>
+        <path d="M210 142l18 42 45 4-34 29 10 44-39-24-39 24 10-44-34-29 45-4z" fill="#e9c46a" stroke="none"/>
+      </g>
+      <g transform="translate(25,0)"><g class="cracker-left">
+        <path d="M48 160h142l18 24-18 24-18 24 18 24-18 24H48z" fill="#b92c32" stroke="#741d26" stroke-width="5"/>
+        <path d="M68 160l-34 50 34 50M132 160l-34 50 34 50" fill="none" stroke="#e9c46a" stroke-width="8"/>
+        <path d="M40 146h34v128H40z" fill="#e9c46a"/><path d="M30 162q-22 48 0 96" fill="none" stroke="#e9c46a" stroke-width="9"/>
+        <path d="M92 184l18 18-18 18-18-18zM142 224l18 18-18 18-18-18zM92 264l18 18-18 18-18-18z" fill="#f7f0dc" opacity="0.9"/>
+      </g></g>
+      <g transform="translate(-25,0)"><g class="cracker-right">
+        <path d="M230 160h142v128H230l18-24-18-24 18-24-18-24z" fill="#b92c32" stroke="#741d26" stroke-width="5"/>
+        <path d="M260 160l34 50-34 50M324 160l34 50-34 50" fill="none" stroke="#e9c46a" stroke-width="8"/>
+        <path d="M346 146h34v128h-34z" fill="#e9c46a"/><path d="M390 162q22 48 0 96" fill="none" stroke="#e9c46a" stroke-width="9"/>
+        <path d="M278 184l18 18-18 18-18-18zM328 224l18 18-18 18-18-18zM278 264l18 18-18 18-18-18z" fill="#f7f0dc" opacity="0.9"/>
+      </g></g>
+    </svg>
+  </div>`;
+}
+
 export const slideTemplates = {
   // P01 — welcome / tonight
   "welcome": (item, ctx) => {
@@ -1817,7 +1874,7 @@ export const slideTemplates = {
     const runDates = formatRange(show.run_dates && show.run_dates.first, show.run_dates && show.run_dates.last);
     const titleMark = themeMark(ctx, "title_end", "welcome");
     const title = titleMark ? titleWithEndMark(show.title, titleMark) : upper(show.title);
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">${themeMark(ctx, "eyebrow", "welcome")}Tonight at ${venue}</p>
           <h2 class="headline" style="font-size:11vw;">${title}</h2>
@@ -1863,7 +1920,7 @@ export const slideTemplates = {
       : `<p class="body">
             Running time and interval are <b>not yet confirmed</b>. Please check back nearer the performance, or ask front-of-house.
           </p>`;
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">Tonight's production</p>
           <h2 class="headline medium">${upper(show.title)}</h2>
@@ -1967,7 +2024,7 @@ export const slideTemplates = {
   // P08 — about the play
   "about-play": (item, ctx) => {
     const show = ctx.show || {};
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">About the play</p>
           <h2 class="headline small">${upper(show.tagline) || upper(show.title)}</h2>
@@ -1997,7 +2054,7 @@ export const slideTemplates = {
       : `<p class="body" style="font-style:italic; color:var(--cream); max-width:none;">
             &ldquo;${quote}&rdquo;
           </p>`;
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow calm">From the director</p>
           <h2 class="headline small outline">${upper("Director's note")}</h2>
@@ -2009,6 +2066,7 @@ export const slideTemplates = {
           src: itemContent.image_local || packContent.image_local,
           alt: show.director || "Director",
           classes: "contain",
+          panel: true,
           fallback: `<strong>${caps(show.director) || "DIRECTOR"}</strong><span>Director</span>`,
         })}
       </div>`;
@@ -2023,7 +2081,7 @@ export const slideTemplates = {
     const draftBadge = item.review_status === "draft"
       ? `<p class="review-badge">Draft &mdash; ${item.draft_label || (item.draft_owner ? `for ${item.draft_owner}'s approval` : "for approval")}</p>`
       : "";
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">${phase} film</p>
           <h2 class="headline small">${upper("Publicity film")}</h2>
@@ -2047,7 +2105,7 @@ export const slideTemplates = {
     const body = content.body || trivia.body || ctx.show?.synopsis || "";
     const image_local = content.image_local || trivia.image_local;
     const eyebrow = content.eyebrow || trivia.eyebrow || "Did you know";
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">${eyebrow}</p>
           <h2 class="headline small">${upper(headline) || upper(ctx.show?.title)}</h2>
@@ -2059,6 +2117,7 @@ export const slideTemplates = {
           src: image_local,
           alt: headline || ctx.show?.title || "",
           classes: "contain",
+          panel: true,
           fallback: `<strong>${caps(ctx.show?.title) || "DID YOU KNOW"}</strong><span>Production context</span>`,
         })}
       </div>`;
@@ -2082,7 +2141,7 @@ export const slideTemplates = {
     if (!image_local) {
       return text;
     }
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           ${text}
         </div>
@@ -2090,7 +2149,8 @@ export const slideTemplates = {
           src: image_local,
           alt: headline,
           classes: "contain",
-          fallback: `<strong>${caps(headline)}</strong><span>Our theatre</span>`,
+          panel: true,
+          fallback: `<strong>${caps(headline)}</strong><span>Our theatre</span>`
         })}
       </div>`;
   },
@@ -2099,7 +2159,7 @@ export const slideTemplates = {
   "next-production": (item, ctx) => {
     const prod = findProduction(ctx, item.production_id) || {};
     const runDates = formatRange(prod.run_dates && prod.run_dates.first, prod.run_dates && prod.run_dates.last);
-    return `<div class="split-layout sales-card">
+    return `<div class="${splitLayoutClass(ctx, "sales-card")}">
         ${particleOverlay(item, ctx, { seed: item.id || "next-production", count: 15 })}
         <div class="split-text">
           <p class="eyebrow calm">Coming up next at ${ctx.show?.venue || "our theatre"}</p>
@@ -2128,7 +2188,7 @@ export const slideTemplates = {
       .join(", ");
     const director = prod.director ? ` Directed by ${prod.director}.` : "";
     const runDates = formatRange(prod.run_dates && prod.run_dates.first, prod.run_dates && prod.run_dates.last);
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow calm">And coming later</p>
           <h2 class="headline small cyan">${upper(prod.title || "Coming soon")}</h2>
@@ -2216,7 +2276,7 @@ export const slideTemplates = {
     const eyebrow = content.eyebrow || packCopy.eyebrow || "At the bar tonight";
     const body = content.body || packCopy.body || "Beers, wines, soft drinks and snacks are being served now in the foyer bar.";
     const barImage = content.image_local || packCopy.image_local || "assets/images/bar-foyer.jpg";
-    return `<div class="split-layout sales-card">
+    return `<div class="${splitLayoutClass(ctx, "sales-card")}">
         ${particleOverlay(item, ctx, { seed: item.id || "bar-spotlight", count: 15 })}
         <div class="split-text">
           <p class="eyebrow">${eyebrow}</p>
@@ -2272,7 +2332,7 @@ export const slideTemplates = {
   "next-production-interval": (item, ctx) => {
     const prod = findProduction(ctx, item.production_id) || {};
     const runDates = formatRange(prod.run_dates && prod.run_dates.first, prod.run_dates && prod.run_dates.last);
-    return `<div class="split-layout sales-card">
+    return `<div class="${splitLayoutClass(ctx, "sales-card")}">
         ${particleOverlay(item, ctx, { seed: item.id || "next-production-interval", count: 15 })}
         <div class="split-text">
           <p class="eyebrow calm">Coming next</p>
@@ -2323,7 +2383,7 @@ export const slideTemplates = {
       ? `Tonight <span class="sep">&#8226;</span> ${barClose} close`
       : `Tonight <span class="sep">&#8226;</span> the bar is open`;
     const barImage = content.image_local || packCopy.image_local || "assets/images/bar-foyer.jpg";
-    return `<div class="split-layout sales-card">
+    return `<div class="${splitLayoutClass(ctx, "sales-card")}">
         ${particleOverlay(item, ctx, { seed: item.id || "bar-stays-open", count: 15 })}
         <div class="split-text">
           <p class="eyebrow calm">Thank you for being with us</p>
@@ -2419,11 +2479,82 @@ export const slideTemplates = {
     }
     const eyebrow = String(content.eyebrow || "").trim();
     const reduced = ctx?.reducedMotion === true;
+    if (ctx?.phase === "event") {
+      const prop = String(ctx?.theme?.festive?.joke_prop || "").trim();
+      const hasProp = prop === "cracker";
+      return `<div class="two-beat-card two-beat-event${hasProp ? "" : " two-beat-no-prop"}">
+        <div class="two-beat-copy">
+          ${eyebrow ? `<p class="eyebrow calm">${eyebrow}</p>` : ""}
+          <p class="two-beat-setup">${setup}</p>
+          <p class="two-beat-reveal"${reduced ? "" : " hidden"}>${reveal}</p>
+        </div>
+        ${hasProp ? crackerProp() : ""}
+      </div>`;
+    }
     return `<div class="two-beat-card">
         ${eyebrow ? `<p class="eyebrow calm">${eyebrow}</p>` : ""}
         <p class="two-beat-setup">${setup}</p>
         <p class="two-beat-reveal"${reduced ? "" : " hidden"}>${reveal}</p>
       </div>`;
+  },
+
+  "archive-postcard": (item, ctx) => {
+    const content = item.content || {};
+    let memory = findMemory(ctx, item.source, item.memory_id);
+    if (!memory && (content.production || content.quote || content.image_local)) {
+      memory = {
+        production: content.production || "",
+        quote: content.quote || "",
+        author: content.author || "",
+        role: content.role || "",
+        image_local: content.image_local || item.source,
+      };
+    }
+    const photo = String(memory?.image_local || "").trim();
+    const quote = String(memory?.quote || "").trim();
+    const author = String(memory?.author || "").trim();
+    const role = String(memory?.role || "").trim();
+    if (!photo || !quote || !author) {
+      return "";
+    }
+    const postmark = String(content.postmark || "").trim();
+    const production = String(memory?.production || "").trim();
+    const year = productionYear(production);
+    const title = productionTitle(production);
+    const productionLine = production ? `${title}${year ? ` &mdash; ${year}` : ""}` : "";
+    return `<div class="archive-postcard">
+      <div class="postcard-photo-wrap">
+        <div class="postcard-stamp"><svg viewBox="0 0 90 90" aria-hidden="true" focusable="false"><path d="M45 12l18 24h-10l16 22H21l16-22H27z" fill="#2f7d46"/><rect x="40" y="58" width="10" height="14" fill="#6b4420"/><path d="M18 78h54" stroke="#fbfdff" stroke-width="5" stroke-linecap="round"/></svg></div>
+        ${postmark ? `<div class="postmark-cluster"><div class="postcard-postmark" aria-hidden="true"><svg class="postmark-waves" viewBox="0 0 116 76" focusable="false"><path d="M-4 27q10-8 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="rgba(38,52,68,0.42)" stroke-width="3" stroke-linecap="round"/><path d="M-4 51q10-8 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="rgba(38,52,68,0.42)" stroke-width="3" stroke-linecap="round"/></svg></div><span class="postcard-postmark-label">${postmark}</span></div>` : ""}
+        ${photoFrame(ctx, {
+          src: photo,
+          alt: `${author} archive photograph`,
+          classes: "postcard-photo contain",
+          motion: false,
+          fallback: `<strong>ARCHIVE</strong><span>photograph pending</span>`,
+        })}
+      </div>
+      <div class="postcard-text">
+        ${productionLine ? `<p class="postcard-production">${productionLine}</p>` : ""}
+        <p class="postcard-quote">${quote}</p>
+        <p class="postcard-author">${author}${role ? `, ${role}` : ""}</p>
+      </div>
+    </div>`;
+  },
+
+  "festive-banner": (item, ctx) => {
+    const content = item.content || {};
+    const headline = String(content.headline || "").trim();
+    if (!headline) {
+      return "";
+    }
+    const eyebrow = String(content.eyebrow || "").trim();
+    const subline = String(content.subline || "").trim();
+    return `<div class="festive-banner-card">
+      ${eyebrow ? `<p class="festive-banner-eyebrow">${eyebrow}</p>` : ""}
+      <h2 class="festive-banner-headline">${headline}</h2>
+      ${subline ? `<p class="festive-banner-subline">${subline}</p>` : ""}
+    </div>`;
   },
 
   // Generic large-image feature slide (image is the point, text is caption).
@@ -2453,7 +2584,7 @@ export const slideTemplates = {
   "next-production-postshow": (item, ctx) => {
     const prod = findProduction(ctx, item.production_id) || {};
     const runDates = formatRange(prod.run_dates && prod.run_dates.first, prod.run_dates && prod.run_dates.last);
-    return `<div class="split-layout sales-card">
+    return `<div class="${splitLayoutClass(ctx, "sales-card")}">
         ${particleOverlay(item, ctx, { seed: item.id || "next-production-postshow", count: 15 })}
         <div class="split-text">
           <p class="eyebrow calm">Book your next visit</p>
@@ -2481,7 +2612,7 @@ export const slideTemplates = {
     // own punctuation, not the old range separator - it stays.
     const directedBy = prod.director ? `Directed by ${prod.director}` : "";
     const footline = [runDates, directedBy].filter(Boolean).join(` <span class="sep">/</span> `);
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow calm">Coming later at ${ctx.show?.venue || "our theatre"}</p>
           <h2 class="headline small cyan">${upper(prod.title || "Coming soon")}</h2>
@@ -2509,7 +2640,7 @@ export const slideTemplates = {
       ? `A visiting production by ${show.author} at ${show.venue}.`
       : `A visiting production at ${show.venue || "Criterion Theatre"}.`);
     const footline = vc.footline || plain(show.tagline) || "";
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">Visiting company</p>
           <h2 class="headline small">${name}</h2>
@@ -2664,7 +2795,7 @@ export const slideTemplates = {
     if (!src) {
       return `<div class="holding-wind-down">${textBlock}</div>`;
     }
-    return `<div class="split-layout holding-wind-down">
+    return `<div class="${splitLayoutClass(ctx, "holding-wind-down")}">
         <div class="split-text">
           ${textBlock}
         </div>

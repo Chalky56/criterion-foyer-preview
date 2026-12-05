@@ -31,6 +31,7 @@
   import { loadTheme } from "./js/theme-loader.js?v=20260909motion3";
   import { Scheduler } from "./js/scheduler.js?v=20260909motion3";
   import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods } from "./js/slide-templates.js?v=20261012perf1";
+  import { createFestiveLayer } from "./js/festive-layer.js?v=20261204festive1";
 
   const params = new URLSearchParams(window.location.search);
   const dwellSeconds = params.get("dwell");
@@ -93,6 +94,7 @@
 
   // --- Preview / review mode (?preview=1) state. Inert in broadcast. ---
   const preview = params.get("preview") === "1";
+  const cleanPreview = preview && params.get("clean") === "1";
   const requestedEventMood = (params.get("mood") || "").trim();
   let previewPaused = false;
   let previewDwellOverride = null;
@@ -105,9 +107,11 @@
   let previewLinkNotice = "";
   const stage = document.getElementById("stage");
   const caption = document.getElementById("caption");
+  const festiveLayer = createFestiveLayer(document.querySelector(".ng-ambient"));
   const showLabel = document.getElementById("show-label");
   const phaseLabel = document.getElementById("phase-label");
   document.body.dataset.phase = route?.phase || "unavailable";
+  if (cleanPreview) document.body.classList.add("clean-preview");
   let scheduler = null;
   let schedulerPlaylist = null;
   let schedulerOptions = null;
@@ -185,6 +189,10 @@
   }
 
   function setCaption(item) {
+    if (typeof cleanPreview !== "undefined" && cleanPreview) {
+      caption.textContent = "";
+      return;
+    }
     if (preview && route?.phase === "event" && ctx?.eventPreviewAll === true && item) {
       const moods = eventItemMoods(item);
       caption.textContent = moods?.length ? `moods: ${moods.join(" / ")}` : "mood: every mood";
@@ -307,6 +315,15 @@
       readout.textContent = mode;
     }
     setStoryPaused(previewPaused);
+    if (ctx) {
+      ctx.reducedMotion = document.body.classList.contains("motion-reduced");
+      festiveLayer.update({
+        theme: resolvedTheme,
+        mood: route?.phase === "event" ? document.body.dataset.eventMood || null : null,
+        phase: route?.phase,
+        reducedMotion: ctx.reducedMotion,
+      });
+    }
     updateMotionNotice();
   }
 
@@ -440,9 +457,17 @@
     } else {
       delete document.body.dataset.eventMood;
     }
+    festiveLayer.update({
+      theme: resolvedTheme,
+      mood: route?.phase === "event" ? document.body.dataset.eventMood || null : null,
+      phase: route?.phase,
+      reducedMotion: document.body.classList.contains("motion-reduced"),
+    });
     fitPhotoWindows();
     remainingMs = ((preview && previewDwellOverride) || entry.dwell_seconds || 5) * 1000;
+    stage.style.setProperty("--fullbleed-dwell-time", `${remainingMs / 1000}s`);
     armTwoBeat(entry);
+    festiveLayer.noteCard(entry);
     setStoryPaused(preview && previewPaused);
     if (entry.template === "countdown") {
       updateCountdown();
@@ -878,6 +903,8 @@
       // stand-in) regardless of the clock - ruling 4.
       pip: route?.pip === true,
       performancePreview: preview && route?.phase === "performance",
+      phase: route?.phase,
+      cleanPreview,
       reducedMotion: document.body.classList.contains("motion-reduced"),
     };
     if (route?.phase === "event" && preview && requestedEventMood) {
@@ -1256,6 +1283,11 @@
     }
     previewBarBuilt = true;
     document.body.classList.add("ng-preview");
+    if (cleanPreview) {
+      fitPreviewCanvas();
+      window.addEventListener("resize", fitPreviewCanvas);
+      return;
+    }
     // Bundles built for the GitHub Pages preview site carry site:"preview" in
     // build-info.json (export_foyer.py --site preview). On those, the bar is
     // addressed to the director: plainer title, no HOLDING tab (its state
@@ -1400,7 +1432,7 @@
       await advance();
     }
     if (deepLinkTarget && !ctx?.eventMoodError) {
-      previewPause();
+      if (!cleanPreview) previewPause();
       previewJump(deepLinkTarget.item.id);
     }
     if (preview) {

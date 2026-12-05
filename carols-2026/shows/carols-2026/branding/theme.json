@@ -1,25 +1,28 @@
 {
   "schema_version": 1,
   "name": "carols-2026",
-  "label": "The Christmas Cracker - vintage postcard",
-  "description": "Carols 2026 (design note D5): a vintage Christmas postcard over Direction A. Holly-green ground, cream words, gold for emphasis, cracker red as a motif only. IM Fell English throughout (an approved, installed font: a period printer's face that reads like an old card). Snow motes on.",
+  "label": "The Christmas Cracker - festive (C30)",
+  "description": "Carols 2026: kitsch Christmas over the C30 festive layer (David, 4-5 Dec 2026). Four mood backdrops with embossed patterns and edge scenes, snowline, falling snow, Santa fly-bys in the main stretch, the snapping cracker on jokes, full-screen pictures and clips. Mountains of Christmas headlines, Fredoka body, Homemade Apple on the postcards.",
   "colours": {
     "ground": "#10261C",
-    "accent": "#E9C46A",
+    "accent": "#F7DA8A",
     "secondary": "#B8232F",
-    "text": "#F5EEDC",
-    "muted_text": "#CFC4A4"
+    "text": "#FFF8EC",
+    "muted_text": "#E8DFC4"
   },
   "_colour_notes": {
-    "method": "WCAG 2 relative luminance against the ground, measured 4 Dec 2026 (Cowork).",
-    "text": "Cream, 13.79:1 (body floor 10:1).",
-    "accent": "Gold, 9.55:1 (emphasis floor 7:1).",
-    "muted_text": "Parchment, 9.18:1 (muted floor 7:1).",
-    "secondary": "Cracker red, 2.52:1 - RULE AND MOTIF COLOUR ONLY, never text (C17 colour rule)."
+    "method": "WCAG 2 relative luminance, 5 Dec 2026 (Cowork): each text colour against every mood ground AND against that ground lifted 18% (headroom for pattern highlights).",
+    "text": "Cream #FFF8EC: lowest 10.48:1 (arrivals, lifted). Body floor 10:1.",
+    "accent": "Pale gold #F7DA8A: lowest 8.09:1 (arrivals, lifted). Emphasis floor 7:1.",
+    "muted_text": "Parchment #E8DFC4: lowest 8.31:1 (arrivals, lifted). Muted floor 7:1.",
+    "secondary": "Cracker red - RULE AND MOTIF COLOUR ONLY, never text (C17 colour rule).",
+    "grounds": "Mood grounds deepened slightly from the concept sketches (warm-up #1f2d4f, arrivals #123a27, main #64101a) so cream clears 10:1 with room for the embossing."
   },
   "fonts": {
-    "headline": "IM Fell English",
-    "body": "IM Fell English"
+    "headline": "Mountains of Christmas",
+    "body": "Fredoka",
+    "eyebrow": "Fredoka",
+    "handwriting": "Homemade Apple"
   },
   "headline_case": "as_written",
   "watermark": {
@@ -38,7 +41,48 @@
   },
   "motion": {
     "photos": true,
-    "particles": true
+    "particles": false
   },
-  "_motion_notes": "Particles on: the house motes read as gentle snow on a green ground. Turn off if they look like Popcorn."
+  "_motion_notes": "Gold-dust particles off: the festive snow replaces them.",
+  "festive": {
+    "snowline": true,
+    "snow": {
+      "density": 0.6
+    },
+    "flyby": {
+      "every_seconds": 180,
+      "moods": [
+        "main"
+      ],
+      "greeting_cards": true
+    },
+    "default_layout": "full-bleed",
+    "joke_prop": "cracker",
+    "moods": {
+      "warm-up": {
+        "ground": "#1f2d4f",
+        "pattern": "snowflake",
+        "scene": "rooftops",
+        "snow": 0.4
+      },
+      "arrivals": {
+        "ground": "#123a27",
+        "pattern": "holly",
+        "scene": "fairy-lights",
+        "snow": 0.6
+      },
+      "main": {
+        "ground": "#64101a",
+        "pattern": "candy-stripe",
+        "scene": "tinsel",
+        "snow": 0.7
+      },
+      "last-orders": {
+        "ground": "#0b1630",
+        "pattern": "stars",
+        "scene": "moon-horizon",
+        "snow": 0.3
+      }
+    }
+  }
 }

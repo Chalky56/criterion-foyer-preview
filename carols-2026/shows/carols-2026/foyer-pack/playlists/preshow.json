@@ -34,9 +34,8 @@
         "headline": "The Christmas Cracker",
         "body": "Carols from 20:00. The bar is open all evening."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Was the 'welcome' template, which is built for plays (11vw title, 'BY <author>' line): it spilled 7.8 px and printed a bare 'BY'. Feature card instead, 4 Dec 2026."
     },
     {
@@ -51,9 +50,8 @@
       },
       "video": "videos/merry-christmas-v3.webm",
       "poster": "videos/merry-christmas-v3.jpg",
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Clip reused from the SiL pack (videos/merry-christmas-v3.webm, David's render, Dec 2026)."
     },
     {
@@ -68,55 +66,51 @@
         "headline": "Carols, mince pies and terrible jokes",
         "footline": "Sing loudly. Descants welcome."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Still reused from the SiL pack (assets/house-video/carols-night.jpg, from Chris Firth's house video)."
     },
     {
       "kind": "anchor",
       "id": "greet-seasons",
-      "template": "did-you-know-criterion",
+      "template": "festive-banner",
       "every_n": 4,
       "dwell_seconds": 11,
       "content": {
         "eyebrow": "Season's greetings",
-        "headline": "Merry Christmas from the Criterion",
-        "body": "From the cast, the crew, the bar, the box office and everyone in between."
+        "headline": "Merry Christmas",
+        "subline": "from the cast, the crew, the bar and everyone in between"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "anchor",
       "id": "greet-new-year",
-      "template": "did-you-know-criterion",
+      "template": "festive-banner",
       "every_n": 4,
       "dwell_seconds": 11,
       "content": {
         "eyebrow": "See you in 2027",
         "headline": "Happy New Year",
-        "body": "Thank you for a brilliant year of theatre in Earlsdon."
+        "subline": "thank you for a brilliant year of theatre in Earlsdon"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "anchor",
       "id": "greet-safe-home",
-      "template": "did-you-know-criterion",
+      "template": "festive-banner",
       "every_n": 4,
       "dwell_seconds": 11,
       "content": {
         "eyebrow": "Last orders soon",
-        "headline": "Merry Christmas, and a very Happy New Year",
-        "body": "Thank you for singing, baking, pouring and laughing with us tonight."
+        "headline": "Merry Christmas",
+        "subline": "and a very Happy New Year - safe home"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "anchor",
@@ -156,9 +150,8 @@
           }
         ]
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Season list copied from the SiL postshow card (criteriontheatre.co.uk/news/202, checked 11 Oct 2026). Recheck before publishing."
     },
     {
@@ -168,9 +161,22 @@
       "every_n": 6,
       "dwell_seconds": 12,
       "production_ref": "next_productions.json#appropriate-2027",
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
+    },
+    {
+      "kind": "anchor",
+      "id": "greet-welcome-banner",
+      "template": "festive-banner",
+      "every_n": 4,
+      "dwell_seconds": 11,
+      "content": {
+        "eyebrow": "Tonight at the Criterion",
+        "headline": "Merry Christmas",
+        "subline": "carols from 20:00 - the bar is open"
+      },
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -183,9 +189,8 @@
         "headline": "What do you call a man who claps at Christmas?",
         "body": "Santa Clap."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -198,9 +203,8 @@
         "headline": "What do snowmen eat for lunch?",
         "body": "Iceburgers."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -213,9 +217,8 @@
         "headline": "Why did the turkey join the band?",
         "body": "It had the drumsticks."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -228,9 +231,8 @@
         "headline": "What do you call an old snowman?",
         "body": "Water."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -243,9 +245,8 @@
         "headline": "Why is it getting harder to buy advent calendars?",
         "body": "Their days are numbered."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -258,9 +259,8 @@
         "headline": "What do you get if you cross a bell with a skunk?",
         "body": "Jingle smells."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -273,9 +273,8 @@
         "headline": "Who hides in the bakery at Christmas?",
         "body": "A mince spy."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -288,9 +287,8 @@
         "headline": "What do elves learn at school?",
         "body": "The elf-abet."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -303,9 +301,8 @@
         "headline": "How does Good King Wenceslas like his pizza?",
         "body": "Deep pan, crisp and even."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -318,9 +315,8 @@
         "headline": "What's the most popular wine at Christmas?",
         "body": "'I don't like sprouts!'"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -333,9 +329,8 @@
         "headline": "Why did the Christmas tree go to the barber?",
         "body": "It needed a trim."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -348,9 +343,8 @@
         "headline": "What do you call Santa when he stops moving?",
         "body": "Santa Pause."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -363,9 +357,8 @@
         "headline": "What do reindeer hang on their Christmas trees?",
         "body": "Horn-aments."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -378,9 +371,8 @@
         "headline": "Why don't crabs give presents?",
         "body": "They're shellfish."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -393,9 +385,8 @@
         "headline": "What did the stamp say to the Christmas card?",
         "body": "Stick with me and we'll go places."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -408,9 +399,8 @@
         "headline": "What's green, covered in tinsel and goes 'ribbet ribbet'?",
         "body": "Mistle-toad."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -423,9 +413,8 @@
         "headline": "Why was the snowman looking through the carrots?",
         "body": "He was picking his nose."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -438,9 +427,8 @@
         "headline": "What does Father Christmas suffer from if he gets stuck in a chimney?",
         "body": "Claus-trophobia."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -453,9 +441,8 @@
         "headline": "How do sheep say Merry Christmas?",
         "body": "Fleece Navidad."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -468,9 +455,8 @@
         "headline": "What's the best Christmas present?",
         "body": "A broken drum. You can't beat it."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -483,9 +469,8 @@
         "headline": "Why did the actor fall through the floorboards?",
         "body": "It was just a stage he was going through."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -498,9 +483,8 @@
         "headline": "How many stage managers does it take to change a light bulb?",
         "body": "None. 'I SAID, stand by LX 47.'"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -513,9 +497,8 @@
         "headline": "What's a lighting designer's favourite carol?",
         "body": "O Little Town of Bethle-LED."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -528,9 +511,8 @@
         "headline": "Why did the set builder bring a ladder to the carol service?",
         "body": "He'd heard the descants were going up."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -543,9 +525,8 @@
         "headline": "What did the prompt say to the actor on opening night?",
         "body": "'Line?' 'No, I'm fine.' 'No, I meant your line.'"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -558,9 +539,8 @@
         "headline": "Why do panto villains never get Christmas cards?",
         "body": "Everyone says they're behind them."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -573,9 +553,8 @@
         "headline": "How do you get a Criterion actor off your doorstep?",
         "body": "Pay for the pizza."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -588,9 +567,8 @@
         "headline": "Why did Shakespeare only write in ink?",
         "body": "Pencils confused him: 2B or not 2B?"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -603,9 +581,8 @@
         "headline": "What's an actor's favourite Christmas food?",
         "body": "Ham."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -618,9 +595,8 @@
         "headline": "What's the difference between a sound engineer and a pizza?",
         "body": "A pizza can feed a family of four."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -633,9 +609,8 @@
         "headline": "Why was the stage manager calm at the interval?",
         "body": "She'd already had her cue."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -648,9 +623,8 @@
         "headline": "What did Henslowe say when the theatre ran out of mince pies?",
         "body": "'It's a mystery.'"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -663,9 +637,8 @@
         "headline": "What's the wardrobe department's favourite carol?",
         "body": "Silent Night, as long as nobody touches the hems."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -678,9 +651,8 @@
         "headline": "Why did the bar volunteer get a medal?",
         "body": "Outstanding in her field of pints."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -693,9 +665,8 @@
         "headline": "What's the Criterion's favourite Christmas tree?",
         "body": "A fir-st night special."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -708,9 +679,8 @@
         "headline": "What do you call a reindeer with no eyes?",
         "body": "No idea."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -723,9 +693,8 @@
         "headline": "What do you call a reindeer with no eyes and no legs?",
         "body": "Still no idea."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -738,9 +707,8 @@
         "headline": "Why couldn't the skeleton go to the Christmas party?",
         "body": "He had no body to go with."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -753,9 +721,8 @@
         "headline": "What did Adam say on the day before Christmas?",
         "body": "'It's Christmas, Eve.'"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -768,9 +735,8 @@
         "headline": "What's the worst thing about being one of Santa's elves?",
         "body": "Low elf-esteem."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -783,9 +749,8 @@
         "headline": "How many gifts in all does the true love give in The Twelve Days of Christmas?",
         "body": "364. One for every day of the year, bar one."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -798,9 +763,8 @@
         "headline": "Which Shakespeare play is named after the last night of Christmas?",
         "body": "Twelfth Night."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -813,9 +777,8 @@
         "headline": "Which Shakespeare character exits 'pursued by a bear'?",
         "body": "Antigonus, in The Winter's Tale."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -828,9 +791,8 @@
         "headline": "Which country sends London the Trafalgar Square Christmas tree every year?",
         "body": "Norway, every year since 1947."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -843,9 +805,8 @@
         "headline": "What makes the bang in a Christmas cracker?",
         "body": "A strip of card with a tiny dab of silver fulminate."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -858,9 +819,8 @@
         "headline": "How many points does a snowflake have?",
         "body": "Six. Every single time."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -873,9 +833,8 @@
         "headline": "What is Scrooge's first name?",
         "body": "Ebenezer."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -888,9 +847,8 @@
         "headline": "In what year did this building become a theatre?",
         "body": "1960. It had been a Methodist chapel since 1884."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -903,9 +861,8 @@
         "headline": "In what year did the Criterion stage its first production?",
         "body": "1955. The archive starts with 'Meet A Body'."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -918,9 +875,8 @@
         "headline": "What do you shout when the villain creeps up on the panto hero?",
         "body": "'He's behind you!'"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -933,9 +889,8 @@
         "headline": "Which German Christmas loaf hides a seam of marzipan?",
         "body": "Stollen."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -948,9 +903,8 @@
         "headline": "What does 'wassail' mean, roughly?",
         "body": "'Be well' - from the old greeting 'waes hael'."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -963,9 +917,8 @@
         "headline": "Where was 'Silent Night' first sung, in 1818?",
         "body": "Oberndorf, Austria - to a guitar."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -978,9 +931,8 @@
         "headline": "Which Coventry carol comes from a medieval play?",
         "body": "The Coventry Carol - 'Lully, lullay'."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -993,9 +945,8 @@
         "headline": "How many productions has the Criterion staged since 1955?",
         "body": "Over 450. All of them by volunteers."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1008,9 +959,8 @@
         "headline": "The crackers were a sweet-shop idea",
         "body": "London confectioner Tom Smith wrapped sweets in twists of paper in the 1840s. The bang came later."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1023,9 +973,8 @@
         "headline": "Mince pies used to contain mince",
         "body": "Real meat, with fruit and spice. The meat quietly left the recipe centuries later."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1038,9 +987,8 @@
         "headline": "A Christmas Carol sold out by Christmas Eve",
         "body": "Dickens published it on 19 December 1843. The first printing was gone in days."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1053,9 +1001,8 @@
         "headline": "The first Christmas card was 1843",
         "body": "Henry Cole commissioned it, because he was too busy to write all his letters."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1068,9 +1015,8 @@
         "headline": "Twelfth Night was a party play",
         "body": "Shakespeare named it for the end of Christmas. Its first recorded performance was in 1602, at Middle Temple."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1083,9 +1029,8 @@
         "headline": "Coventry's own carol came from a play",
         "body": "The Coventry Carol was sung in the city's medieval mystery plays, staged by the trade guilds."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1098,9 +1043,8 @@
         "headline": "Christmas Day 1940, from the ruins",
         "body": "Six weeks after the Blitz, the BBC broadcast its Christmas service from Coventry Cathedral's ruins."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1113,9 +1057,8 @@
         "headline": "The Royal Christmas message went on TV in 1957",
         "body": "Before that it was radio only, ever since 1932."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1128,9 +1071,8 @@
         "headline": "Rudolph is younger than this theatre's building",
         "body": "He was invented in 1939, for a department store's Christmas booklet."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1143,9 +1085,8 @@
         "headline": "Stir-up Sunday",
         "body": "The last Sunday before Advent is when Christmas puddings are traditionally stirred. Make a wish."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1158,9 +1099,8 @@
         "headline": "Victoria and Albert popularised the tree",
         "body": "A picture of the royal family round a tree in 1848 sent Britain out to buy one."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1173,9 +1113,8 @@
         "headline": "Panto at the Criterion",
         "body": "The Babes in the Wood, 1988. There was a dame, a villain and, apparently, an ironing fairy."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1188,9 +1127,8 @@
         "headline": "No paid staff. None.",
         "body": "Every actor, technician, bar volunteer and baker here tonight does it for love."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1204,15 +1142,14 @@
         "headline": "Meet A Body, 1955",
         "body": "Where the archive begins. Directed by Geoff Bennett, who also played Sir Gregory Upshott."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "archive/production/1 (checked 4 Dec 2026). Image: archive photo 1, downloaded by David 4 Dec 2026 (723x500)."
     },
     {
       "kind": "wildcard",
       "id": "past-1962-inherit-the-wind",
-      "template": "archive-memory",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
@@ -1220,17 +1157,17 @@
         "quote": "The production was stunning; a huge cast of very talented actors.",
         "author": "Geoff Firth",
         "role": "Christmas Past: the 1960s",
-        "image_local": "assets/archive/inherit-the-wind-1962.jpg"
+        "image_local": "assets/archive/inherit-the-wind-1962.jpg",
+        "postmark": "EARLSDON 1962"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Excerpt of Geoff Firth's memory, archive/production/26 (checked 4 Dec 2026). Image from the Popcorn pack's archive set (photo 4337)."
     },
     {
       "kind": "wildcard",
       "id": "past-1965-the-devils",
-      "template": "archive-memory",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
@@ -1238,71 +1175,71 @@
         "quote": "My first play (aged 12) and Geoff got my name wrong, not John but Steve Higgins!",
         "author": "Steve Higgins",
         "role": "Christmas Past: the 1960s",
-        "image_local": "assets/archive/the-devils-1965.jpg"
+        "image_local": "assets/archive/the-devils-1965.jpg",
+        "postmark": "EARLSDON 1965"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Steve Higgins' memory, archive/production/54 (checked 4 Dec 2026). Image: archive photo 42, downloaded by David 4 Dec 2026."
     },
     {
       "kind": "wildcard",
       "id": "past-1971-crime",
-      "template": "archive-memory",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
         "production": "Crime And Punishment (1971)",
-        "quote": "\u2026In those days, money was tight and materials short\u2026 All nails were recovered and straightened\u2026",
+        "quote": "\u2026money was tight and materials short\u2026 All nails were recovered and straightened\u2026",
         "author": "Karl Stafford",
         "role": "Christmas Past: the 1970s",
-        "image_local": "assets/archive/crime-and-punishment-1971.jpg"
+        "image_local": "assets/archive/crime-and-punishment-1971.jpg",
+        "postmark": "EARLSDON 1971"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
     },
     {
       "kind": "wildcard",
       "id": "past-1973-guys",
-      "template": "archive-memory",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
         "production": "Guys And Dolls (1973)",
-        "quote": "My father played Sky Masterson\u2026 a ring box was needed for the proposal scene. 'I have a ring box,' I enthusiastically chirped\u2026",
+        "quote": "My father played Sky Masterson\u2026 'I have a ring box,' I enthusiastically chirped\u2026",
         "author": "Marcus Pugh",
         "role": "Christmas Past: the 1970s",
-        "image_local": "assets/archive/guys-and-dolls-1973.jpg"
+        "image_local": "assets/archive/guys-and-dolls-1973.jpg",
+        "postmark": "EARLSDON 1973"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
     },
     {
       "kind": "wildcard",
       "id": "past-1981-funny",
-      "template": "archive-memory",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
         "production": "Funny Peculiar (1981)",
-        "quote": "Mr. Ruscoe decided to put ice water in the bottle he squirted down my trousers\u2026 I had my revenge for the final scene of the play.",
+        "quote": "Mr. Ruscoe\u2026 put ice water in the bottle he squirted down my trousers\u2026",
         "author": "Terry Nicholls",
         "role": "Christmas Past: the 1980s",
-        "image_local": "assets/archive/funny-peculiar-1981.jpg"
+        "image_local": "assets/archive/funny-peculiar-1981.jpg",
+        "postmark": "EARLSDON 1981"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
     },
     {
       "kind": "wildcard",
       "id": "past-1988-babes",
-      "template": "archive-memory",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
@@ -1310,35 +1247,35 @@
         "quote": "At the time I thought there was an ironing fairy. My mum, as it turned out.",
         "author": "Chris Firth",
         "role": "Christmas Past: the 1980s - and tonight's compere",
-        "image_local": "assets/archive/babes-in-the-wood-1988.jpg"
+        "image_local": "assets/archive/babes-in-the-wood-1988.jpg",
+        "postmark": "EARLSDON 1988"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
     },
     {
       "kind": "wildcard",
       "id": "past-1997-arsenic",
-      "template": "archive-memory",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
         "production": "Arsenic And Old Lace (1997)",
-        "quote": "The wonderful Doug Griffiths had to recite a list of countries every night\u2026 never quite got them in the same order or indeed the same list.",
+        "quote": "\u2026a list of countries every night\u2026 never quite got them in the same order\u2026",
         "author": "Nicole Firth",
         "role": "Christmas Past: the 1990s",
-        "image_local": "assets/archive/arsenic-and-old-lace-1997.jpg"
+        "image_local": "assets/archive/arsenic-and-old-lace-1997.jpg",
+        "postmark": "EARLSDON 1997"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
     },
     {
       "kind": "wildcard",
       "id": "past-2005-forbidden",
-      "template": "archive-memory",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
@@ -1348,15 +1285,14 @@
         "role": "Christmas Past: the 2000s",
         "image_local": "assets/archive/forbidden-planet-2005.jpg"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
     },
     {
       "kind": "wildcard",
       "id": "past-2006-daisy",
-      "template": "archive-memory",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
@@ -1366,27 +1302,26 @@
         "role": "Christmas Past: the 2000s",
         "image_local": "assets/archive/daisy-pulls-it-off-2006.jpg"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
     },
     {
       "kind": "wildcard",
       "id": "past-2012-spies",
-      "template": "archive-memory",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
         "production": "Single Spies (2012)",
-        "quote": "\u2026On the opening night there was a severe snowstorm\u2026 [he] made his first entrance into my Moscow flat covered in real snow!",
+        "quote": "\u2026On the opening night\u2026 [he] made his first entrance\u2026 covered in real snow!",
         "author": "Phil Reynolds",
         "role": "Christmas Past: the 2010s",
-        "image_local": "assets/archive/single-spies-2012.jpg"
+        "image_local": "assets/archive/single-spies-2012.jpg",
+        "postmark": "EARLSDON 2012"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
     },
     {
@@ -1406,9 +1341,8 @@
           }
         ]
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Wording and image reused from the SiL postshow card (production/498, checked 1 Dec 2026)."
     },
     {
@@ -1428,9 +1362,8 @@
           }
         ]
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Image and credits from the SiL pack (production/521, checked 1 Dec 2026)."
     },
     {
@@ -1445,9 +1378,8 @@
         "body": "Debra Relton Elves directed, with a live band hidden offstage.",
         "image_local": "assets/posters/tommy-2026.jpg"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "archive/production/545 (checked 4 Dec 2026). Poster 545, downloaded by David 4 Dec 2026."
     },
     {
@@ -1462,9 +1394,8 @@
         "body": "Steven Moffat's comedy of very bad manners, directed by John Ruscoe. Reviewers loved the new side screens.",
         "image_local": "assets/posters/the-unfriend-2026.jpg"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "archive/production/546 (checked 4 Dec 2026). Poster 546, downloaded by David 4 Dec 2026."
     },
     {
@@ -1480,9 +1411,8 @@
       },
       "video": "videos/springboard-strike-timelapse.webm",
       "poster": "videos/springboard-strike-timelapse.jpg",
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Timelapse reused from the SiL pack."
     },
     {
@@ -1497,9 +1427,8 @@
         "body": "Ben Elton's dark comedy, directed by Dean Sheridan. One scene played live on a TV screen.",
         "image_local": "assets/posters/popcorn-2026.jpg"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "archive/production/548 (checked 4 Dec 2026). Poster from shows/_archive/popcorn-2026."
     },
     {
@@ -1514,9 +1443,8 @@
         "headline": "Lovett",
         "body": "Boondog Theatre came to visit, with Jamie Firth directing. We kept the pies."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Visiting company (not in the Criterion archive). Poster from shows/_archive/lovett-2026/foyer-pack/assets/derived/tour-poster.jpg. David to check the wording."
     },
     {
@@ -1540,9 +1468,8 @@
           }
         ]
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "archive/production/549 (checked 4 Dec 2026); photos from shows/_archive/underdog-2026 (company-01, company-04)."
     },
     {
@@ -1566,9 +1493,8 @@
           }
         ]
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Chris Firth's dress-rehearsal photographs, as used in the SiL pack."
     },
     {
@@ -1591,9 +1517,8 @@
           }
         ]
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "SiL rehearsal photos, as used in the SiL pack."
     },
     {
@@ -1627,9 +1552,8 @@
           }
         ]
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "SiL set-build photos, as used in the SiL pack."
     },
     {
@@ -1643,76 +1567,71 @@
         "headline": "Seven productions, one dog",
         "body": "Tommy, The Unfriend, Springboard, Popcorn, Lovett, Underdog and Shakespeare in Love. All made, sold and poured by volunteers."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
       "id": "award-a1",
-      "template": "did-you-know-criterion",
+      "template": "feature",
       "tag": "awards",
+      "source": "assets/craft/pork-pie-finish.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Best Supporting Prop",
-        "body": "And the winner is... The giant star-shaped pork pie (Underdog).",
-        "image_local": "assets/craft/pork-pie-finish.jpg"
+        "body": "And the winner is... The giant star-shaped pork pie (Underdog)."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Facts from the archive production pages and the 2026 packs. Chris Firth to vet in case these tread on his set."
     },
     {
       "kind": "wildcard",
       "id": "award-a2",
-      "template": "did-you-know-criterion",
+      "template": "feature",
       "tag": "awards",
+      "source": "assets/craft/sugar-glass-finished.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Most Breakable Performance",
-        "body": "And the winner is... Home-made sugar glass (Underdog).",
-        "image_local": "assets/craft/sugar-glass-finished.jpg"
+        "body": "And the winner is... Home-made sugar glass (Underdog)."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Facts from the archive production pages and the 2026 packs. Chris Firth to vet in case these tread on his set."
     },
     {
       "kind": "wildcard",
       "id": "award-a3",
-      "template": "did-you-know-criterion",
+      "template": "feature",
       "tag": "awards",
+      "source": "assets/photos/sil-casper.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Best Performance by a Dog",
-        "body": "And the winner is... Casper, as Spot (Shakespeare in Love).",
-        "image_local": "assets/photos/sil-casper.jpg"
+        "body": "And the winner is... Casper, as Spot (Shakespeare in Love)."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Facts from the archive production pages and the 2026 packs. Chris Firth to vet in case these tread on his set."
     },
     {
       "kind": "wildcard",
       "id": "award-a4",
-      "template": "did-you-know-criterion",
+      "template": "feature",
       "tag": "awards",
+      "source": "assets/set-build/boat-aboard.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Best Vessel",
-        "body": "And the winner is... The boat the set team built from scratch (Shakespeare in Love).",
-        "image_local": "assets/set-build/boat-aboard.jpg"
+        "body": "And the winner is... The boat the set team built from scratch (Shakespeare in Love)."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Facts from the archive production pages and the 2026 packs. Chris Firth to vet in case these tread on his set."
     },
     {
@@ -1727,9 +1646,8 @@
         "body": "And the winner is... The gunshots in Act II (Popcorn).",
         "image_local": "assets/posters/popcorn-2026.jpg"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Facts from the archive production pages and the 2026 packs. Chris Firth to vet in case these tread on his set."
     },
     {
@@ -1744,9 +1662,8 @@
         "body": "And the winner is... The live band, playing offstage (Tommy).",
         "image_local": "assets/posters/tommy-2026.jpg"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Facts from the archive production pages and the 2026 packs. Chris Firth to vet in case these tread on his set."
     },
     {
@@ -1761,9 +1678,8 @@
         "body": "And the winner is... The side screens for every scene change (The Unfriend).",
         "image_local": "assets/posters/the-unfriend-2026.jpg"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Facts from the archive production pages and the 2026 packs. Chris Firth to vet in case these tread on his set."
     },
     {
@@ -1778,9 +1694,8 @@
       },
       "video": "videos/set-builders-unite-v2.webm",
       "poster": "videos/set-builders-unite-v2.jpg",
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Clip reused from the SiL pack."
     },
     {
@@ -1795,9 +1710,8 @@
       },
       "video": "videos/cracker-pull.webm",
       "poster": "videos/cracker-pull.jpg",
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1811,9 +1725,8 @@
       },
       "video": "videos/snowman-dance.webm",
       "poster": "videos/snowman-dance.jpg",
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1827,9 +1740,8 @@
       },
       "video": "videos/reindeer-trot.webm",
       "poster": "videos/reindeer-trot.jpg",
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1843,9 +1755,8 @@
       },
       "video": "videos/snow-doors.webm",
       "poster": "videos/snow-doors.jpg",
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1859,9 +1770,8 @@
       },
       "video": "videos/santa-roof.webm",
       "poster": "videos/santa-roof.jpg",
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Illustrated from the Criterion Theatre front photo David supplied in chat on 4 December 2026."
     },
     {
@@ -1876,9 +1786,8 @@
       },
       "video": "videos/jon-elf.webm",
       "poster": "videos/jon-elf.jpg",
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Portrait supplied by David in chat on 4 December 2026. David's brief records that Jon Elves provided the photo and agreed to the elf clip. Finished clip awaits Jon's review."
     },
     {
@@ -1892,9 +1801,8 @@
         "headline": "Chris Firth, our compere",
         "body": "For the carols, the games and every one of the jokes. Yes, even that one."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1902,9 +1810,8 @@
       "template": "volunteer",
       "tag": "thanks",
       "dwell_seconds": 12,
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1915,9 +1822,8 @@
       "content": {
         "image_local": "assets/bar/bar-welcome.jpg"
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",
@@ -1928,9 +1834,8 @@
       "content": {
         "body": "The Big Build goes on. Every pound helps keep this old chapel warm, safe and full of theatre. Ask at the bar how to give."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve",
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "The archive page header links a JustGiving 'criterionbigbuild' appeal. David to confirm the wording and whether a QR is wanted."
     },
     {
@@ -1944,9 +1849,8 @@
         "headline": "Thank you for 2026",
         "body": "For buying tickets, building sets, pouring pints and singing tonight. See you in the New Year."
       },
-      "review_status": "draft",
-      "draft_owner": "David",
-      "draft_label": "Carols draft - Jon & Chris to approve"
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     }
   ]
 }

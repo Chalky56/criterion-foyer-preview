@@ -1,54 +1,38 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "sizes": {
-    "assets/archive/arsenic-and-old-lace-1997.jpg": [
-      269,
-      400
+    "assets/archive/abigails-party-2001.jpg": [
+      741,
+      500
     ],
-    "assets/archive/babes-in-the-wood-1988.jpg": [
-      283,
-      400
+    "assets/archive/amadeus-2000.jpg": [
+      733,
+      500
     ],
-    "assets/archive/crime-and-punishment-1971.jpg": [
-      270,
-      400
+    "assets/archive/darling-buds-of-may-2005.jpg": [
+      739,
+      500
     ],
-    "assets/archive/daisy-pulls-it-off-2006.jpg": [
-      1600,
-      1137
-    ],
-    "assets/archive/forbidden-planet-2005.jpg": [
-      1600,
-      1066
-    ],
-    "assets/archive/funny-peculiar-1981.jpg": [
-      273,
-      400
-    ],
-    "assets/archive/guys-and-dolls-1973.jpg": [
-      247,
-      400
-    ],
-    "assets/archive/i-am-shakespeare-2018.jpg": [
-      1200,
-      1500
-    ],
-    "assets/archive/inherit-the-wind-1962.jpg": [
-      267,
-      400
-    ],
-    "assets/archive/mary-stuart-2022.jpg": [
-      1200,
-      1500
+    "assets/archive/great-expectations-2009.jpg": [
+      750,
+      500
     ],
     "assets/archive/meet-a-body-1955.jpg": [
       723,
       500
     ],
-    "assets/archive/single-spies-2012.jpg": [
-      800,
-      321
+    "assets/archive/oh-what-a-lovely-war-1970.jpg": [
+      637,
+      500
+    ],
+    "assets/archive/stepping-out-1999.jpg": [
+      704,
+      500
+    ],
+    "assets/archive/still-life-browning-version-2010.jpg": [
+      752,
+      500
     ],
     "assets/archive/the-devils-1965.jpg": [
       392,
@@ -107,16 +91,24 @@
       1066
     ],
     "assets/posters/popcorn-2026.jpg": [
-      800,
-      800
+      1400,
+      1400
+    ],
+    "assets/posters/springboard-2026.jpg": [
+      864,
+      864
     ],
     "assets/posters/the-unfriend-2026.jpg": [
-      700,
-      700
+      1400,
+      1400
     ],
     "assets/posters/tommy-2026.jpg": [
-      703,
-      700
+      1199,
+      1194
+    ],
+    "assets/posters/underdog-2026.jpg": [
+      1400,
+      1400
     ],
     "assets/set-build/boat-aboard.jpg": [
       1593,

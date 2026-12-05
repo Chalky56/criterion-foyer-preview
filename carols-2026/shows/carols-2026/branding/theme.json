@@ -22,8 +22,10 @@
     "headline": "Mountains of Christmas",
     "body": "Fredoka",
     "eyebrow": "Fredoka",
-    "handwriting": "Homemade Apple"
+    "handwriting": "Caveat",
+    "body_weight": 600
   },
+  "_fonts_note": "5 Dec 2026 (David): Fredoka semibold body and Caveat postcards (C30b). Until C30b merges the engine ignores body_weight and, not yet knowing Caveat, sets the postcard quote in the body font.",
   "headline_case": "as_written",
   "watermark": {
     "image": null,
@@ -56,7 +58,7 @@
       ],
       "greeting_cards": true
     },
-    "default_layout": "full-bleed",
+    "default_layout": "framed",
     "joke_prop": "cracker",
     "moods": {
       "warm-up": {

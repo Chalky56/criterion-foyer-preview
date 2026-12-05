@@ -5,7 +5,7 @@ import { getActiveShow } from "./show-resolver.js";
 export const HOUSE_THEME = Object.freeze({
   schema_version: 1,
   colours: { ground: "#02101E", accent: "#C7A45A", secondary: "#6BA5C4", text: "#F3EFD2", muted_text: "#C7BE9E" },
-  fonts: { headline: "Oswald", body: "Inter", eyebrow: "JetBrains Mono", handwriting: "Inter" },
+  fonts: { headline: "Oswald", body: "Inter", eyebrow: "JetBrains Mono", handwriting: "Inter", body_weight: 400 },
   headline_case: "upper",
   watermark: { image: "assets/criterion-roof-mark-outline.svg", opacity: 0.12, position: "bottom-right" },
   texture: { image: null, opacity: 0 },
@@ -23,6 +23,7 @@ export const HOUSE_THEME = Object.freeze({
 const APPROVED_FONTS = new Set([
   "Anton",
   "Bebas Neue",
+  "Caveat",
   "Fredoka",
   "Homemade Apple",
   "IM Fell English",
@@ -35,6 +36,7 @@ const APPROVED_FONTS = new Set([
 const FONT_GENERIC_FALLBACKS = {
   "Anton": "sans-serif",
   "Bebas Neue": "sans-serif",
+  "Caveat": "cursive",
   "Fredoka": "sans-serif",
   "Homemade Apple": "cursive",
   "IM Fell English": "serif",
@@ -157,7 +159,9 @@ function normalizeFestive(raw) {
       greeting_cards: raw.flyby.greeting_cards === true,
     };
   }
-  if (raw.default_layout === "full-bleed") out.default_layout = "full-bleed";
+  if (raw.default_layout === "full-bleed" || raw.default_layout === "framed") {
+    out.default_layout = raw.default_layout;
+  }
   if (raw.joke_prop === "cracker") out.joke_prop = "cracker";
   if (raw.moods && typeof raw.moods === "object" && !Array.isArray(raw.moods)) {
     const moods = {};
@@ -193,6 +197,9 @@ export function normalizeTheme(theme = {}, brandingBase = "") {
       body: theme.fonts?.body || HOUSE_THEME.fonts.body,
       eyebrow: theme.fonts?.eyebrow || HOUSE_THEME.fonts.eyebrow,
       handwriting: theme.fonts?.handwriting || theme.fonts?.body || HOUSE_THEME.fonts.handwriting,
+      // C30b: 400 or 600 (Fredoka semibold under festive themes); anything
+      // else resolves to the 400 default so existing packs never change.
+      bodyWeight: Number(theme.fonts?.body_weight) === 600 ? 600 : HOUSE_THEME.fonts.body_weight,
     },
     watermark: { ...HOUSE_THEME.watermark, ...(theme.watermark || {}) },
     texture: { ...HOUSE_THEME.texture, ...(theme.texture || {}) },
@@ -227,6 +234,7 @@ export function applyThemeTokens(theme, brandingBase = "") {
     "--font-body": fontToken(resolved.fonts.body, "'Inter', sans-serif"),
     "--font-eyebrow": fontToken(resolved.fonts.eyebrow, "'JetBrains Mono', monospace"),
     "--font-handwriting": fontToken(resolved.fonts.handwriting, "'Inter', sans-serif"),
+    "--font-body-weight": String(resolved.fonts.bodyWeight),
     "--watermark-image": assetUrl(resolved.watermark.image, brandingBase, "url('assets/criterion-roof-mark-outline.svg')"),
     "--watermark-opacity": String(resolved.watermark.opacity),
     "--texture-image": assetUrl(resolved.texture.image, brandingBase, "none"),

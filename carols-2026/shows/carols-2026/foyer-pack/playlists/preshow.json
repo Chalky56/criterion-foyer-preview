@@ -79,7 +79,7 @@
       "content": {
         "eyebrow": "Season's greetings",
         "headline": "Merry Christmas",
-        "subline": "from the cast, the crew, the bar and everyone in between"
+        "subline": "from everyone at the Criterion"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -93,7 +93,7 @@
       "content": {
         "eyebrow": "See you in 2027",
         "headline": "Happy New Year",
-        "subline": "thank you for a brilliant year of theatre in Earlsdon"
+        "subline": "thank you for a brilliant year"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -107,7 +107,7 @@
       "content": {
         "eyebrow": "Last orders soon",
         "headline": "Merry Christmas",
-        "subline": "and a very Happy New Year - safe home"
+        "subline": "and a very Happy New Year"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -173,7 +173,7 @@
       "content": {
         "eyebrow": "Tonight at the Criterion",
         "headline": "Merry Christmas",
-        "subline": "carols from 20:00 - the bar is open"
+        "subline": "carols from 20:00"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -181,7 +181,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j01",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -195,7 +195,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j02",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -209,7 +209,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j03",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -223,7 +223,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j04",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -237,7 +237,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j05",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -251,7 +251,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j06",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -265,7 +265,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j07",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -279,7 +279,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j08",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -293,7 +293,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j09",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -307,7 +307,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j10",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -321,7 +321,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j11",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -335,7 +335,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j12",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -349,7 +349,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j13",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -363,7 +363,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j14",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -377,7 +377,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j15",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -391,7 +391,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j16",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -405,7 +405,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j17",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -419,7 +419,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j18",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -433,7 +433,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j19",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -447,7 +447,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j20",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -461,7 +461,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j21",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -475,7 +475,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j22",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -489,7 +489,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j23",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -503,7 +503,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j24",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -517,7 +517,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j25",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -531,7 +531,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j26",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -545,7 +545,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j27",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -559,7 +559,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j28",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -573,7 +573,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j29",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -587,7 +587,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j30",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -601,7 +601,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j31",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -615,7 +615,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j32",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -629,7 +629,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j33",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -643,7 +643,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j34",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -657,7 +657,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j35",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -671,7 +671,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j36",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -685,7 +685,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j37",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -699,7 +699,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j38",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -713,7 +713,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j39",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -727,7 +727,7 @@
     {
       "kind": "wildcard",
       "id": "joke-j40",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "joke",
       "dwell_seconds": 14,
       "content": {
@@ -741,7 +741,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q01",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -755,7 +755,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q02",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -769,7 +769,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q03",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -783,7 +783,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q04",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -797,7 +797,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q05",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -811,7 +811,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q06",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -825,7 +825,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q07",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -839,7 +839,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q08",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -853,7 +853,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q09",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -867,7 +867,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q10",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -881,7 +881,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q11",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -895,7 +895,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q12",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -909,7 +909,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q13",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -923,7 +923,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q14",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -937,7 +937,7 @@
     {
       "kind": "wildcard",
       "id": "quiz-q15",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "quiz",
       "dwell_seconds": 16,
       "content": {
@@ -951,7 +951,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f01",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -965,7 +965,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f02",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -979,7 +979,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f03",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -993,7 +993,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f04",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -1007,7 +1007,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f05",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -1021,7 +1021,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f06",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -1035,7 +1035,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f07",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -1049,7 +1049,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f08",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -1063,7 +1063,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f09",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -1077,7 +1077,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f10",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -1091,7 +1091,7 @@
     {
       "kind": "wildcard",
       "id": "fact-f11",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -1104,22 +1104,8 @@
     },
     {
       "kind": "wildcard",
-      "id": "fact-f12",
-      "template": "did-you-know",
-      "tag": "fact",
-      "dwell_seconds": 14,
-      "content": {
-        "eyebrow": "Christmas fact",
-        "headline": "Panto at the Criterion",
-        "body": "The Babes in the Wood, 1988. There was a dame, a villain and, apparently, an ironing fairy."
-      },
-      "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
-    },
-    {
-      "kind": "wildcard",
       "id": "fact-f13",
-      "template": "did-you-know",
+      "template": "did-you-know-criterion",
       "tag": "fact",
       "dwell_seconds": 14,
       "content": {
@@ -1148,24 +1134,6 @@
     },
     {
       "kind": "wildcard",
-      "id": "past-1962-inherit-the-wind",
-      "template": "archive-postcard",
-      "tag": "past",
-      "dwell_seconds": 14,
-      "content": {
-        "production": "Inherit The Wind (1962)",
-        "quote": "The production was stunning; a huge cast of very talented actors.",
-        "author": "Geoff Firth",
-        "role": "Christmas Past: the 1960s",
-        "image_local": "assets/archive/inherit-the-wind-1962.jpg",
-        "postmark": "EARLSDON 1962"
-      },
-      "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Excerpt of Geoff Firth's memory, archive/production/26 (checked 4 Dec 2026). Image from the Popcorn pack's archive set (photo 4337)."
-    },
-    {
-      "kind": "wildcard",
       "id": "past-1965-the-devils",
       "template": "archive-postcard",
       "tag": "past",
@@ -1180,203 +1148,178 @@
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Steve Higgins' memory, archive/production/54 (checked 4 Dec 2026). Image: archive photo 42, downloaded by David 4 Dec 2026."
+      "_source": "archive/production/54. Image: archive photo 42."
     },
     {
       "kind": "wildcard",
-      "id": "past-1971-crime",
+      "id": "past-1970-lovely-war",
       "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
-        "production": "Crime And Punishment (1971)",
-        "quote": "\u2026money was tight and materials short\u2026 All nails were recovered and straightened\u2026",
-        "author": "Karl Stafford",
+        "production": "Oh What A Lovely War (1970)",
+        "quote": "There were 102 sound cues. Many were critical.",
+        "author": "Stephen Brookes",
         "role": "Christmas Past: the 1970s",
-        "image_local": "assets/archive/crime-and-punishment-1971.jpg",
-        "postmark": "EARLSDON 1971"
+        "image_local": "assets/archive/oh-what-a-lovely-war-1970.jpg",
+        "postmark": "EARLSDON 1970"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
+      "_source": "archive/production/104. Photo to choose from archive/photo/281-296, saved as assets/archive/oh-what-a-lovely-war-1970.jpg."
     },
     {
       "kind": "wildcard",
-      "id": "past-1973-guys",
+      "id": "past-1999-stepping-out",
       "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
-        "production": "Guys And Dolls (1973)",
-        "quote": "My father played Sky Masterson\u2026 'I have a ring box,' I enthusiastically chirped\u2026",
-        "author": "Marcus Pugh",
-        "role": "Christmas Past: the 1970s",
-        "image_local": "assets/archive/guys-and-dolls-1973.jpg",
-        "postmark": "EARLSDON 1973"
-      },
-      "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
-    },
-    {
-      "kind": "wildcard",
-      "id": "past-1981-funny",
-      "template": "archive-postcard",
-      "tag": "past",
-      "dwell_seconds": 14,
-      "content": {
-        "production": "Funny Peculiar (1981)",
-        "quote": "Mr. Ruscoe\u2026 put ice water in the bottle he squirted down my trousers\u2026",
-        "author": "Terry Nicholls",
-        "role": "Christmas Past: the 1980s",
-        "image_local": "assets/archive/funny-peculiar-1981.jpg",
-        "postmark": "EARLSDON 1981"
-      },
-      "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
-    },
-    {
-      "kind": "wildcard",
-      "id": "past-1988-babes",
-      "template": "archive-postcard",
-      "tag": "past",
-      "dwell_seconds": 14,
-      "content": {
-        "production": "The Babes In The Wood (1988)",
-        "quote": "At the time I thought there was an ironing fairy. My mum, as it turned out.",
-        "author": "Chris Firth",
-        "role": "Christmas Past: the 1980s - and tonight's compere",
-        "image_local": "assets/archive/babes-in-the-wood-1988.jpg",
-        "postmark": "EARLSDON 1988"
-      },
-      "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
-    },
-    {
-      "kind": "wildcard",
-      "id": "past-1997-arsenic",
-      "template": "archive-postcard",
-      "tag": "past",
-      "dwell_seconds": 14,
-      "content": {
-        "production": "Arsenic And Old Lace (1997)",
-        "quote": "\u2026a list of countries every night\u2026 never quite got them in the same order\u2026",
+        "production": "Stepping Out (1999)",
+        "quote": "Glorious memories of learning how to tap dance.",
         "author": "Nicole Firth",
         "role": "Christmas Past: the 1990s",
-        "image_local": "assets/archive/arsenic-and-old-lace-1997.jpg",
-        "postmark": "EARLSDON 1997"
+        "image_local": "assets/archive/stepping-out-1999.jpg",
+        "postmark": "EARLSDON 1999"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
+      "_source": "archive/production/324. Photo to choose from archive/photo/1555-1558, saved as assets/archive/stepping-out-1999.jpg."
     },
     {
       "kind": "wildcard",
-      "id": "past-2005-forbidden",
+      "id": "past-2000-amadeus",
       "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
-        "production": "Return To The Forbidden Planet (2005)",
-        "quote": "Drying our sweaty costumes in the sun between matinee and evening.",
+        "production": "Amadeus (2000)",
+        "quote": "Never once did this feel anything less than a professional production.",
+        "author": "Nicole Firth",
+        "role": "Christmas Past: the 2000s",
+        "image_local": "assets/archive/amadeus-2000.jpg",
+        "postmark": "EARLSDON 2000"
+      },
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "archive/production/329. Photo to choose from archive/photo/1594-1603, saved as assets/archive/amadeus-2000.jpg."
+    },
+    {
+      "kind": "wildcard",
+      "id": "past-2001-abigails-party",
+      "template": "archive-postcard",
+      "tag": "past",
+      "dwell_seconds": 14,
+      "content": {
+        "production": "Abigail's Party (2001)",
+        "quote": "This, for me, as Angela, was my absolute favourite show.",
+        "author": "Nicole Firth",
+        "role": "Christmas Past: the 2000s",
+        "image_local": "assets/archive/abigails-party-2001.jpg",
+        "postmark": "EARLSDON 2001"
+      },
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "archive/production/334. Photo to choose from archive/photo/1640-1648, saved as assets/archive/abigails-party-2001.jpg."
+    },
+    {
+      "kind": "wildcard",
+      "id": "past-2005-darling-buds",
+      "template": "archive-postcard",
+      "tag": "past",
+      "dwell_seconds": 14,
+      "content": {
+        "production": "Darling Buds Of May (2005)",
+        "quote": "I just remember running and running around the stage!",
         "author": "Anne-marie Greene",
         "role": "Christmas Past: the 2000s",
-        "image_local": "assets/archive/forbidden-planet-2005.jpg"
+        "image_local": "assets/archive/darling-buds-of-may-2005.jpg",
+        "postmark": "EARLSDON 2005"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
+      "_source": "archive/production/363. Photo to choose from archive/photo/1933-1943, saved as assets/archive/darling-buds-of-may-2005.jpg."
     },
     {
       "kind": "wildcard",
-      "id": "past-2006-daisy",
+      "id": "past-2009-great-expectations",
       "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
-        "production": "Daisy Pulls It Off (2006)",
-        "quote": "This was my first production at the Criterion and my first anywhere.",
-        "author": "Pete Gillam",
+        "production": "Great Expectations (2009)",
+        "quote": "My barber reckoned I looked 'well-hard'.",
+        "author": "John Fenner",
         "role": "Christmas Past: the 2000s",
-        "image_local": "assets/archive/daisy-pulls-it-off-2006.jpg"
+        "image_local": "assets/archive/great-expectations-2009.jpg",
+        "postmark": "EARLSDON 2009"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
+      "_source": "archive/production/398. Photo to choose from archive/photo/2290-2301, saved as assets/archive/great-expectations-2009.jpg."
     },
     {
       "kind": "wildcard",
-      "id": "past-2012-spies",
+      "id": "past-2010-still-life",
       "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
-        "production": "Single Spies (2012)",
-        "quote": "\u2026On the opening night\u2026 [he] made his first entrance\u2026 covered in real snow!",
-        "author": "Phil Reynolds",
+        "production": "Still Life & The Browning Version (2010)",
+        "quote": "Probably my favourite role at the Criterion.",
+        "author": "John Fenner",
         "role": "Christmas Past: the 2010s",
-        "image_local": "assets/archive/single-spies-2012.jpg",
-        "postmark": "EARLSDON 2012"
+        "image_local": "assets/archive/still-life-browning-version-2010.jpg",
+        "postmark": "EARLSDON 2010"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Verbatim from the Criterion archive memories (archive/find/memory), as already used in the Popcorn/SiL packs. Quotes trimmed only with an ellipsis."
+      "_source": "archive/production/406. Photo to choose from archive/photo/2390-2401, saved as assets/archive/still-life-browning-version-2010.jpg."
     },
     {
       "kind": "wildcard",
-      "id": "past-2018-i-am-shakespeare",
-      "template": "photo-set",
+      "id": "past-1999-stepping-out-jon",
+      "template": "archive-postcard",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
-        "eyebrow": "Christmas Past: the 2010s",
-        "headline": "I Am Shakespeare, 2018",
-        "body": "Anne-marie Greene directed Mark Rylance's comedy about who really wrote Shakespeare's plays.",
-        "photos": [
-          {
-            "source": "assets/archive/i-am-shakespeare-2018.jpg",
-            "alt": "Production photograph from I Am Shakespeare, 2018"
-          }
-        ]
+        "production": "Stepping Out (1999)",
+        "quote": "Jon Elves not turning up to many dance rehearsals but somehow being called a \u2018professional dancer...\u2019",
+        "author": "Nicole Firth",
+        "role": "Christmas Past: our Chair, the dancer",
+        "image_local": "assets/archive/stepping-out-1999.jpg",
+        "postmark": "EARLSDON 1999"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Wording and image reused from the SiL postshow card (production/498, checked 1 Dec 2026)."
+      "_source": "archive/production/324, Nicole Firth's memory."
     },
     {
       "kind": "wildcard",
-      "id": "past-2022-mary-stuart",
-      "template": "photo-set",
+      "id": "past-2022-midsummer",
+      "template": "did-you-know-criterion",
       "tag": "past",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Christmas Past: the 2020s",
-        "headline": "Mary Stuart, 2022",
-        "body": "Hugh Sorrill's Tudor court, three years before this month's Shakespeare in Love.",
-        "photos": [
-          {
-            "source": "assets/archive/mary-stuart-2022.jpg",
-            "alt": "Production photograph from Mary Stuart, 2022"
-          }
-        ]
+        "headline": "Midsummer, 2022",
+        "body": "\u201cA set that got crazier by the day, right up to opening night.\u201d Mandy Sutton, set designer"
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Image and credits from the SiL pack (production/521, checked 1 Dec 2026)."
+      "_source": "archive/production/522 (no production photos in the archive, so a text card)."
     },
     {
       "kind": "wildcard",
       "id": "back-tommy",
-      "template": "did-you-know-criterion",
+      "template": "feature",
       "tag": "lookback",
+      "source": "assets/posters/tommy-2026.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "2026: January",
         "headline": "The Who's Tommy",
-        "body": "Debra Relton Elves directed, with a live band hidden offstage.",
-        "image_local": "assets/posters/tommy-2026.jpg"
+        "body": "Debra Relton Elves directed, with a live band hidden offstage."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -1385,14 +1328,14 @@
     {
       "kind": "wildcard",
       "id": "back-unfriend",
-      "template": "did-you-know-criterion",
+      "template": "feature",
       "tag": "lookback",
+      "source": "assets/posters/the-unfriend-2026.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "2026: March",
         "headline": "The Unfriend",
-        "body": "Steven Moffat's comedy of very bad manners, directed by John Ruscoe. Reviewers loved the new side screens.",
-        "image_local": "assets/posters/the-unfriend-2026.jpg"
+        "body": "Steven Moffat's comedy of very bad manners, directed by John Ruscoe. Reviewers loved the new side screens."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -1418,14 +1361,14 @@
     {
       "kind": "wildcard",
       "id": "back-popcorn",
-      "template": "did-you-know-criterion",
+      "template": "feature",
       "tag": "lookback",
+      "source": "assets/posters/popcorn-2026.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "2026: June",
         "headline": "Popcorn",
-        "body": "Ben Elton's dark comedy, directed by Dean Sheridan. One scene played live on a TV screen.",
-        "image_local": "assets/posters/popcorn-2026.jpg"
+        "body": "Ben Elton's dark comedy, directed by Dean Sheridan. One scene played live on a TV screen."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -1637,14 +1580,14 @@
     {
       "kind": "wildcard",
       "id": "award-a5",
-      "template": "did-you-know-criterion",
+      "template": "feature",
       "tag": "awards",
+      "source": "assets/posters/popcorn-2026.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Loudest Bang",
-        "body": "And the winner is... The gunshots in Act II (Popcorn).",
-        "image_local": "assets/posters/popcorn-2026.jpg"
+        "body": "And the winner is... The gunshots in Act II (Popcorn)."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -1653,14 +1596,14 @@
     {
       "kind": "wildcard",
       "id": "award-a6",
-      "template": "did-you-know-criterion",
+      "template": "feature",
       "tag": "awards",
+      "source": "assets/posters/tommy-2026.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Best Band Nobody Saw",
-        "body": "And the winner is... The live band, playing offstage (Tommy).",
-        "image_local": "assets/posters/tommy-2026.jpg"
+        "body": "And the winner is... The live band, playing offstage (Tommy)."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -1669,14 +1612,14 @@
     {
       "kind": "wildcard",
       "id": "award-a7",
-      "template": "did-you-know-criterion",
+      "template": "feature",
       "tag": "awards",
+      "source": "assets/posters/the-unfriend-2026.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Most Screens in One Comedy",
-        "body": "And the winner is... The side screens for every scene change (The Unfriend).",
-        "image_local": "assets/posters/the-unfriend-2026.jpg"
+        "body": "And the winner is... The side screens for every scene change (The Unfriend)."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",

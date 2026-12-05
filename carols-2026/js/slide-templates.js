@@ -24,7 +24,7 @@
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const ASSET_CACHE = "20261012perf1";
+const ASSET_CACHE = "20261205festive2"; // bumped 5 Dec 2026: C30 changed engine files under unchanged tags, so browsers and OBS kept the old code
 
 function asset(ctx, path) {
   if (!path) {

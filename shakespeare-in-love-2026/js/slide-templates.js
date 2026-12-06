@@ -24,7 +24,7 @@
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const ASSET_CACHE = "20261012perf1";
+const ASSET_CACHE = "20261205caps"; // bumped 5 Dec 2026 (C30b): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
 
 function asset(ctx, path) {
   if (!path) {
@@ -211,6 +211,9 @@ function minutesToText(minutes) {
 }
 
 function posterFrame(ctx, { src, alt = "", classes = "", fallback }) {
+  if (ctx?.phase === "event") {
+    return "";
+  }
   return `<div class="poster-frame ${classes}">
       <img src="${asset(ctx, src)}" alt="${alt}" onerror="this.parentElement.classList.add('missing')">
       <div class="fallback">${fallback}</div>
@@ -275,7 +278,10 @@ function particleOverlay(item, ctx, { seed = "foyer", count = 15 } = {}) {
   return `<div class="gold-dust" aria-hidden="true" data-particle-seed="${seed}">${motes.join("")}</div>`;
 }
 
-function photoFrame(ctx, { src, alt = "", classes = "", fallback, motion = null, cover = false, style = "" }) {
+function photoFrame(ctx, { src, alt = "", classes = "", fallback, motion = null, cover = false, style = "", panel = false }) {
+  if (panel && ctx?.phase === "event") {
+    return "";
+  }
   const url = asset(ctx, src);
   const wantsMotion = motionEnabled(ctx, motion);
   const motionAttr = wantsMotion ? "true" : "false";
@@ -315,7 +321,7 @@ function videoFrame(ctx, { video, poster, alt = "", classes = "", fallback, moti
   const ext = clip.split(/[?#]/)[0].split(".").pop().toLowerCase();
   if (ext !== "webm" && ext !== "mp4") {
     warnClipOnce(`Foyer clip '${clip}' is not .webm or .mp4 - rendering its poster as a photo.`);
-    return photoFrame(ctx, { src: poster, alt, classes, fallback, motion, cover });
+    return photoFrame(ctx, { src: poster, alt, classes, fallback, motion, cover, style });
   }
   const url = asset(ctx, clip);
   const posterUrl = asset(ctx, poster);
@@ -505,6 +511,290 @@ function storyMontage(item, ctx) {
     </div>`;
 }
 
+/* `layout: "framed"` (C30a, December 2026 - sketch:
+   docs/plans/2026-12-04-carols-festive-concepts.html section 6). The event-
+   phase default under a festive theme: the picture keeps its own recorded
+   shape (photo-sizes.json; a clip sizes from its poster) inside a gilt
+   moulding, tilted a degree and a half with alternating sign, snow on the
+   top edge when festive.snowline is on, a holly sprig on a bottom corner.
+   The caption rides a ribbon banner over the frame's lower edge; when it
+   would not fit within the type floors it moves to a column beside the
+   frame instead - the layout guard forbids clipping. */
+
+export const FRAMED_MAX_OUTER_W = 0.62 * 1920;   // 1190.4 px
+export const FRAMED_MAX_OUTER_H = 0.64 * 1080;   // 691.2 px
+export const FRAMED_GILT_PX = 30;                // moulding width each side
+export const FRAMED_PRINT_GILT_PX = 22;          // smaller moulding on prints
+const FRAMED_PRINT_TILT_DEG = 3;
+const FRAMED_PRINT_OVERLAP_PX = 36;
+const FRAMED_PRINT_TEXT_PX = 0.36 * 1920;        // reserved column for event photo-set
+
+/* Pure sizing for a framed picture: the media is contained inside the caps
+   (never cropped, never letterboxed - the moulding hugs its own aspect) and
+   the OUTER box lands at or under ~62% x ~64% of the 1920x1080 card. Null
+   for an unrecorded shape; the caller falls back to a default CSS box and
+   warns, so a missing photo-sizes entry is loud rather than wrong. */
+export function framedPicturePlan(recordedW, recordedH, gilt = FRAMED_GILT_PX, reserveH = 0) {
+  const w = Number(recordedW);
+  const h = Number(recordedH);
+  if (!(w > 0) || !(h > 0)) return null;
+  const mediaW = Math.min(
+    FRAMED_MAX_OUTER_W - 2 * gilt,
+    (FRAMED_MAX_OUTER_H - reserveH - 2 * gilt) * (w / h),
+  );
+  const mediaH = mediaW * h / w;
+  return {
+    mediaW,
+    mediaH,
+    outerW: mediaW + 2 * gilt,
+    outerH: mediaH + 2 * gilt,
+    aspect: w / h,
+  };
+}
+
+/* The caption's fit is decided here, deterministically, because the layout
+   guard forbids clipping rather than negotiating space: the slim ribbon
+   carries the eyebrow and the headline only (the eyebrow runs ~60
+   characters a line, the headline ~34 and may take two); the body and
+   footline join into one short line below the frame, ~50 characters at
+   the body size. Past any of that the copy moves to a column beside the
+   frame - the ribbon never holds the body. */
+export function framedCaptionPlan({ eyebrow = "", headline = "", body = "", footline = "" } = {}) {
+  const len = (text) => String(text || "").trim().length;
+  const underLen = [body, footline]
+    .map((t) => String(t || "").trim()).filter(Boolean).join(" - ").length;
+  return len(eyebrow) <= 60 && len(headline) <= 68 && underLen <= 50
+    ? "ribbon" : "side";
+}
+
+/* Deterministic tilt sign from the item id (seededRandom's first draw), so
+   a run of framed cards does not look stamped out. */
+function framedTilt(id) {
+  return (seededRandom(String(id || "framed"))() < 0.5 ? -1 : 1) * 1.5;
+}
+
+/* Snow settling on a frame's top moulding (C30b, December 2026): the C30a
+   cap read as a thin white strip floating above the frame (card 088 of the
+   card sheet). The replacement sits ON the moulding - the drift's base is
+   drawn ~6px below the frame's top edge so there is never a gap, a pale
+   blue-grey shade line gives the underside body, and the detail (drips,
+   icicles, a robin, holly, fairy lights) hangs a little over the front
+   edge. The svg is generated to the frame's own pixel width, so ornaments
+   keep their shape on any recorded aspect. Five variants; snowCapVariant()
+   picks deterministically from the item id and walks the playlist's earlier
+   capped cards so two consecutive framed cards never match. */
+export const SNOW_CAP_VARIANTS = Object.freeze(["pillow", "icicles", "robin", "holly", "lights"]);
+
+const SNOW_FILL = "#f4f7fb";
+const SNOW_SHADE = "#c9d6e8";
+
+function snowDriftPath(span, rise) {
+  // Scalloped drift: bumps up to ~90% of the rise; base ~6px below the
+  // frame's top edge (the element's y=rise line), underside ~11px lower.
+  const base = rise + 6;
+  const bumps = Math.max(5, Math.round(span / 96));
+  const step = (span + 8) / bumps;
+  let d = `M-4 ${base}`;
+  for (let i = 0; i < bumps; i += 1) {
+    const x0 = -4 + i * step;
+    const peak = rise * (0.3 + ((i * 37) % 5) * 0.12);
+    d += ` Q${(x0 + step / 2).toFixed(1)} ${(2 * peak - base).toFixed(1)} ${(x0 + step).toFixed(1)} ${base}`;
+  }
+  d += ` L${span + 4} ${base + 6}`;
+  for (let i = bumps; i > 0; i -= 1) {
+    const x0 = -4 + i * step;
+    d += ` Q${(x0 - step / 2).toFixed(1)} ${base + 15} ${(x0 - step).toFixed(1)} ${base + 6}`;
+  }
+  return `${d} Z`;
+}
+
+function snowShadePath(span, rise) {
+  const y = rise + 12;
+  const bumps = Math.max(5, Math.round(span / 96));
+  const step = (span + 8) / bumps;
+  let d = `M-4 ${y}`;
+  for (let i = 0; i < bumps; i += 1) {
+    const x0 = -4 + i * step;
+    d += ` Q${(x0 + step / 2).toFixed(1)} ${y + 7} ${(x0 + step).toFixed(1)} ${y}`;
+  }
+  return d;
+}
+
+function snowDrips(span, rise, over) {
+  const count = 2 + Math.floor(span / 240) % 2; // two or three
+  const drips = [];
+  for (let i = 0; i < count; i += 1) {
+    const cx = span * (0.18 + i * 0.3 + ((i * 13) % 7) * 0.01);
+    const rx = 11 + ((i * 7) % 3) * 4;
+    const ry = over * 0.55 + ((i * 5) % 3) * 3;
+    drips.push(`<ellipse cx="${cx.toFixed(1)}" cy="${(rise + 12 + ry * 0.3).toFixed(1)}" rx="${rx}" ry="${ry.toFixed(1)}" fill="${SNOW_FILL}"/>`);
+  }
+  return drips.join("");
+}
+
+function snowIcicles(span, rise, over) {
+  const out = [];
+  for (let i = 0; i < 6; i += 1) {
+    const x = span * (0.1 + i * 0.16) + ((i * 11) % 5) * 3;
+    const len = 8 + ((i * 17) % 4) * ((over - 9) / 3.2);
+    const w = 5 - (i % 2);
+    out.push(`<path d="M${x.toFixed(1)} ${rise + 13}h${w}l${(-w / 2).toFixed(1)} ${len.toFixed(1)}z" fill="#cfe3f2"/>`);
+  }
+  return out.join("");
+}
+
+function snowRobin(x, feetY) {
+  return `<g class="snow-robin" transform="translate(${x.toFixed(1)},${(feetY - 15).toFixed(1)})">
+    <path d="M-8 12L-20 16L-9 5z" fill="#5a3a22"/>
+    <ellipse cx="0" cy="4" rx="11" ry="8" fill="#7a4a2b"/>
+    <ellipse cx="5" cy="6" rx="6" ry="5.5" fill="#c0392b"/>
+    <circle cx="8" cy="-3" r="5.5" fill="#7a4a2b"/>
+    <circle cx="9.5" cy="-4" r="1.2" fill="#101010"/>
+    <path d="M13-3l6 1.5-6 2.5z" fill="#e8a13a"/>
+    <path d="M-2 11v4M3 11v4" stroke="#5a3a22" stroke-width="1.6" stroke-linecap="round"/>
+  </g>`;
+}
+
+function snowHollySprig(x, y) {
+  return `<g class="snow-holly" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
+    <path d="M-14 8q4-14 13-7q3-12 13-3q-8 5-11 12q-6-7-15-2z" fill="#2f6b45"/>
+    <circle cx="1" cy="9" r="4" fill="#c0262f"/>
+    <circle cx="8" cy="12" r="3.4" fill="#d8323b"/>
+    <circle cx="-4" cy="14" r="3" fill="#b0202a"/>
+  </g>`;
+}
+
+function snowLights(span, rise, over) {
+  const y0 = rise + 9;
+  const yc = rise + over + 10;
+  const wire = `M8 ${y0}Q${(span / 2).toFixed(1)} ${yc} ${span - 8} ${y0}`;
+  const count = Math.max(6, Math.round(span / 110));
+  const colours = ["#e9c46a", "#d8323b", "#7ee08a", "#7fb6ff"];
+  const bulbs = [];
+  for (let i = 1; i < count; i += 1) {
+    const t = i / count;
+    const x = 8 + t * (span - 16);
+    const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * yc + t * t * y0;
+    bulbs.push(`<g class="snow-bulb snow-bulb-${i % 4}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="-1.4" y="0" width="2.8" height="3" rx="1" fill="#4a4a4a"/><ellipse cx="0" cy="6.5" rx="3.4" ry="4.6" fill="${colours[i % 4]}"/></g>`);
+  }
+  return `<path d="${wire}" stroke="#3c4638" stroke-width="2" fill="none"/>${bulbs.join("")}`;
+}
+
+/* The cap. `span` is the element's pixel width (frame outer width + the 16px
+   side overhang), `rise` the height climbed above the frame's top edge
+   (~7.5% of the frame height, per the design note's 6-9%), `over` how far
+   the detail may hang below the frame's top edge on the moulding's face.
+   viewBox equals element px, so nothing is rescaled. */
+function framedSnowCap(variant = "pillow", { span = 660, rise = 46, over = 20 } = {}) {
+  if (!SNOW_CAP_VARIANTS.includes(variant)) variant = "pillow";
+  const base = rise + 6;
+  let detail = "";
+  if (variant === "pillow") detail = snowDrips(span, rise, over);
+  else if (variant === "icicles") detail = snowIcicles(span, rise, over);
+  else if (variant === "robin") detail = snowRobin(span * 0.86, rise * 0.42);
+  else if (variant === "holly") detail = snowHollySprig(span * 0.13, base - 2);
+  else if (variant === "lights") detail = snowLights(span, rise, over);
+  return `<svg class="framed-snow framed-snow--${variant}" viewBox="0 0 ${Math.round(span)} ${rise + over}" preserveAspectRatio="none" style="top:-${rise}px;height:${rise + over}px;" aria-hidden="true" focusable="false">
+    <path d="${snowDriftPath(span, rise)}" fill="${SNOW_FILL}"/>
+    <path d="${snowShadePath(span, rise)}" stroke="${SNOW_SHADE}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${detail}
+  </svg>`;
+}
+
+/* Which playlist items draw a snow cap: framed pictures, the festive
+   event-phase photo-set prints, and the archive postcard. The variant walk
+   compares only these peers, so uncapped cards between two capped cards do
+   not break the no-repeat rule. */
+function snowCapPeers(ctx) {
+  const items = ctx?.eventPlaylist?.items || [];
+  const festive = ctx?.theme?.festive;
+  return items.filter((it) => {
+    if (!it || !it.id) return false;
+    if (it.template === "archive-postcard") return true;
+    if (it.template === "photo-set") return ctx?.phase === "event" && Boolean(festive);
+    if (it.template === "feature" || it.template === "popcorn-feature") {
+      const layout = String(
+        it.content?.layout || it.layout
+        || (ctx?.phase === "event" ? festive?.default_layout : "")
+        || "");
+      return layout === "framed";
+    }
+    return false;
+  });
+}
+
+function snowCapVariantIndex(item, ctx) {
+  const count = SNOW_CAP_VARIANTS.length;
+  const base = Math.floor(seededRandom(String(item?.id || "snow-cap"))() * count) % count;
+  const peers = snowCapPeers(ctx);
+  const index = peers.findIndex((peer) => peer === item || peer.id === item?.id);
+  if (index <= 0) return base;
+  return base === snowCapVariantIndex(peers[index - 1], ctx) ? (base + 1) % count : base;
+}
+
+/* The variant for a card, plus an optional offset so the prints inside one
+   photo-set card step through the sequence too. */
+export function snowCapVariant(item, ctx, offset = 0) {
+  const count = SNOW_CAP_VARIANTS.length;
+  return SNOW_CAP_VARIANTS[(snowCapVariantIndex(item, ctx) + offset) % count];
+}
+
+/* Two leaves, three berries, on a bottom corner; the corner alternates with
+   the tilt. */
+function framedHolly(corner) {
+  return `<svg class="framed-holly framed-holly-${corner}" viewBox="0 0 60 50" aria-hidden="true" focusable="false">
+    <path d="M10 32q7-16 18-6 5-15 17-4-8 5-12 14-7-7-23-4z" fill="#2f6b45"/>
+    <circle cx="30" cy="32" r="4.6" fill="#c0262f"/>
+    <circle cx="37" cy="36" r="4" fill="#d8323b"/>
+    <circle cx="26" cy="38" r="3.6" fill="#b0202a"/>
+  </svg>`;
+}
+
+/* The slim ribbon banner: dark ground panel with a pale-gold rule and red
+   swallowtail ends, carrying the eyebrow and the headline only. It straddles
+   the frame's lower edge (its top edge sits 12% of the frame height up from
+   the bottom, via .framed-stack's negative margin), so the layout guard's
+   OVERLAP check treats ribbon-over-frame the way it already treats
+   fullbleed-banner-over-fullbleed-media. Body and footline never ride the
+   ribbon - they drop to .framed-under below it. */
+function framedRibbonHtml({ eyebrow, title }) {
+  const tail = (cls, d) =>
+    `<svg class="framed-ribbon-tail ${cls}" viewBox="0 0 40 62" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${d}" fill="#8c1a27"/></svg>`;
+  return `<div class="framed-ribbon">
+    ${tail("framed-ribbon-tail-l", "M40 4H8L26 31 8 58H40Z")}
+    <div class="framed-ribbon-panel">
+      ${eyebrow ? `<p class="eyebrow calm">${eyebrow}</p>` : ""}
+      <h2 class="headline framed-headline">${upper(title)}</h2>
+    </div>
+    ${tail("framed-ribbon-tail-r", "M0 4h32L14 31l18 27H0Z")}
+  </div>`;
+}
+
+/* The framed picture itself: gilt moulding around the media box, tilted,
+   with the optional snow cap and the holly sprig. Prints set
+   framed-moulding--print for the smaller border. */
+function framedPictureHtml({ media, mediaStyle, tilt, snowline, hollyCorner, print = false, snowVariant = "pillow", snowSpan = 660, frameH = 600 }) {
+  const cap = snowline ? framedSnowCap(snowVariant, {
+    span: snowSpan,
+    /* The drift's height above the frame top is budgeted, not just scaled:
+       the SNOWLINE guard wants the cap's top - the highest painted pixel -
+       at least 24px clear of the snowline band, and carols-2026's tightest
+       framed cards sit ~30px under it. */
+    rise: Math.max(print ? 16 : 24, Math.min(34, Math.round(frameH * 0.055))),
+    over: print ? 14 : 18,
+  }) : "";
+  /* The corner sprig stays on framed pictures except where the snow cap is
+     itself the holly variant - two sprigs on one frame is one too many. */
+  const holly = snowVariant === "holly" ? "" : framedHolly(hollyCorner);
+  return `<div class="framed-picture${print ? " framed-print" : ""}" style="--framed-tilt:${tilt}deg;">
+      <div class="framed-moulding${print ? " framed-moulding--print" : ""}">
+        <div class="framed-media" style="${mediaStyle}">${media}</div>
+      </div>
+      ${cap}
+      ${holly}
+    </div>`;
+}
+
 // Generic large-image-with-caption feature slide.
 // The image is the hero; the text is a caption. Landscape sources are
 // presented landscape (no portrait poster letterboxing). `popcorn-feature`
@@ -518,7 +808,8 @@ function featureTemplate(item, ctx) {
   const showContent = show.foyer_content?.features?.[featureKey] || {};
   const eyebrow = content.eyebrow || showContent.eyebrow || "From tonight's production";
   const body = content.body || showContent.body || show.synopsis || "";
-  const footline = content.footline || showContent.footline || "Production feature";
+  const customFootline = content.footline || showContent.footline;
+  const footline = customFootline || "Production feature";
   const reviewStatus = item.review_status || content.review_status || "";
   const draftOwner = reviewStatus === "draft"
     ? (content.draft_owner || item.draft_owner || showContent.draft_owner || "Department")
@@ -530,29 +821,148 @@ function featureTemplate(item, ctx) {
     ? `<p class="review-badge">Draft \u2014 ${draftLabel}</p>`
     : "";
   const salesClass = item?.sales_intent === true ? " sales-card" : "";
+  const defaultLayout = ctx?.phase === "event" ? ctx?.theme?.festive?.default_layout : null;
+  const layout = String(content.layout || item.layout || defaultLayout || "");
+  const fullBleed = layout === "full-bleed";
+  const framed = layout === "framed";
+  const focus = String(content.focus || "").trim();
+  const focusStyle = focus && /^[a-z0-9\s%.,-]+$/i.test(focus) ? `--photo-focus:${focus};` : "";
+  const frame = item.video
+    ? videoFrame(ctx, {
+        video: item.video,
+        poster: item.poster,
+        alt: `${title} clip`,
+        classes: fullBleed ? "feature feature-hero fullbleed-media" : "feature feature-hero contain",
+        fallback: `<strong>${caps(title)}</strong><span>${eyebrow}</span>`,
+        cover: fullBleed,
+        style: focusStyle,
+      })
+    : photoFrame(ctx, {
+        src: item.source,
+        alt: `${title} image`,
+        classes: fullBleed ? "feature feature-hero fullbleed-media" : "feature feature-hero contain",
+        fallback: `<strong>${caps(title)}</strong><span>${eyebrow}</span>`,
+        cover: fullBleed,
+        motion: fullBleed ? "drift" : null,
+        style: focusStyle,
+      });
+  if (fullBleed) {
+    return `<div class="feature-layout fullbleed-layout${salesClass}">
+      ${frame}
+      <div class="feature-caption fullbleed-banner">
+        <p class="eyebrow calm">${eyebrow}</p>
+        <h2 class="headline small" style="color:var(--poster-yellow);">${upper(title)}</h2>
+        <p class="body" style="max-width:none;">${body}</p>
+        ${badge}
+      </div>
+    </div>`;
+  }
+  if (framed) {
+    /* The frame hugs the picture's recorded shape (photo-sizes.json; a clip
+       sizes from its poster), capped at ~62% x ~64% of the card. */
+    const mediaKey = String(item.video ? (item.poster || item.video) : (item.source || ""));
+    const recorded = (ctx?.photoSizes?.sizes || {})[mediaKey];
+    const foot = ctx?.cleanPreview === true && !customFootline ? "" : footline;
+    let mode = framedCaptionPlan({ eyebrow, headline: plain(title), body, footline: foot });
+    const under = mode === "ribbon"
+      ? [body, foot].map((t) => String(t || "").trim()).filter(Boolean).join(" \u2014 ")
+      : "";
+    /* The ribbon straddles the frame's lower ~12% and hangs below it, with
+       the under-line below that - so the picture leaves room. The ribbon's
+       height depends on the frame's width (headline line count), so the
+       reserve converges over a few passes. If the headline would need more
+       than two lines, or the whole stack cannot fit the slide's content
+       band (~700px within the slide's own 9%/10% padding), the copy moves
+       to the side column - a smaller frame before a taller ribbon. */
+    let plan = null;
+    if (recorded && mode === "ribbon") {
+      let reserve = 0;
+      const titleLen = plain(title).trim().length;
+      for (let i = 0; i < 4 && !plan; i += 1) {
+        const p = framedPicturePlan(recorded[0], recorded[1], FRAMED_GILT_PX, reserve);
+        if (!p) break;
+        const panelW = Math.min(1440, p.outerW + 80) - 80;
+        const headLines = Math.max(1, Math.ceil(titleLen / Math.max(6, Math.floor(panelW / 40))));
+        if (headLines > 2) { mode = "side"; break; }
+        const ribbonH = (eyebrow ? 52 : 0) + headLines * 74 + 30;
+        const next = Math.max(0, ribbonH - 0.12 * p.outerH) + (under || badge ? 92 : 0);
+        if (Math.abs(next - reserve) < 2) {
+          if (p.outerH + next <= 700) plan = p;
+          else mode = "side";
+          break;
+        }
+        reserve = next;
+      }
+      if (!plan) mode = "side";
+    }
+    if (!plan && recorded) plan = framedPicturePlan(recorded[0], recorded[1]);
+    if (!plan) {
+      warnClipOnce(`feature '${item.id || mediaKey}' has no recorded size for '${mediaKey}' (photo-sizes.json) - the framed picture falls back to a default box.`);
+    }
+    const dwell = Math.max(4, Math.min(120, Number(item.dwell_seconds) || 14));
+    const tilt = framedTilt(item.id || mediaKey);
+    const mediaStyle = `${plan
+      ? `--framed-w:${plan.mediaW.toFixed(1)}px;--framed-h:${plan.mediaH.toFixed(1)}px;`
+      : mode === "ribbon" ? "--framed-w:52vmin;--framed-h:32vmin;" : ""}--framed-dwell:${dwell}s;`;
+    const framedMedia = item.video
+      ? videoFrame(ctx, {
+          video: item.video,
+          poster: item.poster,
+          alt: `${title} clip`,
+          classes: "framed-media-frame",
+          fallback: `<strong>${caps(title)}</strong><span>${eyebrow}</span>`,
+        })
+      : photoFrame(ctx, {
+          src: item.source,
+          alt: `${title} image`,
+          classes: "framed-media-frame",
+          fallback: `<strong>${caps(title)}</strong><span>${eyebrow}</span>`,
+        });
+    const picture = framedPictureHtml({
+      media: framedMedia,
+      mediaStyle,
+      tilt,
+      snowline: ctx?.theme?.festive?.snowline === true,
+      hollyCorner: tilt < 0 ? "right" : "left",
+      snowVariant: snowCapVariant(item, ctx),
+      snowSpan: plan ? plan.outerW + 16 : 640,
+      frameH: plan ? plan.outerH : 620,
+    });
+    if (mode === "side") {
+      return `<div class="feature-layout framed-layout framed-layout--side${salesClass}">
+      ${particleOverlay(item, ctx, { seed: item.id || "feature", count: 15 })}
+      <div class="framed-caption">
+        <p class="eyebrow calm">${eyebrow}</p>
+        <h2 class="headline small">${upper(title)}</h2>
+        <p class="body" style="max-width:none;">${body}</p>
+        ${foot ? `<p class="footline">${foot}</p>` : ""}
+        ${badge}
+      </div>
+      <div class="framed-hero">${picture}</div>
+    </div>`;
+    }
+    /* --framed-pic-w/-h let the ribbon span the frame's width and overlap
+       exactly its lower 12%; the under-line flows below the ribbon. */
+    const picVars = `--framed-pic-w:${plan ? `${plan.outerW.toFixed(1)}px` : "calc(52vmin + 60px)"};--framed-pic-h:${plan ? `${plan.outerH.toFixed(1)}px` : "calc(32vmin + 60px)"};`;
+    return `<div class="feature-layout framed-layout${salesClass}">
+      ${particleOverlay(item, ctx, { seed: item.id || "feature", count: 15 })}
+      <div class="framed-stack" style="${picVars}">
+        ${picture}
+        ${framedRibbonHtml({ eyebrow, title })}
+        ${under || badge ? `<div class="framed-under">${under ? `<p class="body">${under}</p>` : ""}${badge}</div>` : ""}
+      </div>
+    </div>`;
+  }
   return `<div class="feature-layout${salesClass}">
       ${particleOverlay(item, ctx, { seed: item.id || "feature", count: 15 })}
       <div class="feature-hero">
-        ${item.video
-          ? videoFrame(ctx, {
-              video: item.video,
-              poster: item.poster,
-              alt: `${title} clip`,
-              classes: "feature feature-hero contain",
-              fallback: `<strong>${caps(title)}</strong><span>${eyebrow}</span>`,
-            })
-          : photoFrame(ctx, {
-              src: item.source,
-              alt: `${title} image`,
-              classes: "feature feature-hero contain",
-              fallback: `<strong>${caps(title)}</strong><span>${eyebrow}</span>`,
-            })}
+        ${frame}
       </div>
       <div class="feature-caption">
         <p class="eyebrow calm">${eyebrow}</p>
         <h2 class="headline small" style="color:var(--poster-yellow);">${upper(title)}</h2>
         <p class="body" style="max-width:none;">${body}</p>
-        <p class="footline">${footline}</p>
+        ${ctx?.cleanPreview === true && !customFootline ? "" : `<p class="footline">${footline}</p>`}
         ${badge}
       </div>
     </div>`;
@@ -565,7 +975,7 @@ function aboutWriterTemplate(item, ctx) {
   const body = content.body || writer.body || show.author_note || `Writer of ${show.title || "tonight's production"}.`;
   const footline = content.footline || writer.footline;
   const image_local = content.image_local || writer.image_local;
-  return `<div class="split-layout">
+  return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">About the writer</p>
           <h2 class="headline small">${upper(show.author || "The writer")}</h2>
@@ -578,6 +988,7 @@ function aboutWriterTemplate(item, ctx) {
           src: image_local,
           alt: show.author || "",
           classes: "contain",
+          panel: true,
           fallback: `<strong>${caps(show.author) || "WRITER"}</strong><span>Photo pending</span>`,
         })}
       </div>`;
@@ -896,6 +1307,164 @@ function holdingItemApplies(item, ctx) {
     return (item.variant || "normal") === (info.variant || "normal");
   }
   return true;
+}
+
+
+/* ---- event moods (C29): clock windows inside the event phase ---- */
+
+function eventPlaylistFrom(source) {
+  if (source && Array.isArray(source.items)) {
+    return source;
+  }
+  if (source?.eventPlaylist && Array.isArray(source.eventPlaylist.items)) {
+    return source.eventPlaylist;
+  }
+  if (source?.playlist && Array.isArray(source.playlist.items)) {
+    return source.playlist;
+  }
+  return null;
+}
+
+/* The pack's ordered mood windows, normalised but otherwise unopinionated:
+   overlaps and gaps are render-check errors, while the resolver below still
+   has to answer something sensible if a broken pack reaches the screen. */
+export function eventMoodWindows(source) {
+  const playlist = eventPlaylistFrom(source);
+  const raw = playlist?.policy?.moods;
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+  const out = [];
+  for (const entry of raw) {
+    const id = typeof entry?.id === "string" ? entry.id.trim() : "";
+    const from = Number(entry?.from_minutes);
+    const to = Number(entry?.to_minutes);
+    if (!id || !Number.isFinite(from) || !Number.isFinite(to) || from >= to) {
+      continue;
+    }
+    const mood = { id, from_minutes: from, to_minutes: to };
+    const dwell = Number(entry?.dwell_seconds);
+    if (Number.isFinite(dwell) && dwell > 0) {
+      mood.dwell_seconds = dwell;
+    }
+    out.push(mood);
+  }
+  return out;
+}
+
+function eventPerformanceList(ctx) {
+  const list = ctx?.performances?.performances;
+  return Array.isArray(list) ? list.filter(p => p && p.date && p.curtain) : [];
+}
+
+/* The browser passes the exact performance selectPerformance() chose. The
+   pure/render-check path reproduces the same rule against ctx.now: today,
+   else the next future date, else the last entry in the file. */
+function eventSelectedPerformance(ctx) {
+  if (ctx?.performance && ctx.performance.date && ctx.performance.curtain) {
+    return ctx.performance;
+  }
+  const list = eventPerformanceList(ctx);
+  if (!list.length) {
+    return null;
+  }
+  const day = ctx?.day || performanceDayKey(ctxNow(ctx));
+  return list.find(p => p.date === day)
+    || list.find(p => p.date > day)
+    || list[list.length - 1];
+}
+
+/* Resolve the current event mood. Windows are half-open [from,to), clamped
+   outside the ends, so a valid policy always has a mood. A broken internal
+   gap holds the previous mood; before the first window the first mood and
+   after the last the last mood are explicit specification. The preview pin
+   is honoured here; an unknown pin is marked so the caller can show an error
+   rather than silently fall back. */
+export function eventMood(ctx) {
+  const moods = eventMoodWindows(ctx);
+  const performance = eventSelectedPerformance(ctx);
+  const curtain = performanceMoment(performance?.date, performance?.curtain);
+  if (!moods.length) {
+    return {
+      id: null, state: null, mood: null, moods, performance, curtain,
+      minutes: null, dwell_seconds: null, pinned: false, unknown: false,
+    };
+  }
+  const pin = typeof ctx?.eventMoodPin === "string" && ctx.eventMoodPin.trim()
+    ? ctx.eventMoodPin.trim() : null;
+  if (pin) {
+    const pinned = moods.find(m => m.id === pin) || null;
+    return {
+      id: pinned ? pinned.id : pin,
+      state: pinned ? pinned.id : pin,
+      mood: pinned,
+      moods,
+      performance,
+      curtain,
+      minutes: null,
+      dwell_seconds: pinned?.dwell_seconds ?? null,
+      pinned: true,
+      unknown: !pinned,
+    };
+  }
+  if (!curtain) {
+    const mood = moods[0];
+    return {
+      id: mood.id, state: mood.id, mood, moods, performance, curtain,
+      minutes: null, dwell_seconds: mood.dwell_seconds ?? null,
+      pinned: false, unknown: false,
+    };
+  }
+  const minutes = (ctxNow(ctx) - curtain.getTime()) / 60000;
+  let mood = null;
+  if (minutes < moods[0].from_minutes) {
+    mood = moods[0];
+  } else if (minutes >= moods[moods.length - 1].to_minutes) {
+    mood = moods[moods.length - 1];
+  } else {
+    mood = moods.find(m => minutes >= m.from_minutes && minutes < m.to_minutes) || null;
+    if (!mood) {
+      for (let i = moods.length - 1; i >= 0; i--) {
+        if (moods[i].to_minutes <= minutes) {
+          mood = moods[i];
+          break;
+        }
+      }
+      mood = mood || moods[0];
+    }
+  }
+  return {
+    id: mood.id, state: mood.id, mood, moods, performance, curtain, minutes,
+    dwell_seconds: mood.dwell_seconds ?? null, pinned: false, unknown: false,
+  };
+}
+
+/* Item mood selection: absent means every mood; a string or list selects the
+   named mood(s). The unpinned preview deliberately admits everything so a
+   reviewer sees the whole event in one pass. */
+export function eventItemMoods(item) {
+  const raw = item?.mood;
+  if (raw == null) {
+    return null;
+  }
+  const values = Array.isArray(raw) ? raw : [raw];
+  return values.filter(v => typeof v === "string" && v.trim()).map(v => v.trim());
+}
+
+function eventItemApplies(item, ctx) {
+  const moods = eventMoodWindows(ctx);
+  if (!moods.length) {
+    return true;
+  }
+  const wanted = eventItemMoods(item);
+  if (!wanted || ctx?.eventPreviewAll === true) {
+    return true;
+  }
+  if (!wanted.length) {
+    return false;
+  }
+  const current = eventMood(ctx).id;
+  return wanted.includes(current);
 }
 
 /* The overnight {countdown} target: the next wake-up start
@@ -1621,6 +2190,82 @@ function photoSetTemplate(item, ctx) {
       ? videoFrame(ctx, { video: photo.video, poster: photo.poster, alt, classes: "photo-set-frame", style, fallback })
       : photoFrame(ctx, { src: photo.source, alt, classes: "photo-set-frame", style, fallback });
   }).join("\n        ");
+  /* Event phase under a festive theme (C30a): the photos become framed
+     prints - the same gilt moulding as layout:"framed", smaller, tilted
+     about +/-3 degrees and overlapping slightly in a pair. The text keeps
+     a reserved column of at least 36% of the frame width that photos may
+     never enter. Outside the event phase, or with no festive block,
+     photo-set is byte-identical to before. */
+  const festivePrints = ctx?.phase === "event" && Boolean(ctx?.theme?.festive);
+  if (festivePrints) {
+    const geom = photoSetGeometry();
+    const n = plan.photos.length;
+    const sumAspect = plan.photos.reduce((total, p) => total + p.aspect, 0);
+    const snowline = ctx?.theme?.festive?.snowline === true;
+    const tiltFor = i => (i % 2 === 0 ? -1 : 1) * FRAMED_PRINT_TILT_DEG;
+    const printFor = (entry, i, mediaW, mediaH) => {
+      const photo = entry.photo;
+      const alt = photo.alt || titleFromAsset(entry.key);
+      const fallback = `<strong>${caps(alt) || "PHOTO"}</strong><span>${entry.key.split("/").pop() || "image pending"}</span>`;
+      const mediaStyle = `--framed-w:${mediaW.toFixed(1)}px;--framed-h:${mediaH.toFixed(1)}px;--framed-dwell:${dwell}s;`;
+      const media = photo.video
+        ? videoFrame(ctx, { video: photo.video, poster: photo.poster, alt, classes: "framed-media-frame", fallback })
+        : photoFrame(ctx, { src: photo.source, alt, classes: "framed-media-frame", fallback });
+      const tilt = tiltFor(i);
+      return framedPictureHtml({
+        media, mediaStyle, tilt, snowline,
+        hollyCorner: tilt < 0 ? "right" : "left", print: true,
+        snowVariant: snowCapVariant(item, ctx, i),
+        snowSpan: mediaW + 2 * FRAMED_PRINT_GILT_PX + 16,
+        frameH: mediaH + 2 * FRAMED_PRINT_GILT_PX,
+      });
+    };
+    if (plan.layout !== "row") {
+      // Side layouts: text column (>=36% of the 1920 frame) + prints beside it.
+      const printsAreaW = geom.rowWidth - FRAMED_PRINT_TEXT_PX - 48 - 44;
+      const overlap = n === 2 ? FRAMED_PRINT_OVERLAP_PX : 0;
+      const printsH = Math.min(
+        geom.contentHeight - 56,
+        (printsAreaW + overlap * (n - 1) - 2 * FRAMED_PRINT_GILT_PX * n) / sumAspect,
+      );
+      const printsHtml = plan.photos
+        .map((entry, i) => printFor(entry, i, printsH * entry.aspect, printsH))
+        .join("\n        ");
+      return `<div class="photo-set photo-set-event${starClass}" style="--ps-dwell:${dwell}s;">
+      ${flourish}
+      <div class="photo-set-text">
+        ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
+        <h2 class="headline tiny">${upper(headline)}</h2>
+        ${body ? `<p class="body" style="max-width:none;">${body}</p>` : ""}
+        ${footline ? `<p class="footline">${footline}</p>` : ""}
+      </div>
+      <div class="photo-set-prints${n === 2 ? " photo-set-prints--pair" : ""}">
+        ${printsHtml}
+      </div>
+    </div>`;
+    }
+    // Row layouts keep the justified row; each photo just gains the frame.
+    // The moulding adds 2*gilt + tilt clearance outside the media, so it
+    // comes off plan.h's content-height share as well as off the row width.
+    const rowH = Math.min(
+      plan.h - 2 * FRAMED_PRINT_GILT_PX - 34,
+      (geom.rowWidth - PHOTO_SET_GAP_PX * (n - 1) - 2 * FRAMED_PRINT_GILT_PX * n) / sumAspect,
+    );
+    const printsHtml = plan.photos
+      .map((entry, i) => printFor(entry, i, rowH * entry.aspect, rowH))
+      .join("\n        ");
+    return `<div class="photo-set photo-set-rows photo-set-event${starClass}" style="--ps-dwell:${dwell}s;">
+    ${flourish}
+    <div class="photo-set-head">
+      ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ""}
+      <h2 class="headline tiny">${upper(headline)}</h2>
+    </div>
+    <div class="photo-set-row photo-set-prints${centre}" style="--ps-h:${Math.round(rowH)}px;">
+      ${printsHtml}
+    </div>
+    ${footline ? `<p class="footline">${footline}</p>` : ""}
+  </div>`;
+  }
   if (plan.layout !== "row") {
     return `<div class="photo-set photo-set-side${starClass}" style="--ps-dwell:${dwell}s;">
       ${flourish}
@@ -1650,6 +2295,111 @@ function photoSetTemplate(item, ctx) {
   </div>`;
 }
 
+function splitLayoutClass(ctx, extra = "") {
+  return `split-layout${extra ? ` ${extra}` : ""}${ctx?.phase === "event" ? " event-no-panel" : ""}`;
+}
+
+/* The cracker pull (C30a, December 2026 - sketch: concepts page section 7).
+   Replaces C30's arrow-shaped crackerProp with a proper pull: a red tube
+   with gold bands and frilled end-caps, gripped by two green-gloved hands,
+   whole and still while the setup is read. The hands tug in out-of-step
+   wobbles from ~1 s before the reveal (the engine sets --cracker-lead on
+   the card when it arms the reveal timer); at the reveal the halves fly
+   apart, a BANG! starburst and confetti burst out, a paper crown pops up,
+   and the joke slip - which IS the .two-beat-reveal element - unrolls where
+   the cracker was, so the reveal timer, the preview pause and the fly-by
+   revealPending gate all keep working unchanged. */
+const CRACKER_CONFETTI_COLOURS = ["#f7da8a", "#fbfdff", "#7ee08a", "#7fb6ff", "#d8323b"];
+
+/* A gloved hand gripping an end-cap: green mitten with a thumb lobe over
+   the frill, white fur cuff on the wrist side. `mirror` flips it for the
+   right hand. */
+function crackerHand(mirror) {
+  return `<g class="cracker-hand" ${mirror ? 'transform="translate(640 0) scale(-1 1)"' : ""}>
+    <rect x="22" y="92" width="44" height="58" rx="10" fill="#f4f7fb" stroke="#d8dee8" stroke-width="2"/>
+    <path d="M64 90c20-10 62-8 70 10 7 15 2 33-11 41-15 9-42 6-51-7-8-12-10-32-9-44z" fill="#2f7d4a" stroke="#1d5c33" stroke-width="2.5"/>
+    <path d="M120 84c12-8 26-6 28 6 2 10-8 18-20 16l-14-5z" fill="#2f7d4a" stroke="#1d5c33" stroke-width="2.5"/>
+  </g>`;
+}
+
+/* Points for a `spikes`-point star centred at (cx,cy). */
+function crackerStarPoints(cx, cy, spikes, outerR, innerR) {
+  const pts = [];
+  for (let i = 0; i < spikes * 2; i += 1) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const a = -Math.PI / 2 + (i * Math.PI) / spikes;
+    pts.push(`${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
+
+function crackerPull(item) {
+  const rand = seededRandom(String(item?.id || "cracker"));
+  const pieces = [];
+  for (let i = 0; i < 36; i += 1) {
+    const angle = rand() * Math.PI * 2;
+    const dist = 80 + rand() * 140;
+    const size = 8 + rand() * 3;
+    const shape = rand() < 0.5
+      ? `<circle r="${(size / 2).toFixed(1)}"/>`
+      : `<rect x="${(-size / 2).toFixed(1)}" y="${(-size / 3).toFixed(1)}" width="${size.toFixed(1)}" height="${(size * 0.66).toFixed(1)}" rx="1"/>`;
+    pieces.push(`<g class="cracker-piece" style="--cx:${(Math.cos(angle) * dist).toFixed(0)}px;--cy:${(Math.sin(angle) * dist).toFixed(0)}px;--cr:${Math.round(rand() * 360)}deg;--cd:${(1.5 + rand() * 0.3).toFixed(2)}s;--cl:${(rand() * 0.18).toFixed(2)}s;" fill="${CRACKER_CONFETTI_COLOURS[i % CRACKER_CONFETTI_COLOURS.length]}">${shape}</g>`);
+  }
+  return `<div class="cracker-pull" aria-hidden="true">
+    <svg viewBox="0 0 640 240" focusable="false">
+      <g class="cracker-half cracker-half-l"><g class="cracker-tug">
+        <path d="M170 100 L142 88 L134 94 L142 102 L132 108 L142 114 L132 120 L142 126 L132 132 L142 138 L134 144 L142 152 L170 140Z" fill="#c0262f" stroke="#7a1420" stroke-width="2"/>
+        <rect x="166" y="100" width="154" height="40" rx="6" fill="#c0262f" stroke="#7a1420" stroke-width="2"/>
+        <rect x="182" y="100" width="9" height="40" fill="#f7da8a"/>
+        <circle cx="215" cy="112" r="3.4" fill="#f7da8a"/><circle cx="248" cy="128" r="3.4" fill="#f7da8a"/><circle cx="290" cy="110" r="3.4" fill="#f7da8a"/>
+        ${crackerHand(false)}
+      </g></g>
+      <g class="cracker-half cracker-half-r"><g class="cracker-tug">
+        <path d="M470 100 L498 88 L506 94 L498 102 L508 108 L498 114 L508 120 L498 126 L508 132 L498 138 L506 144 L498 152 L470 140Z" fill="#c0262f" stroke="#7a1420" stroke-width="2"/>
+        <rect x="320" y="100" width="154" height="40" rx="6" fill="#c0262f" stroke="#7a1420" stroke-width="2"/>
+        <rect x="449" y="100" width="9" height="40" fill="#f7da8a"/>
+        <circle cx="352" cy="110" r="3.4" fill="#f7da8a"/><circle cx="392" cy="128" r="3.4" fill="#f7da8a"/><circle cx="425" cy="112" r="3.4" fill="#f7da8a"/>
+        ${crackerHand(true)}
+      </g></g>
+      <g class="cracker-crown"><path d="M266 108l20-64 34 44 18-62 18 62 34-44 20 64z" fill="#f7da8a" stroke="#c89a2c" stroke-width="2.5"/></g>
+      <g class="cracker-bang">
+        <polygon points="${crackerStarPoints(320, 120, 12, 150, 60)}" fill="#f7da8a" stroke="#c89a2c" stroke-width="3"/>
+        <text x="320" y="132" text-anchor="middle" class="cracker-bang-word">BANG!</text>
+      </g>
+      <g class="cracker-confetti">${pieces.join("")}</g>
+    </svg>
+  </div>`;
+}
+
+/* The festive banner's copy sits inside a real bordered box (C30b): the old
+   ::before frame was a fixed inset while the subline set its own width, so
+   a long subline painted straight through the dotted border (cards 004/005
+   of the card sheet). Every line now wraps inside the border with at least
+   ~4% inner padding; the subline drops one size step when it would need
+   more than two lines, and the border grows toward the card's safe area
+   before the type ever nears its floor. festiveBannerPlan decides the two
+   switches deterministically, like framedCaptionPlan. */
+export const BANNER_BOX_W_PCT = 0.89;      // matches the old inset look
+export const BANNER_BOX_W_GROW_PCT = 0.96; // the grow step, inside the card
+const BANNER_SUBLINE_PX = 70;              // clamp(46px,3.7vw,70px) at 1920
+const BANNER_SUBLINE_SMALL_PX = 60;        // one step down, above the 56px floor
+const BANNER_CARD_W = 1920 * (1 - 2 * 0.08); // the slide's content width
+const BANNER_INNER_PAD = 0.04 * BANNER_CARD_W;
+
+export function festiveBannerPlan({ subline = "" } = {}) {
+  const len = String(subline || "").trim().length;
+  const innerW = (pct) => pct * BANNER_CARD_W - 2 * BANNER_INNER_PAD - 10;
+  // ~0.55em average advance for the body face at these sizes.
+  const lines = (px, w) => Math.max(1, Math.ceil(len / Math.max(1, Math.floor(w / (px * 0.55)))));
+  if (lines(BANNER_SUBLINE_PX, innerW(BANNER_BOX_W_PCT)) <= 2) {
+    return { sublineSize: "default", grow: false };
+  }
+  return {
+    sublineSize: "small",
+    grow: lines(BANNER_SUBLINE_SMALL_PX, innerW(BANNER_BOX_W_PCT)) > 2,
+  };
+}
+
 export const slideTemplates = {
   // P01 — welcome / tonight
   "welcome": (item, ctx) => {
@@ -1659,7 +2409,7 @@ export const slideTemplates = {
     const runDates = formatRange(show.run_dates && show.run_dates.first, show.run_dates && show.run_dates.last);
     const titleMark = themeMark(ctx, "title_end", "welcome");
     const title = titleMark ? titleWithEndMark(show.title, titleMark) : upper(show.title);
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">${themeMark(ctx, "eyebrow", "welcome")}Tonight at ${venue}</p>
           <h2 class="headline" style="font-size:11vw;">${title}</h2>
@@ -1705,7 +2455,7 @@ export const slideTemplates = {
       : `<p class="body">
             Running time and interval are <b>not yet confirmed</b>. Please check back nearer the performance, or ask front-of-house.
           </p>`;
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">Tonight's production</p>
           <h2 class="headline medium">${upper(show.title)}</h2>
@@ -1809,7 +2559,7 @@ export const slideTemplates = {
   // P08 — about the play
   "about-play": (item, ctx) => {
     const show = ctx.show || {};
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">About the play</p>
           <h2 class="headline small">${upper(show.tagline) || upper(show.title)}</h2>
@@ -1839,7 +2589,7 @@ export const slideTemplates = {
       : `<p class="body" style="font-style:italic; color:var(--cream); max-width:none;">
             &ldquo;${quote}&rdquo;
           </p>`;
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow calm">From the director</p>
           <h2 class="headline small outline">${upper("Director's note")}</h2>
@@ -1851,6 +2601,7 @@ export const slideTemplates = {
           src: itemContent.image_local || packContent.image_local,
           alt: show.director || "Director",
           classes: "contain",
+          panel: true,
           fallback: `<strong>${caps(show.director) || "DIRECTOR"}</strong><span>Director</span>`,
         })}
       </div>`;
@@ -1865,7 +2616,7 @@ export const slideTemplates = {
     const draftBadge = item.review_status === "draft"
       ? `<p class="review-badge">Draft &mdash; ${item.draft_label || (item.draft_owner ? `for ${item.draft_owner}'s approval` : "for approval")}</p>`
       : "";
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">${phase} film</p>
           <h2 class="headline small">${upper("Publicity film")}</h2>
@@ -1889,7 +2640,7 @@ export const slideTemplates = {
     const body = content.body || trivia.body || ctx.show?.synopsis || "";
     const image_local = content.image_local || trivia.image_local;
     const eyebrow = content.eyebrow || trivia.eyebrow || "Did you know";
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">${eyebrow}</p>
           <h2 class="headline small">${upper(headline) || upper(ctx.show?.title)}</h2>
@@ -1901,6 +2652,7 @@ export const slideTemplates = {
           src: image_local,
           alt: headline || ctx.show?.title || "",
           classes: "contain",
+          panel: true,
           fallback: `<strong>${caps(ctx.show?.title) || "DID YOU KNOW"}</strong><span>Production context</span>`,
         })}
       </div>`;
@@ -1924,7 +2676,7 @@ export const slideTemplates = {
     if (!image_local) {
       return text;
     }
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           ${text}
         </div>
@@ -1932,7 +2684,8 @@ export const slideTemplates = {
           src: image_local,
           alt: headline,
           classes: "contain",
-          fallback: `<strong>${caps(headline)}</strong><span>Our theatre</span>`,
+          panel: true,
+          fallback: `<strong>${caps(headline)}</strong><span>Our theatre</span>`
         })}
       </div>`;
   },
@@ -1941,7 +2694,7 @@ export const slideTemplates = {
   "next-production": (item, ctx) => {
     const prod = findProduction(ctx, item.production_id) || {};
     const runDates = formatRange(prod.run_dates && prod.run_dates.first, prod.run_dates && prod.run_dates.last);
-    return `<div class="split-layout sales-card">
+    return `<div class="${splitLayoutClass(ctx, "sales-card")}">
         ${particleOverlay(item, ctx, { seed: item.id || "next-production", count: 15 })}
         <div class="split-text">
           <p class="eyebrow calm">Coming up next at ${ctx.show?.venue || "our theatre"}</p>
@@ -1970,7 +2723,7 @@ export const slideTemplates = {
       .join(", ");
     const director = prod.director ? ` Directed by ${prod.director}.` : "";
     const runDates = formatRange(prod.run_dates && prod.run_dates.first, prod.run_dates && prod.run_dates.last);
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow calm">And coming later</p>
           <h2 class="headline small cyan">${upper(prod.title || "Coming soon")}</h2>
@@ -2058,7 +2811,7 @@ export const slideTemplates = {
     const eyebrow = content.eyebrow || packCopy.eyebrow || "At the bar tonight";
     const body = content.body || packCopy.body || "Beers, wines, soft drinks and snacks are being served now in the foyer bar.";
     const barImage = content.image_local || packCopy.image_local || "assets/images/bar-foyer.jpg";
-    return `<div class="split-layout sales-card">
+    return `<div class="${splitLayoutClass(ctx, "sales-card")}">
         ${particleOverlay(item, ctx, { seed: item.id || "bar-spotlight", count: 15 })}
         <div class="split-text">
           <p class="eyebrow">${eyebrow}</p>
@@ -2114,7 +2867,7 @@ export const slideTemplates = {
   "next-production-interval": (item, ctx) => {
     const prod = findProduction(ctx, item.production_id) || {};
     const runDates = formatRange(prod.run_dates && prod.run_dates.first, prod.run_dates && prod.run_dates.last);
-    return `<div class="split-layout sales-card">
+    return `<div class="${splitLayoutClass(ctx, "sales-card")}">
         ${particleOverlay(item, ctx, { seed: item.id || "next-production-interval", count: 15 })}
         <div class="split-text">
           <p class="eyebrow calm">Coming next</p>
@@ -2165,7 +2918,7 @@ export const slideTemplates = {
       ? `Tonight <span class="sep">&#8226;</span> ${barClose} close`
       : `Tonight <span class="sep">&#8226;</span> the bar is open`;
     const barImage = content.image_local || packCopy.image_local || "assets/images/bar-foyer.jpg";
-    return `<div class="split-layout sales-card">
+    return `<div class="${splitLayoutClass(ctx, "sales-card")}">
         ${particleOverlay(item, ctx, { seed: item.id || "bar-stays-open", count: 15 })}
         <div class="split-text">
           <p class="eyebrow calm">Thank you for being with us</p>
@@ -2249,6 +3002,120 @@ export const slideTemplates = {
       </div>`;
   },
 
+  // C29 — a joke or quiz in two beats. The setup stays fixed; the engine
+  // reveals the second line after content.reveal_after_seconds. Missing either
+  // beat returns empty markup, so the scheduler drops the card (rule 9).
+  "two-beat": (item, ctx) => {
+    const content = item.content || {};
+    const setup = String(content.setup || "").trim();
+    const reveal = String(content.reveal || "").trim();
+    if (!setup || !reveal) {
+      return "";
+    }
+    const eyebrow = String(content.eyebrow || "").trim();
+    const reduced = ctx?.reducedMotion === true;
+    if (ctx?.phase === "event") {
+      const prop = String(ctx?.theme?.festive?.joke_prop || "").trim();
+      const hasProp = prop === "cracker";
+      if (hasProp) {
+        // The slip IS the reveal element: unhidden by the existing reveal
+        // timer, so the preview pause and the fly-by gate keep working.
+        return `<div class="two-beat-card two-beat-event two-beat-cracker">
+        <div class="two-beat-copy">
+          ${eyebrow ? `<p class="eyebrow calm">${eyebrow}</p>` : ""}
+          <p class="two-beat-setup">${setup}</p>
+        </div>
+        <div class="cracker-stage">
+          ${crackerPull(item)}
+          <p class="two-beat-reveal cracker-slip"${reduced ? "" : " hidden"}>${reveal}</p>
+        </div>
+      </div>`;
+      }
+      return `<div class="two-beat-card two-beat-event two-beat-no-prop">
+        <div class="two-beat-copy">
+          ${eyebrow ? `<p class="eyebrow calm">${eyebrow}</p>` : ""}
+          <p class="two-beat-setup">${setup}</p>
+          <p class="two-beat-reveal"${reduced ? "" : " hidden"}>${reveal}</p>
+        </div>
+      </div>`;
+    }
+    return `<div class="two-beat-card">
+        ${eyebrow ? `<p class="eyebrow calm">${eyebrow}</p>` : ""}
+        <p class="two-beat-setup">${setup}</p>
+        <p class="two-beat-reveal"${reduced ? "" : " hidden"}>${reveal}</p>
+      </div>`;
+  },
+
+  "archive-postcard": (item, ctx) => {
+    const content = item.content || {};
+    let memory = findMemory(ctx, item.source, item.memory_id);
+    if (!memory && (content.production || content.quote || content.image_local)) {
+      memory = {
+        production: content.production || "",
+        quote: content.quote || "",
+        author: content.author || "",
+        role: content.role || "",
+        image_local: content.image_local || item.source,
+      };
+    }
+    const photo = String(memory?.image_local || "").trim();
+    const quote = String(memory?.quote || "").trim();
+    const author = String(memory?.author || "").trim();
+    const role = String(memory?.role || "").trim();
+    if (!photo || !quote || !author) {
+      return "";
+    }
+    const postmark = String(content.postmark || "").trim();
+    const production = String(memory?.production || "").trim();
+    const year = productionYear(production);
+    const title = productionTitle(production);
+    const productionLine = production ? `${title}${year ? ` &mdash; ${year}` : ""}` : "";
+    /* C30b: snow settles along the postcard's top edge too, when the festive
+       snowline is on; the stamp is painted above it (z-index) so it stays
+       fully visible. */
+    const cap = ctx?.theme?.festive?.snowline === true
+      ? framedSnowCap(snowCapVariant(item, ctx), { span: 656, rise: 36, over: 16 })
+      : "";
+    return `<div class="archive-postcard">
+      <div class="postcard-photo-wrap">
+        <div class="postcard-stamp"><svg viewBox="0 0 90 90" aria-hidden="true" focusable="false"><path d="M45 12l18 24h-10l16 22H21l16-22H27z" fill="#2f7d46"/><rect x="40" y="58" width="10" height="14" fill="#6b4420"/><path d="M18 78h54" stroke="#fbfdff" stroke-width="5" stroke-linecap="round"/></svg></div>
+        ${cap}
+        ${postmark ? `<div class="postmark-cluster"><div class="postcard-postmark" aria-hidden="true"><svg class="postmark-waves" viewBox="0 0 116 76" focusable="false"><path d="M-4 27q10-8 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="rgba(38,52,68,0.42)" stroke-width="3" stroke-linecap="round"/><path d="M-4 51q10-8 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="rgba(38,52,68,0.42)" stroke-width="3" stroke-linecap="round"/></svg></div><span class="postcard-postmark-label">${postmark}</span></div>` : ""}
+        ${photoFrame(ctx, {
+          src: photo,
+          alt: `${author} archive photograph`,
+          classes: "postcard-photo contain",
+          motion: false,
+          fallback: `<strong>ARCHIVE</strong><span>photograph pending</span>`,
+        })}
+      </div>
+      <div class="postcard-text">
+        ${productionLine ? `<p class="postcard-production">${productionLine}</p>` : ""}
+        <p class="postcard-quote">${quote}</p>
+        <p class="postcard-author">${author}${role ? `, ${role}` : ""}</p>
+      </div>
+    </div>`;
+  },
+
+  "festive-banner": (item, ctx) => {
+    const content = item.content || {};
+    const headline = String(content.headline || "").trim();
+    if (!headline) {
+      return "";
+    }
+    const eyebrow = String(content.eyebrow || "").trim();
+    const subline = String(content.subline || "").trim();
+    const plan = festiveBannerPlan({ subline });
+    const sublineClass = plan.sublineSize === "small" ? " festive-banner-subline--small" : "";
+    return `<div class="festive-banner-card${plan.grow ? " festive-banner-card--wide" : ""}">
+      <div class="festive-banner-box">
+        ${eyebrow ? `<p class="festive-banner-eyebrow">${eyebrow}</p>` : ""}
+        <h2 class="festive-banner-headline">${headline}</h2>
+        ${subline ? `<p class="festive-banner-subline${sublineClass}">${subline}</p>` : ""}
+      </div>
+    </div>`;
+  },
+
   // Generic large-image feature slide (image is the point, text is caption).
   "feature": (item, ctx) => featureTemplate(item, ctx),
 
@@ -2276,7 +3143,7 @@ export const slideTemplates = {
   "next-production-postshow": (item, ctx) => {
     const prod = findProduction(ctx, item.production_id) || {};
     const runDates = formatRange(prod.run_dates && prod.run_dates.first, prod.run_dates && prod.run_dates.last);
-    return `<div class="split-layout sales-card">
+    return `<div class="${splitLayoutClass(ctx, "sales-card")}">
         ${particleOverlay(item, ctx, { seed: item.id || "next-production-postshow", count: 15 })}
         <div class="split-text">
           <p class="eyebrow calm">Book your next visit</p>
@@ -2304,7 +3171,7 @@ export const slideTemplates = {
     // own punctuation, not the old range separator - it stays.
     const directedBy = prod.director ? `Directed by ${prod.director}` : "";
     const footline = [runDates, directedBy].filter(Boolean).join(` <span class="sep">/</span> `);
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow calm">Coming later at ${ctx.show?.venue || "our theatre"}</p>
           <h2 class="headline small cyan">${upper(prod.title || "Coming soon")}</h2>
@@ -2332,7 +3199,7 @@ export const slideTemplates = {
       ? `A visiting production by ${show.author} at ${show.venue}.`
       : `A visiting production at ${show.venue || "Criterion Theatre"}.`);
     const footline = vc.footline || plain(show.tagline) || "";
-    return `<div class="split-layout">
+    return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">Visiting company</p>
           <h2 class="headline small">${name}</h2>
@@ -2487,7 +3354,7 @@ export const slideTemplates = {
     if (!src) {
       return `<div class="holding-wind-down">${textBlock}</div>`;
     }
-    return `<div class="split-layout holding-wind-down">
+    return `<div class="${splitLayoutClass(ctx, "holding-wind-down")}">
         <div class="split-text">
           ${textBlock}
         </div>
@@ -2570,6 +3437,9 @@ export function canRenderSlide(item, ctx) {
     return false;
   }
   if (!performanceItemApplies(item, ctx)) {
+    return false;
+  }
+  if (!eventItemApplies(item, ctx)) {
     return false;
   }
   const template = item && item.template ? slideTemplates[item.template] : null;

@@ -5,7 +5,7 @@ import { getActiveShow } from "./show-resolver.js";
 export const HOUSE_THEME = Object.freeze({
   schema_version: 1,
   colours: { ground: "#02101E", accent: "#C7A45A", secondary: "#6BA5C4", text: "#F3EFD2", muted_text: "#C7BE9E" },
-  fonts: { headline: "Oswald", body: "Inter" },
+  fonts: { headline: "Oswald", body: "Inter", eyebrow: "JetBrains Mono", handwriting: "Inter", body_weight: 400 },
   headline_case: "upper",
   watermark: { image: "assets/criterion-roof-mark-outline.svg", opacity: 0.12, position: "bottom-right" },
   texture: { image: null, opacity: 0 },
@@ -15,23 +15,34 @@ export const HOUSE_THEME = Object.freeze({
   poster_frame: "mat",
   phase_intensity: { preshow: 1, interval: 0.9, postshow: 0.65, holding: 0.4 },
   motion: { photos: true, particles: false },
+  // Opt-in event decoration. Null is the complete house default: a theme
+  // without the block draws no festive layer at all.
+  festive: null,
 });
 
 const APPROVED_FONTS = new Set([
   "Anton",
   "Bebas Neue",
+  "Caveat",
+  "Fredoka",
+  "Homemade Apple",
   "IM Fell English",
   "Inter",
   "JetBrains Mono",
+  "Mountains of Christmas",
   "Oswald",
   "Rye",
 ]);
 const FONT_GENERIC_FALLBACKS = {
   "Anton": "sans-serif",
   "Bebas Neue": "sans-serif",
+  "Caveat": "cursive",
+  "Fredoka": "sans-serif",
+  "Homemade Apple": "cursive",
   "IM Fell English": "serif",
   "Inter": "sans-serif",
   "JetBrains Mono": "monospace",
+  "Mountains of Christmas": "cursive",
   "Oswald": "sans-serif",
   "Rye": "serif",
 };
@@ -122,6 +133,53 @@ function assetUrl(image, brandingBase, fallback) {
   return image.startsWith("assets/") ? `url('${image}')` : `url('${brandingBase}/${image}')`;
 }
 
+function finiteClamp(value, min, max) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return null;
+  return Math.max(min, Math.min(max, number));
+}
+
+/* The festive block is opt-in decoration, not a partial repaint of the house
+   theme. Normalisation copies only values the engine understands; unknown
+   pattern/scene names are deliberately preserved so the layer and the render
+   check can warn about them rather than silently mistyping a different motif. */
+function normalizeFestive(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return null;
+  }
+  const out = {};
+  if (raw.snowline === true) out.snowline = true;
+  const snowDensity = finiteClamp(raw.snow?.density, 0, 1);
+  if (snowDensity !== null && snowDensity > 0) out.snow = { density: snowDensity };
+  if (raw.flyby && typeof raw.flyby === "object") {
+    const every = Number(raw.flyby.every_seconds);
+    out.flyby = {
+      every_seconds: Number.isFinite(every) && every > 0 ? every : 180,
+      moods: Array.isArray(raw.flyby.moods) ? raw.flyby.moods.map(String) : [],
+      greeting_cards: raw.flyby.greeting_cards === true,
+    };
+  }
+  if (raw.default_layout === "full-bleed" || raw.default_layout === "framed") {
+    out.default_layout = raw.default_layout;
+  }
+  if (raw.joke_prop === "cracker") out.joke_prop = "cracker";
+  if (raw.moods && typeof raw.moods === "object" && !Array.isArray(raw.moods)) {
+    const moods = {};
+    for (const [id, mood] of Object.entries(raw.moods)) {
+      if (!mood || typeof mood !== "object") continue;
+      const entry = {};
+      if (typeof mood.ground === "string" && mood.ground.trim()) entry.ground = mood.ground.trim();
+      if (typeof mood.pattern === "string" && mood.pattern.trim()) entry.pattern = mood.pattern.trim();
+      if (typeof mood.scene === "string" && mood.scene.trim()) entry.scene = mood.scene.trim();
+      const moodSnow = finiteClamp(mood.snow, 0, 1);
+      if (moodSnow !== null) entry.snow = moodSnow;
+      if (Object.keys(entry).length) moods[id] = entry;
+    }
+    if (Object.keys(moods).length) out.moods = moods;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 export function normalizeTheme(theme = {}, brandingBase = "") {
   const colours = theme.colours || {};
   const resolvedColours = {
@@ -134,7 +192,15 @@ export function normalizeTheme(theme = {}, brandingBase = "") {
   return {
     schemaVersion: theme.schema_version === 1 ? 1 : HOUSE_THEME.schema_version,
     colours: resolvedColours,
-    fonts: { headline: theme.fonts?.headline || HOUSE_THEME.fonts.headline, body: theme.fonts?.body || HOUSE_THEME.fonts.body },
+    fonts: {
+      headline: theme.fonts?.headline || HOUSE_THEME.fonts.headline,
+      body: theme.fonts?.body || HOUSE_THEME.fonts.body,
+      eyebrow: theme.fonts?.eyebrow || HOUSE_THEME.fonts.eyebrow,
+      handwriting: theme.fonts?.handwriting || theme.fonts?.body || HOUSE_THEME.fonts.handwriting,
+      // C30b: 400 or 600 (Fredoka semibold under festive themes); anything
+      // else resolves to the 400 default so existing packs never change.
+      bodyWeight: Number(theme.fonts?.body_weight) === 600 ? 600 : HOUSE_THEME.fonts.body_weight,
+    },
     watermark: { ...HOUSE_THEME.watermark, ...(theme.watermark || {}) },
     texture: { ...HOUSE_THEME.texture, ...(theme.texture || {}) },
     posterFrame: POSTER_FRAMES.has(theme.poster_frame) ? theme.poster_frame : HOUSE_THEME.poster_frame,
@@ -142,6 +208,7 @@ export function normalizeTheme(theme = {}, brandingBase = "") {
     phaseIntensity: { ...HOUSE_THEME.phase_intensity, ...(theme.phase_intensity || {}) },
     motion: { ...HOUSE_THEME.motion, ...(theme.motion || {}) },
     marks: normalizeMarks(theme.marks, resolvedColours, brandingBase),
+    festive: normalizeFestive(theme.festive),
   };
 }
 
@@ -165,6 +232,9 @@ export function applyThemeTokens(theme, brandingBase = "") {
     "--lavender": resolved.colours.muted_text,
     "--font-headline": fontToken(resolved.fonts.headline, "'Oswald', sans-serif"),
     "--font-body": fontToken(resolved.fonts.body, "'Inter', sans-serif"),
+    "--font-eyebrow": fontToken(resolved.fonts.eyebrow, "'JetBrains Mono', monospace"),
+    "--font-handwriting": fontToken(resolved.fonts.handwriting, "'Inter', sans-serif"),
+    "--font-body-weight": String(resolved.fonts.bodyWeight),
     "--watermark-image": assetUrl(resolved.watermark.image, brandingBase, "url('assets/criterion-roof-mark-outline.svg')"),
     "--watermark-opacity": String(resolved.watermark.opacity),
     "--texture-image": assetUrl(resolved.texture.image, brandingBase, "none"),

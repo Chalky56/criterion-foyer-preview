@@ -4,8 +4,18 @@
   <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Preview only: flag <html> before first layout. The base sheet sizes html/body
+   at a fixed 1920x1080 for the foyer screen; that in-flow width makes a phone
+   browser widen its layout viewport (~1560px), which pushes right-anchored
+   review chrome off-screen. The ng-preview-doc class restores a 100% document
+   so the preview fits the real viewport. No-ops without ?preview=1. */
+if (new URLSearchParams(location.search).get("preview") === "1") {
+  document.documentElement.classList.add("ng-preview-doc");
+}
+</script>
 <title>Criterion Foyer Display</title>
-<link rel="stylesheet" href="style.css?v=20261012perf1">
+<link rel="stylesheet" href="style.css?v=20261205caps">
 </head>
 <body class="nextgen-foyer" data-phase="preshow">
 <div class="ng-shell">
@@ -27,10 +37,11 @@
 </div>
 
 <script type="module">
-  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20260909motion3";
-  import { loadTheme } from "./js/theme-loader.js?v=20260909motion3";
-  import { Scheduler } from "./js/scheduler.js?v=20260909motion3";
-  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist } from "./js/slide-templates.js?v=20261012perf1";
+  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261205caps";
+  import { loadTheme } from "./js/theme-loader.js?v=20261205caps";
+  import { Scheduler } from "./js/scheduler.js?v=20261205caps";
+  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods } from "./js/slide-templates.js?v=20261205caps";
+  import { createFestiveLayer } from "./js/festive-layer.js?v=20261205caps";
 
   const params = new URLSearchParams(window.location.search);
   const dwellSeconds = params.get("dwell");
@@ -38,7 +49,7 @@
     const raw = (searchParams.get("phase") || searchParams.get("scene") || "preshow")
       .trim()
       .toLowerCase();
-    const phases = new Set(["preshow", "interval", "postshow", "holding", "performance"]);
+    const phases = new Set(["preshow", "interval", "postshow", "holding", "performance", "event"]);
     const singleRoutes = {
       welcome: "welcome",
       tonight: "show-info",
@@ -93,6 +104,8 @@
 
   // --- Preview / review mode (?preview=1) state. Inert in broadcast. ---
   const preview = params.get("preview") === "1";
+  const cleanPreview = preview && params.get("clean") === "1";
+  const requestedEventMood = (params.get("mood") || "").trim();
   let previewPaused = false;
   let previewDwellOverride = null;
   let remainingMs = 0;
@@ -102,11 +115,37 @@
   let previewBarBuilt = false;
   let currentPlaylistItems = [];
   let previewLinkNotice = "";
+  // --- Screen view (C31): Review keeps the bar, Screen is content-only. ---
+  // The URL names the view (view=screen/review, fullscreen=1 as an alias);
+  // otherwise the viewer's stored choice wins, then the narrow/touch
+  // default, then Review. URL and stored views are resolved once here -
+  // setupPreview applies the result.
+  const previewViewKey = "criterion-foyer-preview-view";
+  const previewUrlView = (() => {
+    const named = (params.get("view") || "").trim().toLowerCase();
+    if (named === "screen" || named === "review") {
+      return named;
+    }
+    // A URL cannot enter true fullscreen (browsers need a user gesture);
+    // fullscreen=1 is documented as the "content only" alias for view=screen.
+    if (params.get("fullscreen") === "1") {
+      return "screen";
+    }
+    return null;
+  })();
+  let previewView = "review";
+  let previewScreenMenuOpen = false;
+  let previewDrawerOpen = false;
+  let previewRotateToastShown = false;
+  let previewHandleTimer = null;
+  const previewToastTimers = new Map();
   const stage = document.getElementById("stage");
   const caption = document.getElementById("caption");
+  const festiveLayer = createFestiveLayer(document.querySelector(".ng-ambient"));
   const showLabel = document.getElementById("show-label");
   const phaseLabel = document.getElementById("phase-label");
   document.body.dataset.phase = route?.phase || "unavailable";
+  if (cleanPreview) document.body.classList.add("clean-preview");
   let scheduler = null;
   let schedulerPlaylist = null;
   let schedulerOptions = null;
@@ -115,7 +154,14 @@
   let holdingStateSeen = null;
   // Same again for the performance phase's act-one / act-two / running (C21).
   let performanceStateSeen = null;
+  // Same again for the event phase's clock mood (C29). In unpinned preview all
+  // moods deliberately rotate together, so no rebuild happens there.
+  let eventMoodSeen = null;
   let timer = null;
+  let twoBeatTimer = null;
+  let twoBeatDeadline = 0;
+  let twoBeatRemainingMs = 0;
+  const twoBeatClampWarnings = new Set();
   let countdownTimer = null;
   let wakeupTimer = null;
   let showInfo = null;
@@ -176,7 +222,16 @@
     });
   }
 
-  function setCaption() {
+  function setCaption(item) {
+    if (typeof cleanPreview !== "undefined" && cleanPreview) {
+      caption.textContent = "";
+      return;
+    }
+    if (preview && route?.phase === "event" && ctx?.eventPreviewAll === true && item) {
+      const moods = eventItemMoods(item);
+      caption.textContent = moods?.length ? `moods: ${moods.join(" / ")}` : "mood: every mood";
+      return;
+    }
     caption.textContent = "";
   }
 
@@ -192,6 +247,10 @@
     if (wakeupTimer) {
       window.clearInterval(wakeupTimer);
       wakeupTimer = null;
+    }
+    if (twoBeatTimer) {
+      window.clearTimeout(twoBeatTimer);
+      twoBeatTimer = null;
     }
   }
 
@@ -290,6 +349,15 @@
       readout.textContent = mode;
     }
     setStoryPaused(previewPaused);
+    if (ctx) {
+      ctx.reducedMotion = document.body.classList.contains("motion-reduced");
+      festiveLayer.update({
+        theme: resolvedTheme,
+        mood: route?.phase === "event" ? document.body.dataset.eventMood || null : null,
+        phase: route?.phase,
+        reducedMotion: ctx.reducedMotion,
+      });
+    }
     updateMotionNotice();
   }
 
@@ -345,6 +413,64 @@
     });
   }
 
+  function revealTwoBeat() {
+    twoBeatTimer = null;
+    const reveal = stage.querySelector(".two-beat-reveal");
+    if (reveal) {
+      reveal.hidden = false;
+      reveal.classList.add("shown");
+    }
+  }
+
+  function pauseTwoBeat() {
+    if (!twoBeatTimer) return;
+    window.clearTimeout(twoBeatTimer);
+    twoBeatTimer = null;
+    twoBeatRemainingMs = Math.max(0, twoBeatDeadline - performance.now());
+  }
+
+  function resumeTwoBeat() {
+    if (twoBeatTimer || twoBeatRemainingMs <= 0) return;
+    const reveal = stage.querySelector(".two-beat-reveal");
+    if (!reveal || reveal.hidden === false) return;
+    twoBeatDeadline = performance.now() + twoBeatRemainingMs;
+    twoBeatTimer = window.setTimeout(revealTwoBeat, Math.max(1, twoBeatRemainingMs));
+  }
+
+  /* The reveal timer is part of the card, not the scheduler. It is armed after
+     the effective dwell is known, clamped so at least four seconds remain for
+     the answer, frozen by preview pause, and bypassed entirely in reduced
+     motion (the template already painted both beats). */
+  function armTwoBeat(entry) {
+    twoBeatRemainingMs = 0;
+    twoBeatDeadline = 0;
+    if (entry?.template !== "two-beat") return;
+    const reveal = stage.querySelector(".two-beat-reveal");
+    if (!reveal) return;
+    if (document.body.classList.contains("motion-reduced")) {
+      reveal.hidden = false;
+      reveal.classList.add("shown");
+      return;
+    }
+    const dwellSeconds = Math.max(1, remainingMs / 1000);
+    const requested = Number(entry.content?.reveal_after_seconds ?? 6);
+    let delay = Number.isFinite(requested) && requested > 0 ? requested : 6;
+    if (delay >= dwellSeconds) {
+      delay = Math.max(1, dwellSeconds - 4);
+      if (!twoBeatClampWarnings.has(entry.id || "two-beat")) {
+        twoBeatClampWarnings.add(entry.id || "two-beat");
+        console.warn(`two-beat '${entry.id || "card"}': reveal_after_seconds ${requested} leaves no answer time in a ${dwellSeconds}s dwell; clamped to ${delay}s`);
+      }
+    }
+    twoBeatRemainingMs = delay * 1000;
+    /* The cracker pull's tug starts ~1 s before the reveal fires: the card's
+       own --cracker-lead delays the wobble animation, which the preview
+       pause freezes along with every other stage animation. */
+    stage.querySelector(".two-beat-cracker")
+      ?.style.setProperty("--cracker-lead", `${Math.max(0, delay - 1)}s`);
+    if (!(preview && previewPaused)) resumeTwoBeat();
+  }
+
   function renderSlide(entry) {
     document.body.classList.remove("media-active");
     ctx.countdown = getCountdownState();
@@ -365,8 +491,22 @@
     } else {
       delete document.body.dataset.performanceState;
     }
+    if (ctx && route?.phase === "event" && eventMood(ctx).id) {
+      document.body.dataset.eventMood = eventMood(ctx).id;
+    } else {
+      delete document.body.dataset.eventMood;
+    }
+    festiveLayer.update({
+      theme: resolvedTheme,
+      mood: route?.phase === "event" ? document.body.dataset.eventMood || null : null,
+      phase: route?.phase,
+      reducedMotion: document.body.classList.contains("motion-reduced"),
+    });
     fitPhotoWindows();
     remainingMs = ((preview && previewDwellOverride) || entry.dwell_seconds || 5) * 1000;
+    stage.style.setProperty("--fullbleed-dwell-time", `${remainingMs / 1000}s`);
+    armTwoBeat(entry);
+    festiveLayer.noteCard(entry);
     setStoryPaused(preview && previewPaused);
     if (entry.template === "countdown") {
       updateCountdown();
@@ -563,6 +703,24 @@
         : "Please enjoy the interval.");
   }
 
+  function eventSchedulerPlaylist() {
+    if (route?.phase !== "event" || !schedulerPlaylist || !ctx) {
+      return schedulerPlaylist;
+    }
+    const dwell = eventMood(ctx).dwell_seconds;
+    if (!(Number(dwell) > 0)) {
+      return schedulerPlaylist;
+    }
+    return {
+      ...schedulerPlaylist,
+      items: (schedulerPlaylist.items || []).map(item => ({ ...item, dwell_seconds: dwell })),
+    };
+  }
+
+  function makeScheduler() {
+    return new Scheduler(eventSchedulerPlaylist(), schedulerOptions);
+  }
+
   async function advance() {
     clearTimer();
     if (!scheduler) {
@@ -588,6 +746,14 @@
       if (state !== performanceStateSeen) {
         performanceStateSeen = state;
         scheduler = new Scheduler(schedulerPlaylist, schedulerOptions);
+        await scheduler.init();
+      }
+    }
+    if (ctx && route?.phase === "event" && ctx.eventPreviewAll !== true && ctx.eventMoods?.length) {
+      const mood = eventMood(ctx).id;
+      if (mood !== eventMoodSeen) {
+        eventMoodSeen = mood;
+        scheduler = makeScheduler();
         await scheduler.init();
       }
     }
@@ -658,6 +824,10 @@
           }
         }
         return playlist;
+      }
+      if (phase === "event") {
+        console.warn("event phase: playlists/event.json unavailable; running the preshow playlist instead", error);
+        return fetchJson(`${foyerPackBase}/playlists/preshow.json`);
       }
       if (phase !== "holding") {
         throw error;
@@ -754,6 +924,8 @@
       // returns {0,0} for a playlist with no holding_state items, which pins
       // every holding-state check to overnight - old packs stay identical.
       holdingWindows: holdingWindows(playlist),
+      eventPlaylist: playlist,
+      eventMoods: eventMoodWindows(playlist),
       visitingCompany,
       theme: resolvedTheme,
       videoItems: Object.fromEntries(
@@ -770,7 +942,17 @@
       // stand-in) regardless of the clock - ruling 4.
       pip: route?.pip === true,
       performancePreview: preview && route?.phase === "performance",
+      phase: route?.phase,
+      cleanPreview,
+      reducedMotion: document.body.classList.contains("motion-reduced"),
     };
+    if (route?.phase === "event" && preview && requestedEventMood) {
+      ctx.eventMoodPin = requestedEventMood;
+      if (!ctx.eventMoods.some(mood => mood.id === requestedEventMood)) {
+        ctx.eventMoodError = requestedEventMood;
+      }
+    }
+    ctx.eventPreviewAll = preview && route?.phase === "event" && !requestedEventMood;
     showLabel.textContent = showMeta.title || showInfo.id;
     phaseLabel.textContent = route.name;
     if (!route.template) {
@@ -780,12 +962,23 @@
         activeTriggers: houseOpen ? ["house-open"] : [],
         canRender: (item) => canRenderSlide(item, ctx),
       };
-      scheduler = new Scheduler(schedulerPlaylist, schedulerOptions);
+      scheduler = makeScheduler();
       await scheduler.init();
       holdingStateSeen = route?.phase === "holding" ? holdingState(ctx).state : null;
       performanceStateSeen = route?.phase === "performance" ? performanceState(ctx).state : null;
+      eventMoodSeen = route?.phase === "event" ? eventMood(ctx).id : null;
     }
     currentPlaylistItems = playlist.items || [];
+  }
+
+  function renderEventMoodError(mood) {
+    phaseLabel.textContent = "Preview error";
+    caption.textContent = "";
+    stage.innerHTML = `<div class="slide active">
+      <p class="eyebrow alert">Unknown event mood</p>
+      <h2 class="headline small">MOOD NOT FOUND</h2>
+      <p class="body">No mood named <b>${escapeHTML(mood)}</b> exists in this event playlist.</p>
+    </div>`;
   }
 
   function renderUnavailableRoute() {
@@ -828,7 +1021,11 @@
   function updatePreviewNowShowing(item) {
     const target = document.getElementById("ngp-now");
     if (target) {
-      target.textContent = item ? previewSlideLabel(item) : "No slide";
+      const text = item ? previewSlideLabel(item) : "No slide";
+      target.textContent = text;
+      // The slot is a fixed width with ellipsis; the full label stays one
+      // hover away (C31).
+      target.title = text;
     }
   }
 
@@ -850,9 +1047,41 @@
   function updatePreviewPlayButton() {
     const btn = document.getElementById("ngp-play");
     if (btn) {
-      btn.textContent = previewPaused ? "\u25B6 Play" : "\u275A\u275A Pause";
+      // Icon and label are separate spans so the label can hide on the
+      // compact bar; the button keeps a fixed box either way (C31).
+      const icon = btn.querySelector(".ngp-ico");
+      const text = btn.querySelector(".ngp-txt");
+      if (icon && text) {
+        icon.textContent = previewPaused ? "\u25B6" : "\u275A\u275A";
+        text.textContent = previewPaused ? " Play" : " Pause";
+      } else {
+        btn.textContent = previewPaused ? "\u25B6 Play" : "\u275A\u275A Pause";
+      }
+    }
+    const menuPlay = document.getElementById("ngp-menu-play");
+    if (menuPlay) {
+      menuPlay.textContent = previewPaused ? "Play" : "Pause";
     }
     updateMotionNotice();
+  }
+
+  // Toasts float over the stage, top-right under the bar, and fade a few
+  // seconds after they appear. They are never bar items, so a coming/going
+  // notice cannot resize the bar (C31).
+  function showPreviewToast(el, lingerMs = 4500) {
+    el.hidden = false;
+    el.classList.remove("ngp-toast-out");
+    window.clearTimeout(previewToastTimers.get(el));
+    previewToastTimers.set(el, window.setTimeout(() => {
+      el.classList.add("ngp-toast-out");
+    }, lingerMs));
+  }
+
+  function hidePreviewToast(el) {
+    window.clearTimeout(previewToastTimers.get(el));
+    previewToastTimers.delete(el);
+    el.classList.remove("ngp-toast-out");
+    el.hidden = true;
   }
 
   function updateMotionNotice() {
@@ -860,17 +1089,22 @@
     const message = document.getElementById("ngp-motion-message");
     if (!notice || !message) return;
     const reduced = document.body.classList.contains("motion-reduced");
-    notice.hidden = !(reduced || previewPaused);
     message.textContent = reduced
       ? "Motion is off: reduced-motion mode shows still pictures and hides sparkles."
       : "Preview paused: pictures, story reveals and sparkles are frozen.";
     document.getElementById("ngp-motion-preview").textContent = reduced ? "Preview animations" : "Resume playback";
+    if (reduced || previewPaused) {
+      showPreviewToast(notice);
+    } else {
+      hidePreviewToast(notice);
+    }
   }
 
   function previewPlay() {
     clearTimer();
     previewPaused = false;
     setStoryPaused(false);
+    resumeTwoBeat();
     updatePreviewPlayButton();
     // Only a full-frame media item advances onended; an in-card clip must
     // not swallow the schedule, or the rotation would stall after resume.
@@ -886,6 +1120,7 @@
   function previewPause() {
     if (!previewPaused && timer) remainingMs = Math.max(1, playbackDeadline - performance.now());
     previewPaused = true;
+    pauseTwoBeat();
     clearTimer();
     setStoryPaused(true);
     updatePreviewPlayButton();
@@ -955,23 +1190,32 @@
     phase = route?.name || null;
     document.body.dataset.phase = route.phase || "unavailable";
     delete document.body.dataset.holdingState;
+    delete document.body.dataset.eventMood;
     syncHoldingStateAttr();
     clearTimer();
     scheduler = null;
     holdingStateSeen = null;
     performanceStateSeen = null;
+    eventMoodSeen = null;
     previewHistory.length = 0;
     previewIndex = -1;
     await buildScheduler();
-    await advance();
+    if (ctx?.eventMoodError) {
+      renderEventMoodError(ctx.eventMoodError);
+    } else {
+      await advance();
+    }
     refreshPreviewControls();
   }
 
   function updatePreviewLinkNotice() {
     const target = document.getElementById("ngp-link-status");
-    if (target) {
-      target.textContent = previewLinkNotice;
-      target.hidden = !previewLinkNotice;
+    if (!target) return;
+    target.textContent = previewLinkNotice;
+    if (previewLinkNotice) {
+      showPreviewToast(target);
+    } else {
+      hidePreviewToast(target);
     }
   }
 
@@ -981,7 +1225,7 @@
     const activeShow = await getActiveShow();
     const foyerPackBase = activeShow?.paths?.foyerPack;
     if (!foyerPackBase) return null;
-    const phases = ["preshow", "interval", "postshow", "holding", "performance"];
+    const phases = ["preshow", "interval", "postshow", "holding", "performance", "event"];
     const playlists = await Promise.all(phases.map(async name => {
       // A pack without performance.json still serves the built-in cards, so
       // their ids must deep-link the same way (e.g. card=perf-act-two).
@@ -1033,6 +1277,10 @@
         btn.dataset.phase === route?.phase
         && (btn.dataset.pip === "1") === Boolean(route?.pip));
     });
+    const phaseSelect = document.getElementById("ngp-phase-select");
+    if (phaseSelect) {
+      phaseSelect.value = `${route?.phase || "preshow"}${route?.pip ? "|pip" : ""}`;
+    }
     const select = document.getElementById("ngp-jump");
     if (select) {
       const options = ['<option value="">Jump to slide\u2026</option>'].concat(
@@ -1044,11 +1292,18 @@
       );
       select.innerHTML = options.join("");
       select.value = previewHistory[previewIndex]?.id || "";
+      select.title = select.selectedOptions[0]?.textContent || "Jump to slide";
     }
     const currentItem = previewIndex >= 0 ? previewHistory[previewIndex] : null;
     const storyGroup = document.getElementById("ngp-story-group");
     if (storyGroup) {
-      storyGroup.style.display = currentItem && currentItem.template === "story-montage" ? "" : "none";
+      // Always in the layout (C31): on non-montage cards the frame buttons
+      // sit disabled and dimmed rather than the group leaving the row.
+      const isStory = Boolean(currentItem && currentItem.template === "story-montage");
+      storyGroup.classList.toggle("ngp-off", !isStory);
+      storyGroup.querySelectorAll("button").forEach(btn => {
+        btn.disabled = !isStory;
+      });
     }
     updatePreviewNowShowing(currentItem);
     updatePreviewLinkNotice();
@@ -1097,12 +1352,23 @@
     }
   }
 
+  function previewBarHeight() {
+    // The stage hangs off the bar's FIXED height - a CSS variable read here,
+    // never a measurement - so nothing the bar displays can move the stage
+    // (C31). Screen view and clean mode have no bar at all.
+    if (cleanPreview || previewView === "screen") {
+      return 0;
+    }
+    const raw = getComputedStyle(document.body).getPropertyValue("--ngp-bar-h");
+    const parsed = Number.parseFloat(raw);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+
   function fitPreviewCanvas() {
     if (!preview) {
       return;
     }
-    const bar = document.querySelector(".ng-preview-bar");
-    const barHeight = bar ? bar.getBoundingClientRect().height : 0;
+    const barHeight = previewBarHeight();
     const availH = Math.max(0, window.innerHeight - barHeight);
     const scale = Math.min(window.innerWidth / 1920, availH / 1080);
     const scaledW = 1920 * scale;
@@ -1114,6 +1380,232 @@
     document.body.style.setProperty("--preview-top", `${top}px`);
   }
 
+  // --- Screen view and compact chrome (C31) ------------------------------
+  function previewStoredView() {
+    try {
+      const saved = window.localStorage.getItem(previewViewKey);
+      return (saved === "screen" || saved === "review") ? saved : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function previewNarrowDefault() {
+    const coarse = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    return window.innerWidth < 900 || (coarse && window.innerHeight > window.innerWidth);
+  }
+
+  function resolveInitialPreviewView() {
+    return previewUrlView || previewStoredView() || (previewNarrowDefault() ? "screen" : "review");
+  }
+
+  function rememberPreviewView(view) {
+    if (previewUrlView) {
+      return; // a URL that names a view is a one-off, not a preference
+    }
+    try {
+      window.localStorage.setItem(previewViewKey, view);
+    } catch (error) { /* storage can be blocked; the view still works */ }
+  }
+
+  function setPreviewView(view, remember = true) {
+    previewView = view === "screen" ? "screen" : "review";
+    document.body.classList.toggle("ngp-view-screen", previewView === "screen");
+    if (remember) {
+      rememberPreviewView(previewView);
+    }
+    if (previewView === "screen") {
+      setPreviewDrawerOpen(false);
+      armPreviewHandleFade();
+      maybePreviewRotateToast();
+    } else {
+      closePreviewScreenMenu();
+    }
+    fitPreviewCanvas();
+  }
+
+  function togglePreviewView() {
+    setPreviewView(previewView === "screen" ? "review" : "screen");
+  }
+
+  function maybePreviewRotateToast() {
+    if (previewRotateToastShown || previewView !== "screen") {
+      return;
+    }
+    const coarse = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    const portraitPhone = window.innerHeight > window.innerWidth && (coarse || window.innerWidth < 900);
+    if (!portraitPhone) {
+      return;
+    }
+    const toast = document.getElementById("ngp-rotate-toast");
+    if (!toast) {
+      return;
+    }
+    previewRotateToastShown = true;
+    showPreviewToast(toast, 3000);
+  }
+
+  function armPreviewHandleFade() {
+    const handle = document.getElementById("ngp-screen-handle");
+    if (!handle || previewView !== "screen") {
+      return;
+    }
+    handle.classList.remove("ngp-dim");
+    window.clearTimeout(previewHandleTimer);
+    previewHandleTimer = window.setTimeout(() => handle.classList.add("ngp-dim"), 3000);
+  }
+
+  function openPreviewScreenMenu() {
+    const menu = document.getElementById("ngp-screen-menu");
+    if (!menu) {
+      return;
+    }
+    const playItem = document.getElementById("ngp-menu-play");
+    if (playItem) {
+      playItem.textContent = previewPaused ? "Play" : "Pause";
+    }
+    menu.hidden = false;
+    previewScreenMenuOpen = true;
+    armPreviewHandleFade();
+  }
+
+  function closePreviewScreenMenu() {
+    const menu = document.getElementById("ngp-screen-menu");
+    if (menu) {
+      menu.hidden = true;
+    }
+    previewScreenMenuOpen = false;
+  }
+
+  function setPreviewDrawerOpen(open) {
+    const drawer = document.getElementById("ngp-drawer");
+    const more = document.getElementById("ngp-more-btn");
+    previewDrawerOpen = Boolean(open && drawer);
+    if (drawer) {
+      drawer.hidden = !previewDrawerOpen;
+    }
+    if (more) {
+      more.setAttribute("aria-expanded", String(previewDrawerOpen));
+    }
+  }
+
+  // Below about 1300px the bar keeps one row: the field controls, the
+  // story-frame pair and the brand block move into the More drawer - the
+  // same nodes, so their listeners and state travel with them. The full set
+  // is wider than 1920, so above that breakpoint fields leave in sacrifice
+  // order (passive readouts first) only until the row fits; the More button
+  // appears whenever the drawer holds anything. Back on a wide window each
+  // field is re-inserted immediately before the Screen button in bar order;
+  // the brand goes back to the front.
+  const previewCompactQuery = window.matchMedia("(max-width: 1299px)");
+  const previewDrawerIds = [
+    "ngp-now-field", "ngp-dwell-field", "ngp-motion-field",
+    "ngp-jump-field", "ngp-story-group", "ngp-brand",
+  ];
+  const previewBarOrder = [
+    "ngp-story-group", "ngp-jump-field", "ngp-now-field",
+    "ngp-dwell-field", "ngp-motion-field",
+  ];
+
+  function syncCompactChrome() {
+    const compact = previewCompactQuery.matches;
+    document.body.classList.toggle("ngp-compact", compact);
+    const bar = document.querySelector(".ng-preview-bar");
+    if (!bar) {
+      return;
+    }
+    const drawer = document.getElementById("ngp-drawer");
+    const brand = document.getElementById("ngp-brand");
+    const phases = document.getElementById("ngp-phases");
+    if (brand && phases && brand.parentElement !== bar) {
+      bar.insertBefore(brand, phases);
+    }
+    const screenBtn = document.getElementById("ngp-screen-btn");
+    for (const id of previewBarOrder) {
+      const el = document.getElementById(id);
+      if (el && el.parentElement !== bar) {
+        bar.insertBefore(el, screenBtn);
+      }
+    }
+    if (compact) {
+      for (const id of previewDrawerIds) {
+        const el = document.getElementById(id);
+        if (el && el.parentElement !== drawer) {
+          drawer.appendChild(el);
+        }
+      }
+    } else {
+      let i = 0;
+      while (i < previewDrawerIds.length && bar.scrollWidth > bar.clientWidth) {
+        const el = document.getElementById(previewDrawerIds[i++]);
+        if (el && el.parentElement !== drawer) {
+          drawer.appendChild(el);
+        }
+        // The More button appears the moment the drawer holds anything -
+        // reserve its width before the next fit check.
+        document.body.classList.add("ngp-tight");
+      }
+      document.body.classList.toggle("ngp-tight", drawer.children.length > 0);
+      if (!drawer.children.length) {
+        setPreviewDrawerOpen(false);
+      }
+    }
+    fitPreviewCanvas();
+  }
+
+  function previewFullscreenAvailable() {
+    return typeof document.documentElement.requestFullscreen === "function";
+  }
+
+  function togglePreviewFullscreen() {
+    if (!previewFullscreenAvailable()) {
+      return;
+    }
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }
+
+  function previewKeydown(event) {
+    if (event.key === "Escape") {
+      // In real fullscreen the browser consumes Esc and leaves fullscreen
+      // itself; the next press then reaches here and leaves Screen view.
+      if (document.fullscreenElement) {
+        closePreviewScreenMenu();
+        return;
+      }
+      if (previewScreenMenuOpen) {
+        closePreviewScreenMenu();
+        return;
+      }
+      if (previewDrawerOpen) {
+        setPreviewDrawerOpen(false);
+        return;
+      }
+      if (previewView === "screen") {
+        setPreviewView("review");
+      }
+      return;
+    }
+    const tag = event.target?.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+      return;
+    }
+    if (event.key === " ") {
+      if (tag === "BUTTON") {
+        return; // a focused button activates on Space by itself
+      }
+      event.preventDefault();
+      previewTogglePlay();
+    } else if (event.key === "s" || event.key === "S") {
+      togglePreviewView();
+    } else if (event.key === "f" || event.key === "F") {
+      togglePreviewFullscreen();
+    }
+  }
+
   function setupPreview(buildInfo) {
     if (previewBarBuilt) {
       fitPreviewCanvas();
@@ -1121,6 +1613,13 @@
     }
     previewBarBuilt = true;
     document.body.classList.add("ng-preview");
+    previewView = cleanPreview ? "review" : resolveInitialPreviewView();
+    document.body.classList.toggle("ngp-view-screen", previewView === "screen");
+    if (cleanPreview) {
+      fitPreviewCanvas();
+      window.addEventListener("resize", fitPreviewCanvas);
+      return;
+    }
     // Bundles built for the GitHub Pages preview site carry site:"preview" in
     // build-info.json (export_foyer.py --site preview). On those, the bar is
     // addressed to the director: plainer title, no HOLDING tab (its state
@@ -1150,7 +1649,7 @@
           color: var(--cream);
         }
       </style>` : ""}
-      <div class="ngp-brand">
+      <div class="ngp-brand" id="ngp-brand">
         <span class="ngp-title">${previewSite ? "Foyer preview" : "ENGINE REVIEW"}</span>
         <span class="ngp-stamp" id="ngp-stamp">\u2026</span>
         <span class="ngp-built" id="ngp-built"></span>
@@ -1160,30 +1659,33 @@
         <button class="ngp-btn" data-phase="preshow">Preshow</button>
         <button class="ngp-btn" data-phase="interval">Interval</button>
         <button class="ngp-btn" data-phase="postshow">Postshow</button>
+        <button class="ngp-btn" data-phase="event">Event</button>
         ${previewSite ? "" : '<button class="ngp-btn" data-phase="holding">Holding</button>'}
         <button class="ngp-btn" data-phase="performance">During</button>
         <button class="ngp-btn" data-phase="performance" data-pip="1">During + picture</button>
       </div>
-      <div class="ngp-group">
-        <button class="ngp-btn" id="ngp-prev" title="Previous shown slide">\u25C0 Prev</button>
-        <button class="ngp-btn" id="ngp-play" title="Play / pause">\u275A\u275A Pause</button>
-        <button class="ngp-btn" id="ngp-next" title="Next slide, then pause">Next \u25B6</button>
-      </div>
-      <div class="ngp-group" id="ngp-story-group" style="display:none;">
-        <button class="ngp-btn" id="ngp-frame-prev" title="Previous story frame">\u25C0 Frame</button>
-        <button class="ngp-btn" id="ngp-frame-next" title="Next story frame">Frame \u25B6</button>
-      </div>
-      <label class="ngp-field ngp-jump-field">Jump
-        <select class="ngp-select" id="ngp-jump"></select>
+      <label class="ngp-field" id="ngp-phase-field"><span class="ngp-field-label">Phase</span>
+        <select class="ngp-select" id="ngp-phase-select" aria-label="Phase"></select>
       </label>
-      <label class="ngp-field ngp-now-field">Now showing
+      <div class="ngp-group" id="ngp-transport">
+        <button class="ngp-btn" id="ngp-prev" title="Previous shown slide"><span class="ngp-ico">\u25C0</span><span class="ngp-txt"> Prev</span></button>
+        <button class="ngp-btn" id="ngp-play" title="Play / pause"><span class="ngp-ico">\u275A\u275A</span><span class="ngp-txt"> Pause</span></button>
+        <button class="ngp-btn" id="ngp-next" title="Next slide, then pause"><span class="ngp-txt">Next </span><span class="ngp-ico">\u25B6</span></button>
+      </div>
+      <div class="ngp-group ngp-off" id="ngp-story-group">
+        <button class="ngp-btn" id="ngp-frame-prev" title="Previous story frame" disabled><span class="ngp-ico">\u25C0</span><span class="ngp-txt"> Frame</span></button>
+        <button class="ngp-btn" id="ngp-frame-next" title="Next story frame" disabled><span class="ngp-txt">Frame </span><span class="ngp-ico">\u25B6</span></button>
+      </div>
+      <label class="ngp-field" id="ngp-jump-field"><span class="ngp-field-label">Jump</span>
+        <select class="ngp-select" id="ngp-jump" title="Jump to slide"></select>
+      </label>
+      <label class="ngp-field" id="ngp-now-field"><span class="ngp-field-label">Now showing</span>
         <span class="ngp-stamp" id="ngp-now">No slide</span>
       </label>
-      <span class="ngp-stamp" id="ngp-link-status" role="status" hidden></span>
-      <label class="ngp-field">Dwell
+      <label class="ngp-field" id="ngp-dwell-field"><span class="ngp-field-label">Dwell</span>
         <input type="number" class="ngp-input" id="ngp-dwell" min="2" max="60" step="1" placeholder="auto">s
       </label>
-      <label class="ngp-field">Motion
+      <label class="ngp-field" id="ngp-motion-field"><span class="ngp-field-label">Motion</span>
         <select class="ngp-select" id="ngp-motion">
           <option value="system">System</option>
           <option value="full" selected>Full motion</option>
@@ -1191,14 +1693,45 @@
         </select>
         <span class="ngp-stamp" id="ngp-motion-mode" title="Effective motion mode">auto</span>
       </label>
-      <div id="ngp-motion-notice" role="status" hidden>
-        <span id="ngp-motion-message"></span>
-        <button class="ngp-btn" id="ngp-motion-preview">Preview animations</button>
-      </div>
+      <button class="ngp-btn" id="ngp-screen-btn" title="Content-only Screen view - press S to toggle"><span class="ngp-ico">\u25AD</span><span class="ngp-txt"> Screen</span></button>
+      <button class="ngp-btn" id="ngp-more-btn" title="More preview controls" aria-expanded="false"><span class="ngp-txt">More </span><span class="ngp-ico">\u25BE</span></button>
     `;
     document.body.appendChild(bar);
+    // The toasts, the More drawer and the Screen-view handle and menu are
+    // siblings of the bar - never inside it, and all position:fixed - so
+    // they can appear and disappear without touching the bar's box.
+    const chrome = document.createElement("div");
+    chrome.id = "ngp-chrome";
+    chrome.innerHTML = `
+      <div class="ngp-drawer" id="ngp-drawer" hidden aria-label="More preview controls"></div>
+      <div class="ngp-toasts" id="ngp-toasts" aria-live="polite">
+        <div class="ngp-toast" id="ngp-link-status" role="status" hidden></div>
+        <div class="ngp-toast" id="ngp-motion-notice" role="status" hidden>
+          <span id="ngp-motion-message"></span>
+          <button class="ngp-btn" id="ngp-motion-preview">Preview animations</button>
+        </div>
+        <div class="ngp-toast" id="ngp-rotate-toast" role="status" hidden>Turn sideways for a bigger picture</div>
+      </div>
+      <button class="ngp-screen-handle" id="ngp-screen-handle" aria-label="Preview options" title="Preview options">\u2630</button>
+      <div class="ngp-screen-menu" id="ngp-screen-menu" hidden>
+        <button class="ngp-menu-item" id="ngp-menu-controls">Show controls</button>
+        <button class="ngp-menu-item" id="ngp-menu-fullscreen">Full screen</button>
+        <button class="ngp-menu-item" id="ngp-menu-play">Pause</button>
+      </div>
+    `;
+    document.body.appendChild(chrome);
     bar.querySelectorAll("#ngp-phases .ngp-btn").forEach(btn => {
       btn.addEventListener("click", () => previewSetPhase(btn.dataset.phase, btn.dataset.pip === "1"));
+    });
+    // The compact bar's phase dropdown mirrors the tab buttons - one source
+    // of truth for label, phase and pip flag, whatever the site key did.
+    const phaseSelect = document.getElementById("ngp-phase-select");
+    phaseSelect.innerHTML = [...bar.querySelectorAll("#ngp-phases .ngp-btn")].map(btn =>
+      `<option value="${btn.dataset.phase}${btn.dataset.pip === "1" ? "|pip" : ""}">${escapeHTML(btn.textContent)}</option>`
+    ).join("");
+    phaseSelect.addEventListener("change", event => {
+      const [phaseName, flag] = event.target.value.split("|");
+      previewSetPhase(phaseName, flag === "pip");
     });
     document.getElementById("ngp-prev").addEventListener("click", previewPrev);
     document.getElementById("ngp-play").addEventListener("click", previewTogglePlay);
@@ -1228,13 +1761,69 @@
       }
       previewPlay();
     });
+    document.getElementById("ngp-screen-btn").addEventListener("click", () => setPreviewView("screen"));
+    document.getElementById("ngp-more-btn").addEventListener("click", () => setPreviewDrawerOpen(!previewDrawerOpen));
+    document.getElementById("ngp-screen-handle").addEventListener("click", () => {
+      if (previewScreenMenuOpen) {
+        closePreviewScreenMenu();
+      } else {
+        openPreviewScreenMenu();
+      }
+    });
+    document.getElementById("ngp-menu-controls").addEventListener("click", () => setPreviewView("review"));
+    const menuFullscreen = document.getElementById("ngp-menu-fullscreen");
+    // iPhone Safari has no requestFullscreen on elements - offer nothing
+    // rather than a dead button.
+    if (!previewFullscreenAvailable()) {
+      menuFullscreen.hidden = true;
+    }
+    menuFullscreen.addEventListener("click", () => {
+      togglePreviewFullscreen();
+      closePreviewScreenMenu();
+    });
+    document.getElementById("ngp-menu-play").addEventListener("click", () => {
+      previewTogglePlay();
+      closePreviewScreenMenu();
+    });
+    previewCompactQuery.addEventListener("change", syncCompactChrome);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncCompactChrome);
+    }
+    syncCompactChrome();
+    document.addEventListener("keydown", previewKeydown);
+    document.addEventListener("fullscreenchange", fitPreviewCanvas);
+    // The Screen-view handle stays lit while the pointer is awake, and an
+    // outside tap closes the menu or the More drawer.
+    document.addEventListener("pointermove", () => {
+      if (previewView === "screen") {
+        armPreviewHandleFade();
+      }
+    }, { passive: true });
+    document.addEventListener("pointerdown", event => {
+      if (previewView === "screen") {
+        armPreviewHandleFade();
+      }
+      const menu = document.getElementById("ngp-screen-menu");
+      const handle = document.getElementById("ngp-screen-handle");
+      if (previewScreenMenuOpen && menu && !menu.contains(event.target)
+          && !(handle && handle.contains(event.target))) {
+        closePreviewScreenMenu();
+      }
+      const drawer = document.getElementById("ngp-drawer");
+      const more = document.getElementById("ngp-more-btn");
+      if (previewDrawerOpen && drawer && !drawer.contains(event.target)
+          && !(more && more.contains(event.target))) {
+        setPreviewDrawerOpen(false);
+      }
+    }, true);
     updateMotionPreference();
     applyBuildStamp(document.getElementById("ngp-stamp"), buildInfo);
-    fitPreviewCanvas();
-    window.addEventListener("resize", fitPreviewCanvas);
-    if ("ResizeObserver" in window) {
-      new ResizeObserver(fitPreviewCanvas).observe(bar);
+    if (previewView === "screen") {
+      armPreviewHandleFade();
+      maybePreviewRotateToast();
     }
+    fitPreviewCanvas();
+    window.addEventListener("resize", syncCompactChrome);
   }
 
   let resolvedTheme = null;
@@ -1256,14 +1845,19 @@
     }
     const deepLinkTarget = preview ? await resolvePreviewCardRequest() : null;
     await buildScheduler();
-    if (route.template) {
+    if (ctx?.eventMoodError) {
+      renderEventMoodError(ctx.eventMoodError);
+    } else if (route.template) {
       await renderSingleRoute();
+    } else if (deepLinkTarget) {
+      // A ?card= deep-link jumps straight to its card. Rendering the phase
+      // opener first would fire that card's side-effects - the greeting-card
+      // fly-by, a spurious preview-history entry, a consumed scheduler slot -
+      // for a card the preview was never meant to show.
+      if (!cleanPreview) previewPause();
+      previewJump(deepLinkTarget.item.id);
     } else {
       await advance();
-    }
-    if (deepLinkTarget) {
-      previewPause();
-      previewJump(deepLinkTarget.item.id);
     }
     if (preview) {
       refreshPreviewControls();

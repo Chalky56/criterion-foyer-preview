@@ -36,7 +36,6 @@
   "poster_frame": "mat",
   "phase_intensity": {
     "event": 1.0,
-    "preshow": 1.0,
     "interval": 0.9,
     "postshow": 0.7,
     "holding": 0.4

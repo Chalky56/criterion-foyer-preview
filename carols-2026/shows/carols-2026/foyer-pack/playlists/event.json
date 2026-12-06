@@ -79,7 +79,8 @@
       "dwell_seconds": 12,
       "content": {
         "eyebrow": "From everyone at the Criterion",
-        "headline": "Merry Christmas"
+        "headline": "Merry Christmas",
+        "body": "Find a seat, find a friend, and save your best high note for later."
       },
       "video": "videos/merry-christmas-v3.webm",
       "poster": "videos/merry-christmas-v3.jpg",
@@ -100,7 +101,8 @@
       "dwell_seconds": 12,
       "content": {
         "eyebrow": "Tonight",
-        "headline": "Carols, mince pies and terrible jokes",
+        "headline": "Carols, a full bar, bad jokes",
+        "body": "Warm up those vocal cords. Humming in the queue counts.",
         "footline": "Sing loudly. Descants welcome."
       },
       "review_status": "approved",
@@ -158,6 +160,25 @@
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
+    },
+    {
+      "kind": "anchor",
+      "id": "greet-chair",
+      "template": "festive-banner",
+      "mood": [
+        "main",
+        "last-orders"
+      ],
+      "every_n": 4,
+      "dwell_seconds": 11,
+      "content": {
+        "eyebrow": "From the Chair",
+        "headline": "Merry Christmas",
+        "subline": "What a year at the Criterion. Thank you all. Jon Elves."
+      },
+      "review_status": "approved",
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "David's pick, 6 Dec 2026 (option 2). Jon Elves to approve the wording via the preview."
     },
     {
       "kind": "anchor",
@@ -250,7 +271,7 @@
       "content": {
         "eyebrow": "Tonight at the Criterion",
         "headline": "The Christmas Cracker",
-        "body": "Carols from 20:00 in the auditorium. Bar open all night. Food from the members' kitchens."
+        "body": "Carols from 20:00 in the auditorium. The bar is open all night."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -268,24 +289,6 @@
         "eyebrow": "Before we start",
         "headline": "Thank you, set-up crew",
         "body": "To everyone hanging tinsel, moving chairs and finding extension leads right now: you're the best."
-      },
-      "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
-    },
-    {
-      "kind": "wildcard",
-      "id": "wu-thanks-bakers",
-      "template": "did-you-know-criterion",
-      "tag": "teaser",
-      "mood": [
-        "warm-up",
-        "arrivals"
-      ],
-      "dwell_seconds": 15,
-      "content": {
-        "eyebrow": "Before we start",
-        "headline": "Thank you, bakers",
-        "body": "Every mince pie, sausage roll and suspicious-looking trifle tonight was made by a member. Bless you all."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -392,7 +395,8 @@
       "dwell_seconds": 12,
       "content": {
         "eyebrow": "Star of 2026",
-        "headline": "Casper is back by popular demand"
+        "headline": "Casper is back by popular demand",
+        "body": "Still the best dancer in the building."
       },
       "video": "videos/casper-dance.webm",
       "poster": "videos/casper-dance.jpg",
@@ -1671,8 +1675,10 @@
       "content": {
         "eyebrow": "Christmas Past: the 1950s",
         "headline": "Meet A Body, 1955",
+        "year": "1955",
         "body": "Where the archive begins. Directed by Geoff Bennett, who also played Sir Gregory Upshott."
       },
+      "archive": true,
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "archive/production/1 (checked 4 Dec 2026). Image: archive photo 1, downloaded by David 4 Dec 2026 (723x500)."
@@ -1892,8 +1898,10 @@
       "content": {
         "eyebrow": "Christmas Past: the 2020s",
         "headline": "Midsummer, 2022",
+        "year": "2022",
         "body": "\u201cA set that got crazier by the day, right up to opening night.\u201d Mandy Sutton, set designer"
       },
+      "archive": true,
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "archive/production/522 (no production photos in the archive, so a text card)."
@@ -2270,8 +2278,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
-        "headline": "Most Screens in One Comedy",
-        "body": "And the winner is... The side screens for every scene change (The Unfriend)."
+        "headline": "Longest and Loudest Fart",
+        "body": "And the winner is... the sound department, for PC Junkin's finest moment (The Unfriend)."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -2290,7 +2298,8 @@
       "dwell_seconds": 12,
       "content": {
         "eyebrow": "Thank you",
-        "headline": "Set builders, unite"
+        "headline": "Set builders, unite",
+        "body": "Built by volunteers, one screw at a time. Fancy joining them in 2027?"
       },
       "video": "videos/set-builders-unite-v2.webm",
       "poster": "videos/set-builders-unite-v2.jpg",
@@ -2310,7 +2319,8 @@
       "dwell_seconds": 10,
       "content": {
         "eyebrow": "Tonight",
-        "headline": "Pull a cracker"
+        "headline": "Pull a cracker",
+        "body": "Cross your arms, pull together, and whoever wins the hat wears the hat."
       },
       "video": "videos/cracker-pull.webm",
       "poster": "videos/cracker-pull.jpg",
@@ -2328,7 +2338,8 @@
       "dwell_seconds": 10,
       "content": {
         "eyebrow": "Tonight",
-        "headline": "Somebody's had a mulled wine"
+        "headline": "Somebody's had a mulled wine",
+        "body": "One mulled wine and he thinks he can reach the descant. So can you."
       },
       "video": "videos/snowman-dance.webm",
       "poster": "videos/snowman-dance.jpg",
@@ -2347,7 +2358,8 @@
       "dwell_seconds": 10,
       "content": {
         "eyebrow": "Tonight",
-        "headline": "Dashing through the foyer"
+        "headline": "Dashing through the foyer",
+        "body": "Mind the antlers on your way to the bar."
       },
       "video": "videos/reindeer-trot.webm",
       "poster": "videos/reindeer-trot.jpg",
@@ -2366,7 +2378,8 @@
       "dwell_seconds": 12,
       "content": {
         "eyebrow": "Merry Christmas",
-        "headline": "Come in from the cold"
+        "headline": "Come in from the cold",
+        "body": "Shake off the snow, get a drink in, and join the next carol."
       },
       "video": "videos/snow-doors.webm",
       "poster": "videos/snow-doors.jpg",
@@ -2385,7 +2398,8 @@
       "dwell_seconds": 10,
       "content": {
         "eyebrow": "Spotted tonight",
-        "headline": "Someone's checking the guttering"
+        "headline": "Someone's checking the guttering",
+        "body": "He's checking the roof. We're checking the singing. Louder, please!"
       },
       "video": "videos/santa-roof.webm",
       "poster": "videos/santa-roof.jpg",
@@ -2404,13 +2418,14 @@
       "dwell_seconds": 10,
       "content": {
         "eyebrow": "Spotted tonight",
-        "headline": "Our Chair, living up to his name"
+        "headline": "Our Chair, living up to his name",
+        "body": "Small hat, big heart. Merry Christmas, Jon."
       },
       "video": "videos/jon-elf.webm",
       "poster": "videos/jon-elf.jpg",
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Portrait supplied by David in chat on 4 December 2026. David's brief records that Jon Elves provided the photo and agreed to the elf clip. Finished clip awaits Jon's review."
+      "_source": "Portrait supplied by David in chat on 4 December 2026. David's brief records that Jon Elves provided the photo and agreed to the elf clip. Approved by Jon Elves, 6 Dec 2026."
     },
     {
       "kind": "wildcard",

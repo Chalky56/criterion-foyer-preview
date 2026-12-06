@@ -24,7 +24,7 @@
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const ASSET_CACHE = "20261205caps"; // bumped 5 Dec 2026 (C30b): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
+const ASSET_CACHE = "20261206archive"; // bumped 6 Dec 2026 (archive card look, C33; was 20261206cracker): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
 
 function asset(ctx, path) {
   if (!path) {
@@ -364,6 +364,36 @@ function productionYear(production) {
 
 function productionTitle(production) {
   return String(production || "").replace(/\s*\(\d{4}\)\s*$/, "");
+}
+
+/* Archive cards (C33): a look back must be unmistakable at a glance - during
+   Shakespeare in Love two people read an archive card as being about
+   tonight's show. An item is an archive card on an archive template
+   (archive-intro/-memory/-postcard) or when it carries "archive": true,
+   which is how archive-sourced cards on general templates (feature,
+   photo-set, did-you-know*, wildcards that resolve to archive productions)
+   opt in (FOYER-PACK-CONTRACT.md). renderSlideHTML wraps them once, so no
+   pack can switch the treatment off. */
+const ARCHIVE_TEMPLATES = new Set(["archive-intro", "archive-memory", "archive-postcard"]);
+
+export function isArchiveItem(item) {
+  if (!item) return false;
+  return item.archive === true || ARCHIVE_TEMPLATES.has(item.template);
+}
+
+/* The strap's year: content.year wins, else the production's "(YYYY)" -
+   from content.production first, then the resolved memory record, matching
+   the archive templates' own resolution order. "" when nothing gives one. */
+export function archiveYear(item, ctx) {
+  const content = (item && item.content) || {};
+  const direct = String(content.year ?? "").trim();
+  if (direct) return direct;
+  let production = String(content.production || "").trim();
+  if (!production) {
+    const memory = findMemory(ctx, item && item.source, item && item.memory_id);
+    production = String(memory?.production || "").trim();
+  }
+  return productionYear(production);
 }
 
 function titleFromAsset(path) {
@@ -2311,14 +2341,25 @@ function splitLayoutClass(ctx, extra = "") {
    revealPending gate all keep working unchanged. */
 const CRACKER_CONFETTI_COLOURS = ["#f7da8a", "#fbfdff", "#7ee08a", "#7fb6ff", "#d8323b"];
 
-/* A gloved hand gripping an end-cap: green mitten with a thumb lobe over
-   the frill, white fur cuff on the wrist side. `mirror` flips it for the
-   right hand. */
-function crackerHand(mirror) {
-  return `<g class="cracker-hand" ${mirror ? 'transform="translate(640 0) scale(-1 1)"' : ""}>
-    <rect x="22" y="92" width="44" height="58" rx="10" fill="#f4f7fb" stroke="#d8dee8" stroke-width="2"/>
-    <path d="M64 90c20-10 62-8 70 10 7 15 2 33-11 41-15 9-42 6-51-7-8-12-10-32-9-44z" fill="#2f7d4a" stroke="#1d5c33" stroke-width="2.5"/>
-    <path d="M120 84c12-8 26-6 28 6 2 10-8 18-20 16l-14-5z" fill="#2f7d4a" stroke="#1d5c33" stroke-width="2.5"/>
+/* One half of a conventional Christmas cracker (6 Dec 2026, David: "hard to
+   see it's a cracker" - no hands now). Drawn as the LEFT half - frilled end,
+   end tube with a gold band, gathered neck tied in gold, then half the fat
+   middle with two gold stripes and a star - and mirrored about x=320 for the
+   right half. The two halves meet at x=320, where the cracker splits. */
+function crackerHalf(mirror) {
+  const body = `<path d="M108 78 L116 90 L106 100 L118 110 L106 120 L118 130 L106 140 L116 150 L108 162 L148 146 L148 94 Z" fill="url(#cracker-red)" stroke="#6e101b" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="146" y="97" width="44" height="46" rx="5" fill="url(#cracker-red)" stroke="#6e101b" stroke-width="2.5"/>
+    <rect x="158" y="97" width="7" height="46" fill="#f7da8a"/>
+    <path d="M188 99 C198 104 202 110 206 112 L206 128 C202 130 198 136 188 141 Z" fill="url(#cracker-red)" stroke="#6e101b" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M192 103 L196 137 M199 108 L200 132" stroke="#6e101b" stroke-width="1.6" opacity=".55"/>
+    <rect x="199" y="108" width="9" height="24" rx="3" fill="#f7da8a" stroke="#c89a2c" stroke-width="1.5"/>
+    <path d="M206 112 C212 104 214 94 220 90 L320 90 L320 150 L220 150 C214 146 212 136 206 128 Z" fill="url(#cracker-red)" stroke="#6e101b" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="236" y="90" width="10" height="60" fill="#f7da8a"/>
+    <rect x="296" y="90" width="10" height="60" fill="#f7da8a"/>
+    <path d="M271 104 l3.5 7.5 8 .8 -6 5.3 1.8 7.9 -7.3 -4.2 -7.3 4.2 1.8 -7.9 -6 -5.3 8 -.8z" fill="#f7da8a"/>
+    <rect x="220" y="96" width="100" height="7" fill="#ffffff" opacity=".18"/>`;
+  return `<g class="cracker-body"${mirror ? ' transform="translate(640 0) scale(-1 1)"' : ""}>
+    ${body}
   </g>`;
 }
 
@@ -2347,19 +2388,12 @@ function crackerPull(item) {
   }
   return `<div class="cracker-pull" aria-hidden="true">
     <svg viewBox="0 0 640 240" focusable="false">
+      <defs><linearGradient id="cracker-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f1622"/><stop offset=".28" stop-color="#e0393f"/><stop offset=".5" stop-color="#c8262f"/><stop offset="1" stop-color="#6e101b"/></linearGradient></defs>
       <g class="cracker-half cracker-half-l"><g class="cracker-tug">
-        <path d="M170 100 L142 88 L134 94 L142 102 L132 108 L142 114 L132 120 L142 126 L132 132 L142 138 L134 144 L142 152 L170 140Z" fill="#c0262f" stroke="#7a1420" stroke-width="2"/>
-        <rect x="166" y="100" width="154" height="40" rx="6" fill="#c0262f" stroke="#7a1420" stroke-width="2"/>
-        <rect x="182" y="100" width="9" height="40" fill="#f7da8a"/>
-        <circle cx="215" cy="112" r="3.4" fill="#f7da8a"/><circle cx="248" cy="128" r="3.4" fill="#f7da8a"/><circle cx="290" cy="110" r="3.4" fill="#f7da8a"/>
-        ${crackerHand(false)}
+        ${crackerHalf(false)}
       </g></g>
       <g class="cracker-half cracker-half-r"><g class="cracker-tug">
-        <path d="M470 100 L498 88 L506 94 L498 102 L508 108 L498 114 L508 120 L498 126 L508 132 L498 138 L506 144 L498 152 L470 140Z" fill="#c0262f" stroke="#7a1420" stroke-width="2"/>
-        <rect x="320" y="100" width="154" height="40" rx="6" fill="#c0262f" stroke="#7a1420" stroke-width="2"/>
-        <rect x="449" y="100" width="9" height="40" fill="#f7da8a"/>
-        <circle cx="352" cy="110" r="3.4" fill="#f7da8a"/><circle cx="392" cy="128" r="3.4" fill="#f7da8a"/><circle cx="425" cy="112" r="3.4" fill="#f7da8a"/>
-        ${crackerHand(true)}
+        ${crackerHalf(true)}
       </g></g>
       <g class="cracker-crown"><path d="M266 108l20-64 34 44 18-62 18 62 34-44 20 64z" fill="#f7da8a" stroke="#c89a2c" stroke-width="2.5"/></g>
       <g class="cracker-bang">
@@ -3070,16 +3104,13 @@ export const slideTemplates = {
     const year = productionYear(production);
     const title = productionTitle(production);
     const productionLine = production ? `${title}${year ? ` &mdash; ${year}` : ""}` : "";
-    /* C30b: snow settles along the postcard's top edge too, when the festive
-       snowline is on; the stamp is painted above it (z-index) so it stays
-       fully visible. */
-    const cap = ctx?.theme?.festive?.snowline === true
-      ? framedSnowCap(snowCapVariant(item, ctx), { span: 656, rise: 36, over: 16 })
-      : "";
+    /* C33: the postcard no longer carries its own snow cap - with the
+       snowline on, the cap settles on the enclosing archive folder instead
+       (archiveWrap), the postcard lying inside it like a document in a
+       file. The stamp keeps its z-index regardless. */
     return `<div class="archive-postcard">
       <div class="postcard-photo-wrap">
         <div class="postcard-stamp"><svg viewBox="0 0 90 90" aria-hidden="true" focusable="false"><path d="M45 12l18 24h-10l16 22H21l16-22H27z" fill="#2f7d46"/><rect x="40" y="58" width="10" height="14" fill="#6b4420"/><path d="M18 78h54" stroke="#fbfdff" stroke-width="5" stroke-linecap="round"/></svg></div>
-        ${cap}
         ${postmark ? `<div class="postmark-cluster"><div class="postcard-postmark" aria-hidden="true"><svg class="postmark-waves" viewBox="0 0 116 76" focusable="false"><path d="M-4 27q10-8 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="rgba(38,52,68,0.42)" stroke-width="3" stroke-linecap="round"/><path d="M-4 51q10-8 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="rgba(38,52,68,0.42)" stroke-width="3" stroke-linecap="round"/></svg></div><span class="postcard-postmark-label">${postmark}</span></div>` : ""}
         ${photoFrame(ctx, {
           src: photo,
@@ -3419,10 +3450,41 @@ export function fallbackSlide(item) {
       <p class="body">No registered template for <b style="color:var(--poster-yellow);">${key}</b>. Check the playlist <code>template</code> key against <code>slide-templates.js</code>.</p>`;
 }
 
+/* The archive wrap (C33): the "combination" treatment from
+   docs/plans/2026-12-06-archive-card-concepts.html, applied once around the
+   template's own output so every pack gets it. The strap is fixed engine
+   text - "NOT TONIGHT'S SHOW", or "A LOOK BACK" in a kind:"event" pack where
+   there is no tonight's show - with the year dropped when unknown (never an
+   empty dot). The snow cue moves up a level when the festive snowline is
+   on: the cap settles on the folder's top edge, not on a document inside it
+   (the postcard's own cap was removed for this); the variant still comes
+   from the item, so the no-repeat walk is unchanged. */
+function archiveWrap(inner, item, ctx) {
+  const year = archiveYear(item, ctx);
+  const tail = ctx?.show?.kind === "event" ? "A LOOK BACK" : "NOT TONIGHT'S SHOW";
+  const strap = ["FROM THE CRITERION ARCHIVE", year, tail].filter(Boolean).join(" &middot; ");
+  const cap = ctx?.theme?.festive?.snowline === true
+    ? framedSnowCap(snowCapVariant(item, ctx), { span: 1660, rise: 30, over: 18 })
+    : "";
+  return `<p class="archive-strap">${strap}</p>
+    <div class="archive-pull">
+      <div class="archive-tab" aria-hidden="true">ARCHIVE</div>
+      <div class="archive-folder${year ? " archive-has-year" : ""}">
+        ${year ? `<p class="archive-year" aria-hidden="true">${year}</p>` : ""}
+        <div class="archive-card">${inner}</div>
+      </div>
+      ${cap}
+      <div class="archive-stamp" aria-hidden="true">ARCHIVE</div>
+    </div>`;
+}
+
 export function renderSlideHTML(item, ctx) {
   const template = item && item.template ? slideTemplates[item.template] : null;
   const inner = template ? template(item, ctx) : fallbackSlide(item);
   const kind = item && item.template ? ` data-kind="${item.template}"` : "";
+  if (isArchiveItem(item)) {
+    return `<div class="slide active is-archive"${kind}>${archiveWrap(inner, item, ctx)}</div>`;
+  }
   return `<div class="slide active"${kind}>${inner}</div>`;
 }
 

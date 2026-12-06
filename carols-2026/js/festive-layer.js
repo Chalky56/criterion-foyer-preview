@@ -113,6 +113,7 @@ function reindeerSvg(x, y, lead = false) {
   // One reindeer facing right (the direction of travel): body, pale belly and rump,
   // raised neck, muzzle, ear, branched antlers, galloping legs, harness bells.
   // Revised 5 Dec 2026 (David): left-to-right travel, reindeer-shaped, team in front.
+  // 6 Dec 2026 (David): the lead reindeer holds its head up high, with no glow.
   const leg = (d, dark, alt) =>
     `<path class="festive-reindeer-leg${alt ? " festive-reindeer-leg-alt" : ""}" d="${d}" stroke="${dark ? "#4a2f1a" : "#5a3a22"}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   return `<g class="festive-reindeer${lead ? " festive-reindeer-lead" : ""}" transform="translate(${x},${y})">
@@ -122,6 +123,7 @@ function reindeerSvg(x, y, lead = false) {
       <ellipse cx="54" cy="52" rx="24" ry="6" fill="#c9a27a"/>
       <ellipse cx="21" cy="40" rx="7" ry="8" fill="#efe3c8"/>
       <path d="M16 34q-6-2-8 2q4 2 8 2z" fill="#efe3c8"/>
+      <g class="festive-reindeer-head"${lead ? ' transform="rotate(-16 74 42)"' : ""}>
       <path d="M68 46L74 32L88 10L97 14L86 44z" fill="#8a5a2b"/>
       <path d="M74 40L86 18L90 20L82 42z" fill="#efe3c8"/>
       <ellipse cx="96" cy="10" rx="12" ry="7" fill="#8a5a2b" transform="rotate(-18 96 10)"/>
@@ -129,6 +131,7 @@ function reindeerSvg(x, y, lead = false) {
       <circle cx="111" cy="5" r="2.2" fill="#2b1a10"/><circle cx="97" cy="7" r="1.6" fill="#1a1a1a"/>
       <path d="M89 4q-6-6-4-10q4 2 6 8z" fill="#6e4524"/>
       <g stroke="#ecdcb4" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M92 2Q86-12 74-20"/><path d="M84-10L76-8"/><path d="M80-16L82-26"/><path d="M96 1Q98-14 90-26"/><path d="M96-12L104-18"/><path d="M93-20L98-28"/></g>
+      </g>
       <path d="M70 34Q78 44 84 50" stroke="#e9c46a" stroke-width="4" fill="none"/>
       <circle cx="80" cy="47" r="3.2" fill="#e9c46a"/><circle cx="74" cy="41" r="3.2" fill="#e9c46a"/>
     </g>`;
@@ -136,13 +139,11 @@ function reindeerSvg(x, y, lead = false) {
 
 function flybySvg() {
   // Travels left to right: sleigh at the back (left), the reindeer team in front (right).
-  // The lead reindeer carries a glowing gold lantern (deliberately not a red nose).
+  // The lead reindeer holds its head up high (David, 6 Dec 2026): nothing glowing,
+  // and never a red nose (a protected character).
   return `<svg viewBox="0 -40 470 190" aria-hidden="true" focusable="false">
     <path d="M150 92L300 70M150 96L410 52" stroke="#e9c46a" stroke-width="2"/>
     <g class="festive-reindeer-team">${reindeerSvg(200, 34)}${reindeerSvg(318, 10, true)}
-      <line x1="429" y1="20" x2="438" y2="40" stroke="#e9c46a" stroke-width="2"/>
-      <circle class="festive-lantern-glow" cx="440" cy="47" r="15" fill="#ffe08a"/>
-      <rect x="432" y="39" width="16" height="18" rx="3" fill="#f7d46b" stroke="#8a5a1a" stroke-width="2"/><path d="M432 39l8-6 8 6" fill="#8a5a1a"/>
     </g>
     <g class="festive-sleigh">
       <path d="M20 74h112q22 0 26-28l10 2q-4 42-36 44h-100q-14 0-14-12z" fill="#c0262f" stroke="#7a1420" stroke-width="3"/>

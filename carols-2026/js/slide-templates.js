@@ -24,7 +24,7 @@
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const ASSET_CACHE = "20261206archive"; // bumped 6 Dec 2026 (archive card look, C33; was 20261206cracker): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
+const ASSET_CACHE = "20261206coventry"; // bumped 6 Dec 2026 (Coventry skyline scene; was 20261206archive): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
 
 function asset(ctx, path) {
   if (!path) {

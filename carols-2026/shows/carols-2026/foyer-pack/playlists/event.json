@@ -82,11 +82,11 @@
         "headline": "Merry Christmas",
         "body": "Find a seat, find a friend, and save your best high note for later."
       },
-      "video": "videos/merry-christmas-v3.webm",
-      "poster": "videos/merry-christmas-v3.jpg",
+      "video": "videos/merry-christmas-v4.webm",
+      "poster": "videos/merry-christmas-v4.jpg",
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Clip reused from the SiL pack (videos/merry-christmas-v3.webm, David's render, Dec 2026)."
+      "_source": "From the SiL clip (merry-christmas-v3.webm, David's render). v4, 7 Dec 2026: 15.5 s, so the card (12-15 s) never restarts it - Jon drops in once, then the settled part crossfades on with no jump."
     },
     {
       "kind": "anchor",
@@ -601,8 +601,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What's the most popular wine at Christmas?",
-        "reveal": "'I don't like sprouts!'",
+        "setup": "Why did the actor bring a ladder to the carols?",
+        "reveal": "He'd been told to take it from the top.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -639,8 +639,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What do you call Santa when he stops moving?",
-        "reveal": "Santa Pause.",
+        "setup": "Why did Lady Godiva lose at the races?",
+        "reveal": "She put everything she had on a horse.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -713,8 +713,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What's green, covered in tinsel and goes 'ribbet ribbet'?",
-        "reveal": "Mistle-toad.",
+        "setup": "Why does Coventry have three spires?",
+        "reveal": "One on its own seemed a bit pointless.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -823,8 +823,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "How many stage managers does it take to change a light bulb?",
-        "reveal": "None. 'I SAID, stand by LX 47.'",
+        "setup": "How many actors does it take to change a light bulb?",
+        "reveal": "One. They hold it, and the world revolves around them.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -841,8 +841,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What's a lighting designer's favourite carol?",
-        "reveal": "O Little Town of Bethle-LED.",
+        "setup": "What's the lighting designer's favourite carol?",
+        "reveal": "O Come, All Ye Faders.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -859,8 +859,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "Why did the set builder bring a ladder to the carol service?",
-        "reveal": "He'd heard the descants were going up.",
+        "setup": "Why was the set builder's Christmas tree so sturdy?",
+        "reveal": "He screwed it, braced it and gaffer-taped it to the floor.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -877,8 +877,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What did the prompt say to the actor on opening night?",
-        "reveal": "'Line?' 'No, I'm fine.' 'No, I meant your line.'",
+        "setup": "Why were the reindeer dizzy when they landed?",
+        "reveal": "They'd done three laps of the ring road looking for the Earlsdon turn.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -971,8 +971,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What's the difference between a sound engineer and a pizza?",
-        "reveal": "A pizza can feed a family of four.",
+        "setup": "What's the sound engineer's favourite carol?",
+        "reveal": "Silent Night. Finally, a cue that can't go wrong.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -989,8 +989,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "Why was the stage manager calm at the interval?",
-        "reveal": "She'd already had her cue.",
+        "setup": "What happens to naughty elves?",
+        "reveal": "They get sent to Coventry. Which is how they ended up here.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -1007,8 +1007,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What did Henslowe say when the theatre ran out of mince pies?",
-        "reveal": "'It's a mystery.'",
+        "setup": "What did Henslowe say when the green-room mince pies vanished?",
+        "reveal": "'I don't know. It's a mystery.'",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -1025,8 +1025,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What's the wardrobe department's favourite carol?",
-        "reveal": "Silent Night, as long as nobody touches the hems.",
+        "setup": "Why is wardrobe never stressed at Christmas?",
+        "reveal": "They've got everything sewn up.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -1044,8 +1044,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "Why did the bar volunteer get a medal?",
-        "reveal": "Outstanding in her field of pints.",
+        "setup": "Why do bar volunteers make great carol singers?",
+        "reveal": "They know all the rounds.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -1063,8 +1063,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What's the Criterion's favourite Christmas tree?",
-        "reveal": "A fir-st night special.",
+        "setup": "Where does Santa park his sleigh in Earlsdon?",
+        "reveal": "On the roof. Have you seen the parking on Earlsdon Street?",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",

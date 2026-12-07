@@ -63,25 +63,25 @@
       "warm-up": {
         "ground": "#1f2d4f",
         "pattern": "snowflake",
-        "scene": "rooftops",
+        "scene": "coventry",
         "snow": 0.4
       },
       "arrivals": {
         "ground": "#123a27",
         "pattern": "holly",
-        "scene": "fairy-lights",
+        "scene": "coventry",
         "snow": 0.6
       },
       "main": {
         "ground": "#64101a",
         "pattern": "candy-stripe",
-        "scene": "tinsel",
+        "scene": "coventry",
         "snow": 0.7
       },
       "last-orders": {
         "ground": "#0b1630",
         "pattern": "stars",
-        "scene": "moon-horizon",
+        "scene": "coventry-moon",
         "snow": 0.3
       }
     }

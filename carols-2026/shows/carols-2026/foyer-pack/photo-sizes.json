@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-05",
+  "generated": "2026-12-07",
   "sizes": {
     "assets/archive/abigails-party-2001.jpg": [
       741,
@@ -135,6 +135,10 @@
       720
     ],
     "videos/merry-christmas-v3.jpg": [
+      1280,
+      720
+    ],
+    "videos/merry-christmas-v4.jpg": [
       1280,
       720
     ],

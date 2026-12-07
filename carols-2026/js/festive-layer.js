@@ -1,5 +1,5 @@
 export const FESTIVE_PATTERNS = Object.freeze(["snowflake", "holly", "candy-stripe", "stars", "none"]);
-export const FESTIVE_SCENES = Object.freeze(["rooftops", "fairy-lights", "tinsel", "moon-horizon", "none"]);
+export const FESTIVE_SCENES = Object.freeze(["rooftops", "coventry", "coventry-moon", "fairy-lights", "tinsel", "moon-horizon", "none"]);
 
 const warnedFestive = new Set();
 
@@ -57,7 +57,84 @@ function patternMarkup(name, ground) {
   return "";
 }
 
+/* Coventry skyline (6 Dec 2026, David): replaces the generic rooftops with the
+   city - left to right: Lady Godiva on her plinth (after the Broadgate statue,
+   drawn as a plain silhouette: horse walking right, long hair as her cloak),
+   Christ Church's lone spire, Holy Trinity with its pinnacled tower, St
+   Michael's tower and spire (the tallest of the three spires), the ruined nave
+   with open gothic arches, and the new cathedral's saw-tooth flank, slender
+   fleche and coloured glass. Earlsdon-style terraces run along the front. */
+function archWindows(x0, x1, ytop, ybot, w, gap) {
+  let d = "";
+  for (let x = x0; x + w <= x1; x += w + gap) {
+    const cx = x + w / 2;
+    d += `M${x} ${ybot}V${ytop + w * 0.7}Q${x} ${ytop} ${cx} ${ytop - w * 0.35}Q${x + w} ${ytop} ${x + w} ${ytop + w * 0.7}V${ybot}Z`;
+  }
+  return d;
+}
+
+function godivaSvg(fill, x, y, s) {
+  return `<g class="festive-godiva" transform="translate(${x} ${y}) scale(${s})" fill="${fill}">
+        <path d="M-46 0h92v6h-6v34h-80V6h-6z"/>
+        <path d="M-34 -63 C-12 -68 10 -68 24 -68 C32 -76 40 -88 48 -94 L50 -101 L54 -94 C62 -88 70 -80 74 -72 C74 -68 70 -66 66 -67 C62 -69 58 -71 55 -71 C52 -64 48 -56 45 -49 C44 -42 40 -37 34 -36 L-24 -36 C-34 -37 -42 -44 -42 -52 C-42 -58 -39 -62 -34 -63Z"/>
+        <path d="M-40 -56 C-52 -52 -55 -36 -52 -16 C-49 -28 -46 -38 -40 -46Z"/>
+        <path d="M-36 -40 L-38 0 L-31 0 L-27 -38Z M-22 -38 L-19 0 L-12 0 L-14 -38Z M22 -38 L23 0 L30 0 L30 -38Z M34 -40 L46 -24 L41 -6 L47 -6 L53 -24 L42 -44Z"/>
+        <path d="M-6 -64 C-6 -78 -4 -90 0 -97 L8 -97 C10 -90 10 -78 10 -64Z"/>
+        <circle cx="4" cy="-104" r="7"/>
+        <path d="M-1 -110 C-12 -104 -18 -88 -20 -70 C-22 -60 -25 -52 -30 -46 C-19 -50 -10 -58 -6 -66 C-4 -78 -2 -92 4 -106Z"/>
+        <path d="M8 -90 C18 -84 28 -78 38 -76 L39 -72 C28 -73 16 -78 6 -83Z"/>
+      </g>`;
+}
+
+function coventrySceneMarkup(ground, moon = false) {
+  const dark = shade(ground, -0.48);
+  const mid = shade(ground, -0.3);
+  const spires = [
+    "M396 900V728h16v-10h28v10h16V900Z M404 718L426 520L448 718Z",                       // Christ Church
+    "M728 900V700h64V900Z M724 700l6-26 6 26Z M784 700l6-26 6 26Z M736 700L760 468L784 700Z", // Holy Trinity
+    "M1058 900V660h12v-12h60v12h12V900Z M1074 648V606h52v42Z M1078 606L1100 392L1122 606Z M1050 900V770h8V900Z M1142 900V770h8V900Z", // St Michael's
+  ].join(" ");
+  const ruin = "M1150 900V806l20-6 14 8 30-4 22 10 40-8 26 6 34-6 30 8 28-6 26 6 30-4 22 8 18-6V900Z" + archWindows(1170, 1450, 838, 892, 30, 26);
+  let saw = "";
+  for (let i = 0; i < 8; i += 1) saw += `M${1508 + i * 28} 900l14-60 14 60Z`;
+  const cathedral = `M1500 900V744l230-14v170Z${saw}M1512 744L1517 606L1522 744Z`;
+  const widths = [80, 70, 90, 80, 90, 70, 80, 90, 70, 80];
+  const heights = [42, 36, 48, 42, 36, 48, 42];
+  let terraces = "";
+  for (let x = 0, i = 0; x < 1920; i += 1) {
+    const w = widths[i % widths.length];
+    const h = heights[i % heights.length];
+    // Leave an open square (x 130-350) so Lady Godiva stands against the sky.
+    if (x + w <= 130 || x >= 350) terraces += `M${x} 1000V${930 - h}l${w / 2} -26l${w / 2} 26V1000Z`;
+    x += w;
+  }
+  terraces += "M130 1000V938h220V1000Z";
+  const glassColours = ["#f2c46a", "#7fb6ff", "#ff7a6b", "#f2c46a", "#7ee08a", "#7fb6ff", "#f2c46a", "#ff7a6b"];
+  const glass = glassColours.map((c, i) => `<rect x="${1530 + i * 24}" y="760" width="6" height="64" fill="${c}" opacity="0.85"/>`).join("");
+  const windowSpots = [[60, 904, ""], [520, 908, " festive-window-b"], [880, 902, " festive-window-c"], [1240, 906, ""], [1610, 900, " festive-window-b"], [1820, 904, " festive-window-c"]];
+  const windows = windowSpots.map(([x, y, cls]) => `<rect class="festive-window${cls}" x="${x}" y="${y}" width="16" height="20"/>`).join("");
+  // coventry-moon (last orders): the moon-horizon crescent and stars above the spires.
+  const sky = moon ? `<circle class="festive-moon" cx="1640" cy="170" r="76" fill="#f4e7b5"/><circle cx="1668" cy="153" r="68" fill="${ground}"/>
+      <g fill="#dbe4ff"><circle class="festive-star" cx="1440" cy="130" r="4"/><circle class="festive-star festive-star-b" cx="1780" cy="280" r="3.4"/>
+        <circle class="festive-star festive-star-c" cx="1535" cy="260" r="3"/><circle class="festive-star festive-star-b" cx="1840" cy="140" r="3"/>
+        <circle class="festive-star festive-star-c" cx="1250" cy="200" r="3"/></g>` : "";
+  return `<svg class="festive-scene festive-scene-coventry${moon ? " festive-scene-coventry-moon" : ""}" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
+      ${sky}
+      <path d="M0 900V836h90v-30h40V900Z M330 900V836h80v44h60V900Z M1780 900v-70h60v-24h80V900Z" fill="${mid}"/>
+      <path class="festive-spires" d="${spires} ${cathedral}" fill="${dark}"/>
+      <path class="festive-ruins" fill-rule="evenodd" d="${ruin}" fill="${dark}"/>
+      <path d="${terraces}" fill="${dark}"/>
+      ${godivaSvg(dark, 236, 880, 1.5)}
+      <g class="festive-glass">${glass}</g>
+      <g fill="#f2c46a">${windows}</g>
+      <path d="M0 990q240-50 480 0t480 0t480 0t480 0v90H0z" fill="#e9eef6"/>
+    </svg>`;
+}
+
 function sceneMarkup(name, ground) {
+  if (name === "coventry" || name === "coventry-moon") {
+    return coventrySceneMarkup(ground, name === "coventry-moon");
+  }
   if (name === "rooftops") {
     return `<svg class="festive-scene festive-scene-rooftops" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
       <path d="M0 900h210v-92l70-60 70 60v92h170v-140h150v140h220l90-82 90 82h250v-108h180v108h420v180H0z" fill="${shade(ground, -0.48)}"/>

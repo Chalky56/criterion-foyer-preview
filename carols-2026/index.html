@@ -15,7 +15,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
 }
 </script>
 <title>Criterion Foyer Display</title>
-<link rel="stylesheet" href="style.css?v=20261206coventry">
+<link rel="stylesheet" href="style.css?v=20261208moments">
 </head>
 <body class="nextgen-foyer" data-phase="preshow">
 <div class="ng-shell">
@@ -37,16 +37,21 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
 </div>
 
 <script type="module">
-  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261206coventry";
-  import { loadTheme } from "./js/theme-loader.js?v=20261206coventry";
-  import { Scheduler } from "./js/scheduler.js?v=20261206coventry";
-  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods } from "./js/slide-templates.js?v=20261206coventry";
-  import { createFestiveLayer } from "./js/festive-layer.js?v=20261206coventry";
+  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261208moments";
+  import { loadTheme } from "./js/theme-loader.js?v=20261208moments";
+  import { Scheduler } from "./js/scheduler.js?v=20261208moments";
+  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods, eventMomentSchedule } from "./js/slide-templates.js?v=20261208moments";
+  import { createFestiveLayer } from "./js/festive-layer.js?v=20261208moments";
+  import { createMomentLayer, audioWindowOpen, MOMENT_KINDS, primeMomentAudio } from "./js/moment-layer.js?v=20261208moments";
 
   const params = new URLSearchParams(window.location.search);
   const dwellSeconds = params.get("dwell");
   function resolveRoute(searchParams) {
-    const raw = (searchParams.get("phase") || searchParams.get("scene") || "preshow")
+    // C35 Part 4: no phase/scene in the URL is NOT "preshow" - the parser
+    // returns null and boot() resolves the real default (event for a
+    // kind:"event" pack, preshow otherwise) once show.json has loaded. An
+    // explicit but unknown phase still lands on the unavailable card.
+    const raw = (searchParams.get("phase") || searchParams.get("scene") || "")
       .trim()
       .toLowerCase();
     const phases = new Set(["preshow", "interval", "postshow", "holding", "performance", "event"]);
@@ -99,6 +104,11 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
   }
 
   let route = resolveRoute(params);
+  // True while the URL gave no phase and show.json has not yet picked the
+  // default. Only a truly absent phase counts - an unrecognised one is the
+  // "SCENE UNAVAILABLE" path, same as before.
+  let routeDefaultPending = route === null
+    && !(params.get("phase") || params.get("scene") || "").trim();
   let phase = route?.name || null;
   const houseOpen = params.get("houseOpen") === "1";
 
@@ -144,7 +154,9 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
   const festiveLayer = createFestiveLayer(document.querySelector(".ng-ambient"));
   const showLabel = document.getElementById("show-label");
   const phaseLabel = document.getElementById("phase-label");
-  document.body.dataset.phase = route?.phase || "unavailable";
+  // While the default is pending, paint preshow chrome (the old default) -
+  // "unavailable" would flash the alert styling before show.json answers.
+  document.body.dataset.phase = route?.phase || (routeDefaultPending ? "preshow" : "unavailable");
   if (cleanPreview) document.body.classList.add("clean-preview");
   let scheduler = null;
   let schedulerPlaylist = null;
@@ -251,6 +263,10 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     if (twoBeatTimer) {
       window.clearTimeout(twoBeatTimer);
       twoBeatTimer = null;
+    }
+    if (momentState.timer) {
+      window.clearTimeout(momentState.timer);
+      momentState.timer = null;
     }
   }
 
@@ -757,6 +773,17 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
         await scheduler.init();
       }
     }
+    // C35: a moment due since the last card plays here, at the boundary -
+    // it covers the stage for its duration and finishMoment() re-enters
+    // advance() for the next card (or the then_group card). A two-beat
+    // reveal still pending (e.g. a preview Next mid-card) holds the moment
+    // for the NEXT boundary - the punchline is never covered mid-read.
+    if (momentState.pending && !festiveLayer.revealPending()) {
+      const due = momentState.pending;
+      momentState.pending = null;
+      await startMoment(due);
+      return;
+    }
     const current = scheduler.next();
     const next = scheduler.previewNext();
     if (!current) {
@@ -825,12 +852,16 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
         }
         return playlist;
       }
-      if (phase === "event") {
-        console.warn("event phase: playlists/event.json unavailable; running the preshow playlist instead", error);
-        return fetchJson(`${foyerPackBase}/playlists/preshow.json`);
-      }
+      /* C35 Part 4: a missing playlist must never leave a blank screen - the
+         holding playlist always exists, so everything else falls back to it.
+         Broadcast logs and carries on; preview also raises a toast naming
+         the missing file. (The event->preshow fallback went away with Plan B:
+         an event pack has no preshow.json to fall back to.) */
       if (phase !== "holding") {
-        throw error;
+        console.warn(`${phase} phase: playlists/${phase}.json unavailable; running the holding playlist instead`, error);
+        previewLinkNotice = `playlists/${phase}.json is missing - showing the holding card.`;
+        updatePreviewLinkNotice();
+        return fetchJson(`${foyerPackBase}/playlists/holding.json`);
       }
       console.warn("holding phase: playlists/holding.json unavailable; running the postshow playlist instead", error);
       return fetchJson(`${foyerPackBase}/playlists/postshow.json`);
@@ -859,6 +890,18 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     }
     const foyerPackBase = showInfo.paths.foyerPack;
     const showMeta = await fetchJson(`${foyerPackBase}/show.json`);
+    /* C35 Part 4: with no phase in the URL the default is decided here, on
+       the loaded show.json - event packs open on the event phase (they have
+       no preshow.json), everything else keeps opening on preshow. */
+    if (routeDefaultPending) {
+      routeDefaultPending = false;
+      const defaultParams = new URLSearchParams();
+      defaultParams.set("phase", showMeta?.kind === "event" ? "event" : "preshow");
+      route = resolveRoute(defaultParams);
+      phase = route?.name || null;
+      document.body.dataset.phase = route?.phase || "unavailable";
+      syncHoldingStateAttr();
+    }
     let playlist = { items: [] };
     if (!route.template && !route.heldTemplates) {
       playlist = await loadPhasePlaylist(foyerPackBase, route.phase);
@@ -969,6 +1012,206 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
       eventMoodSeen = route?.phase === "event" ? eventMood(ctx).id : null;
     }
     currentPlaylistItems = playlist.items || [];
+    applyEventPackPhases();
+    prepareMoments();
+  }
+
+  /* C35 Part 4: an event pack's phase tabs offer Event and Holding only -
+     the other phases exist in the engine but the pack has no playlists for
+     them, so a click would just trip the missing-playlist fallback. The
+     preview-site bar omits Holding outright, so it is rebuilt if absent. */
+  function applyEventPackPhases() {
+    if (!preview || !previewBarBuilt || ctx?.show?.kind !== "event") {
+      return;
+    }
+    const phasesEl = document.getElementById("ngp-phases");
+    if (!phasesEl) {
+      return;
+    }
+    if (!phasesEl.querySelector('[data-phase="holding"]')) {
+      const holdingBtn = document.createElement("button");
+      holdingBtn.className = "ngp-btn";
+      holdingBtn.dataset.phase = "holding";
+      holdingBtn.textContent = "Holding";
+      holdingBtn.addEventListener("click", () => previewSetPhase("holding", false));
+      phasesEl.appendChild(holdingBtn);
+    }
+    const keep = new Set(["event", "holding"]);
+    phasesEl.querySelectorAll(".ngp-btn").forEach(btn => {
+      if (!keep.has(btn.dataset.phase)) {
+        btn.remove();
+      }
+    });
+    const phaseSelect = document.getElementById("ngp-phase-select");
+    if (phaseSelect) {
+      phaseSelect.innerHTML = [...phasesEl.querySelectorAll(".ngp-btn")].map(btn =>
+        `<option value="${btn.dataset.phase}${btn.dataset.pip === "1" ? "|pip" : ""}">${escapeHTML(btn.textContent)}</option>`
+      ).join("");
+    }
+  }
+
+  // =====================================================================
+  // Big moments (C35). One takeover per event mood, clock-scheduled off the
+  // mood windows: a moment that falls due waits for the next card boundary
+  // (advance() picks it up), never interrupts a card, and never starts while
+  // a two-beat reveal is pending. During the takeover the dwell timer is
+  // held, the opaque moment layer covers the shell, and the fly-by is
+  // suppressed for the run plus 30 s either side.
+  // =====================================================================
+  const momentLayer = createMomentLayer(document.querySelector(".ng-shell"));
+  const muted = params.get("mute") === "1";
+  // Preview sound is opt-in (browsers block autoplay audio anyway): off
+  // until "Sound on" in the bar. Broadcast plays cues unless ?mute=1.
+  let previewSoundOn = !preview;
+  const momentState = {
+    played: new Set(),   // "mood@minutes" slots already consumed this visit
+    pending: null,       // a due moment waiting for the next card boundary
+    playing: false,
+    lastEndAt: 0,
+    checker: null,
+  };
+
+  function momentSoundAllowed() {
+    if (muted || (preview && !previewSoundOn)) {
+      return false;
+    }
+    return audioWindowOpen(ctx?.theme?.festive?.audio, Date.now());
+  }
+
+  /* The mood's configured moment, if any. Unknown kinds warn once and never
+     draw (the render check flags them too). */
+  const warnedMomentKinds = new Set();
+  function currentMomentConfig() {
+    if (route?.phase !== "event" || !ctx?.theme?.festive?.moments) {
+      return null;
+    }
+    const mood = eventMood(ctx);
+    if (!mood.id) {
+      return null;
+    }
+    const config = ctx.theme.festive.moments[mood.id];
+    if (!config) {
+      return null;
+    }
+    if (!MOMENT_KINDS.includes(config.kind)) {
+      if (!warnedMomentKinds.has(config.kind)) {
+        warnedMomentKinds.add(config.kind);
+        console.warn(`festive.moments['${mood.id}'] names unknown kind '${config.kind}' - the moment is skipped`);
+      }
+      return null;
+    }
+    return { moodId: mood.id, config };
+  }
+
+  /* Runs once a second while moments are armed: a showing whose clock time
+     has passed becomes pending; advance() plays it at the boundary. The
+     two-beat gate (revealPending, the fly-by's check) also applies here so a
+     punchline is never covered mid-read. */
+  function momentDueCheck() {
+    if (momentState.playing || momentState.pending || festiveLayer.revealPending()) {
+      return;
+    }
+    const current = currentMomentConfig();
+    if (!current) {
+      return;
+    }
+    const now = Date.now();
+    for (const slot of eventMomentSchedule(ctx, current.moodId)) {
+      const key = `${current.moodId}@${slot.minutes}`;
+      if (!slot.at || momentState.played.has(key)) {
+        continue;
+      }
+      const delta = slot.at.getTime() - now;
+      if (delta > 0) {
+        // A slot due inside 30 s: stop the fly-by entering its window, so
+        // nothing crosses within half a minute of the takeover either side.
+        if (delta <= 30000) {
+          festiveLayer.suppressFlyby(delta);
+        }
+        continue;
+      }
+      momentState.played.add(key);
+      momentState.pending = { ...current, at: slot.at };
+      // A moment may sit pending for up to a full dwell: hold fly-bys off
+      // for that wait as well as the run itself.
+      festiveLayer.suppressFlyby(30000);
+      break;
+    }
+  }
+
+  function prepareMoments() {
+    if (momentState.checker) {
+      window.clearInterval(momentState.checker);
+      momentState.checker = null;
+    }
+    momentState.pending = null;
+    if (route?.phase === "event" && ctx?.theme?.festive?.moments) {
+      momentState.checker = window.setInterval(momentDueCheck, 1000);
+      momentDueCheck();
+    }
+  }
+
+  async function startMoment(due) {
+    momentState.playing = true;
+    clearTimer();
+    festiveLayer.suppressFlyby((Math.max(3, Number(due.config.duration_seconds) || 12) + 30) * 1000);
+    const reduced = document.body.classList.contains("motion-reduced");
+    const media = momentLayer.play({
+      config: due.config,
+      moodConfig: ctx?.theme?.festive?.moods?.[due.moodId] || null,
+      ctx,
+      reduced,
+      soundAllowed: momentSoundAllowed(),
+    });
+    momentState.timer = window.setTimeout(() => {
+      void finishMoment(due);
+    }, Math.max(3, Number(due.config.duration_seconds) || 12) * 1000);
+    // A clip shorter than the moment's duration ends the takeover early;
+    // a longer clip is capped by the timer above.
+    if (media) {
+      media.onended = () => {
+        if (momentState.timer) {
+          window.clearTimeout(momentState.timer);
+          momentState.timer = null;
+          void finishMoment(due);
+        }
+      };
+    }
+  }
+
+  async function finishMoment(due) {
+    momentState.timer = null;
+    momentLayer.end();
+    // "And now... the awards": the next card comes from the named group's
+    // own bag - the moment consumed the boundary, and the group's rotation
+    // order is untouched.
+    if (due.config.then_group) {
+      scheduler?.jumpToGroup(due.config.then_group);
+    }
+    momentState.playing = false;
+    momentState.lastEndAt = Date.now();
+    await advance();
+  }
+
+  /* Preview's "Moment now" (button or &moment=now): plays the current mood's
+     moment immediately, ahead of the card boundary - a reviewer's explicit
+     ask, not a scheduled due. */
+  async function previewMomentNow() {
+    if (momentState.playing) {
+      return;
+    }
+    const current = currentMomentConfig();
+    if (!current) {
+      previewLinkNotice = "No big moment is configured for this mood.";
+      updatePreviewLinkNotice();
+      return;
+    }
+    clearTimer();
+    if (momentState.timer) {
+      window.clearTimeout(momentState.timer);
+      momentState.timer = null;
+    }
+    await startMoment({ ...current, at: new Date() });
   }
 
   function renderEventMoodError(mood) {
@@ -1187,6 +1430,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
       return;
     }
     route = nextRoute;
+    routeDefaultPending = false;
     phase = route?.name || null;
     document.body.dataset.phase = route.phase || "unavailable";
     delete document.body.dataset.holdingState;
@@ -1257,6 +1501,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
         phaseParams.set("pip", "1");
       }
       route = resolveRoute(phaseParams);
+      routeDefaultPending = false;
       phase = route.name;
       document.body.dataset.phase = route.phase;
       delete document.body.dataset.holdingState;
@@ -1280,6 +1525,18 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     const phaseSelect = document.getElementById("ngp-phase-select");
     if (phaseSelect) {
       phaseSelect.value = `${route?.phase || "preshow"}${route?.pip ? "|pip" : ""}`;
+    }
+    const momentBtn = document.getElementById("ngp-moment");
+    if (momentBtn) {
+      // Offered only while the current mood has a configured, known moment.
+      const moodId = route?.phase === "event" ? (document.body.dataset.eventMood || null) : null;
+      const momentCfg = moodId ? ctx?.theme?.festive?.moments?.[moodId] : null;
+      const offer = Boolean(momentCfg && MOMENT_KINDS.includes(momentCfg.kind));
+      momentBtn.disabled = !offer;
+      momentBtn.classList.toggle("ngp-off", !offer);
+      momentBtn.title = offer
+        ? `Play the '${momentCfg.kind}' moment now`
+        : "No big moment is configured for this mood";
     }
     const select = document.getElementById("ngp-jump");
     if (select) {
@@ -1671,6 +1928,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
         <button class="ngp-btn" id="ngp-prev" title="Previous shown slide"><span class="ngp-ico">\u25C0</span><span class="ngp-txt"> Prev</span></button>
         <button class="ngp-btn" id="ngp-play" title="Play / pause"><span class="ngp-ico">\u275A\u275A</span><span class="ngp-txt"> Pause</span></button>
         <button class="ngp-btn" id="ngp-next" title="Next slide, then pause"><span class="ngp-txt">Next </span><span class="ngp-ico">\u25B6</span></button>
+        <button class="ngp-btn ngp-off" id="ngp-moment" title="No big moment is configured for this mood" disabled><span class="ngp-txt">Moment</span></button>
       </div>
       <div class="ngp-group ngp-off" id="ngp-story-group">
         <button class="ngp-btn" id="ngp-frame-prev" title="Previous story frame" disabled><span class="ngp-ico">\u25C0</span><span class="ngp-txt"> Frame</span></button>
@@ -1693,6 +1951,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
         </select>
         <span class="ngp-stamp" id="ngp-motion-mode" title="Effective motion mode">auto</span>
       </label>
+      <button class="ngp-btn" id="ngp-sound" title="Moment sounds - off until you ask for them"><span class="ngp-ico">&#9834;</span><span class="ngp-txt"> Sound on</span></button>
       <button class="ngp-btn" id="ngp-screen-btn" title="Content-only Screen view - press S to toggle"><span class="ngp-ico">\u25AD</span><span class="ngp-txt"> Screen</span></button>
       <button class="ngp-btn" id="ngp-more-btn" title="More preview controls" aria-expanded="false"><span class="ngp-txt">More </span><span class="ngp-ico">\u25BE</span></button>
     `;
@@ -1736,6 +1995,19 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     document.getElementById("ngp-prev").addEventListener("click", previewPrev);
     document.getElementById("ngp-play").addEventListener("click", previewTogglePlay);
     document.getElementById("ngp-next").addEventListener("click", previewStep);
+    document.getElementById("ngp-moment").addEventListener("click", previewMomentNow);
+    // "Sound on" is the reviewer's opt-in to moment cues (browsers block
+    // autoplay audio regardless); the AudioContext is primed inside this
+    // click so the first cue can actually sound.
+    document.getElementById("ngp-sound").addEventListener("click", () => {
+      previewSoundOn = !previewSoundOn;
+      if (previewSoundOn) {
+        primeMomentAudio();
+      }
+      const btn = document.getElementById("ngp-sound");
+      btn.querySelector(".ngp-txt").textContent = previewSoundOn ? " Sound off" : " Sound on";
+      btn.classList.toggle("active", previewSoundOn);
+    });
     document.getElementById("ngp-frame-prev").addEventListener("click", () => stepStoryFrame(-1));
     document.getElementById("ngp-frame-next").addEventListener("click", () => stepStoryFrame(1));
     document.getElementById("ngp-jump").addEventListener("change", event => {
@@ -1839,7 +2111,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     if (preview) {
       setupPreview(await fetchBuildInfo());
     }
-    if (!route) {
+    if (!route && !routeDefaultPending) {
       renderUnavailableRoute();
       return;
     }
@@ -1861,6 +2133,10 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     }
     if (preview) {
       refreshPreviewControls();
+    }
+    // C35: &moment=now fires the current mood's moment straight away.
+    if (preview && params.get("moment") === "now" && route?.phase === "event") {
+      await previewMomentNow();
     }
   }
 

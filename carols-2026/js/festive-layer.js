@@ -73,20 +73,27 @@ function archWindows(x0, x1, ytop, ybot, w, gap) {
   return d;
 }
 
-function godivaSvg(fill, x, y, s) {
+/* Godiva splits into plinth / rider / legs classes (C35, godiva-ride): the
+   moment lifts the rider group off its plinth and cycles the legs, while an
+   ambient copy can hide the rider and keep the empty plinth. */
+export function godivaSvg(fill, x, y, s) {
   return `<g class="festive-godiva" transform="translate(${x} ${y}) scale(${s})" fill="${fill}">
-        <path d="M-46 0h92v6h-6v34h-80V6h-6z"/>
+        <g class="festive-godiva-plinth"><path d="M-46 0h92v6h-6v34h-80V6h-6z"/></g>
+        <g class="festive-godiva-rider">
         <path d="M-34 -63 C-12 -68 10 -68 24 -68 C32 -76 40 -88 48 -94 L50 -101 L54 -94 C62 -88 70 -80 74 -72 C74 -68 70 -66 66 -67 C62 -69 58 -71 55 -71 C52 -64 48 -56 45 -49 C44 -42 40 -37 34 -36 L-24 -36 C-34 -37 -42 -44 -42 -52 C-42 -58 -39 -62 -34 -63Z"/>
         <path d="M-40 -56 C-52 -52 -55 -36 -52 -16 C-49 -28 -46 -38 -40 -46Z"/>
-        <path d="M-36 -40 L-38 0 L-31 0 L-27 -38Z M-22 -38 L-19 0 L-12 0 L-14 -38Z M22 -38 L23 0 L30 0 L30 -38Z M34 -40 L46 -24 L41 -6 L47 -6 L53 -24 L42 -44Z"/>
+        <g class="festive-godiva-legs"><path d="M-36 -40 L-38 0 L-31 0 L-27 -38Z M-22 -38 L-19 0 L-12 0 L-14 -38Z M22 -38 L23 0 L30 0 L30 -38Z M34 -40 L46 -24 L41 -6 L47 -6 L53 -24 L42 -44Z"/></g>
         <path d="M-6 -64 C-6 -78 -4 -90 0 -97 L8 -97 C10 -90 10 -78 10 -64Z"/>
         <circle cx="4" cy="-104" r="7"/>
         <path d="M-1 -110 C-12 -104 -18 -88 -20 -70 C-22 -60 -25 -52 -30 -46 C-19 -50 -10 -58 -6 -66 C-4 -78 -2 -92 4 -106Z"/>
         <path d="M8 -90 C18 -84 28 -78 38 -76 L39 -72 C28 -73 16 -78 6 -83Z"/>
+        </g>
       </g>`;
 }
 
-function coventrySceneMarkup(ground, moon = false) {
+/* Exported for the moment layer (C35): the coventry-lights and godiva-ride
+   moments repaint this skyline across the whole stage. */
+export function coventrySceneMarkup(ground, moon = false) {
   const dark = shade(ground, -0.48);
   const mid = shade(ground, -0.3);
   const spires = [
@@ -258,6 +265,9 @@ export function createFestiveLayer(ambient) {
   let lastSnowTick = 0;
   let flybyActive = null;
   let lastFlybyAt = 0;
+  // C35: a big moment suppresses fly-by starts for its run plus 30 s either
+  // side; suppressFlyby(ms) extends the blackout window.
+  let flybyBlockedUntil = 0;
 
   function currentMoodConfig() {
     if (!config || phase !== "event" || !moodId) return null;
@@ -395,6 +405,7 @@ export function createFestiveLayer(ambient) {
     if (!moodId || !allowedMoods.includes(moodId)) return false;
     if (revealPending()) return false;
     const now = Date.now();
+    if (now < flybyBlockedUntil) return false;
     const everyMs = Math.max(1, Number(config.flyby.every_seconds) || 180) * 1000;
     if (!force && lastFlybyAt && now - lastFlybyAt < everyMs) return false;
     lastFlybyAt = now;
@@ -435,6 +446,16 @@ export function createFestiveLayer(ambient) {
     },
     flybyActive() {
       return Boolean(flybyActive);
+    },
+    // C35 moment gates: the takeover reuses the two-beat check, and the
+    // scheduler suppresses fly-bys around each moment.
+    revealPending,
+    suppressFlyby(ms) {
+      const until = Date.now() + Math.max(0, Number(ms) || 0);
+      flybyBlockedUntil = Math.max(flybyBlockedUntil, until);
+      // Nothing may cross inside the blackout window - one already in
+      // flight comes down too.
+      removeFlyby();
     },
     destroy() {
       window.clearInterval(flybyTimer);

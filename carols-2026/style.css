@@ -606,6 +606,13 @@ body.announcement-overlay-page {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  /* The stage IS the 1920x1080 canvas: cqw/cqh/cqmin/cqmax twins inside it
+     resolve against this box, so ?preview=1 on a phone or narrow laptop
+     keeps the same proportions as the foyer screen (C34). Its size is
+     explicit in every mode (1920x1080 fixed in preview; html/body are
+     1920x1080 in broadcast), so size containment is safe - and it already
+     contains every positioned child, so nothing moves at 1920x1080. */
+  container-type: size;
   background:
     linear-gradient(160deg, rgba(0,0,0,0.08), rgba(0,0,0,0.45)),
     var(--colour-background);
@@ -847,6 +854,19 @@ body.nextgen-foyer {
   color: var(--cream);
 }
 
+/* Container-unit twin of the two type-tier variables above (C34). A custom
+   property cannot carry a same-name fallback declaration - the second one
+   always wins, supported or not - so the cq redefinition is gated on
+   @supports instead. The units resolve where each var() is USED: elements
+   inside .ng-shell measure against the 1920x1080 canvas, anything else
+   falls back to the viewport exactly as before. */
+@supports (font-size: 1cqw) {
+  body.nextgen-foyer {
+    --foyer-copy-size: min(2.9167cqw, 5.1852cqh);
+    --foyer-small-size: min(1.7708cqw, 3.1481cqh);
+  }
+}
+
 /* Same masking fix as body.nextgen-foyer above, but ONLY the six literals the
    shared body rule at ~line 546 sets on body.announcement-overlay-page - the
    overlay must keep background: transparent (it sits over live scenes in OBS),
@@ -986,7 +1006,7 @@ body.nextgen-foyer[data-phase="postshow"] .criterion-mark { opacity: 0.4; }
 .nextgen-foyer .headline {
   font-family: var(--font-headline, 'Anton'), sans-serif;
   font-weight: 400;
-  font-size: 9vw;
+  font-size: 9vw; font-size: 9cqw;
   line-height: 0.92;
   letter-spacing: 2px;
   color: var(--white);
@@ -994,8 +1014,8 @@ body.nextgen-foyer[data-phase="postshow"] .criterion-mark { opacity: 0.4; }
   text-shadow: var(--glow-magenta);
   text-transform: uppercase;
 }
-.nextgen-foyer .headline.small  { font-size: 6vw; }
-.nextgen-foyer .headline.medium { font-size: 7.5vw; }
+.nextgen-foyer .headline.small  { font-size: 6vw; font-size: 6cqw; }
+.nextgen-foyer .headline.medium { font-size: 7.5vw; font-size: 7.5cqw; }
 .nextgen-foyer .headline.outline {
   color: rgba(244, 229, 194, 0.10);
   -webkit-text-stroke: 1.6px var(--neon-magenta);
@@ -1065,7 +1085,7 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
 
 .nextgen-foyer .subhead {
   font-family: var(--font-headline, 'Bebas Neue'), sans-serif;
-  font-size: 3vw;
+  font-size: 3vw; font-size: 3cqw;
   letter-spacing: 4px;
   color: var(--cream);
   margin: 0 0 20px 0;
@@ -1090,7 +1110,7 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
 
 .nextgen-foyer .footline {
   font-family: 'JetBrains Mono', monospace; /* fixed: monospace metadata line (times, sources), not themed */
-  font-size: min(2.27vw, 3.15vh);
+  font-size: min(2.27vw, 3.15vh); font-size: min(2.27cqw, 3.15cqh);
   color: var(--cream-2);
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -1101,7 +1121,7 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
 
 .nextgen-foyer .author {
   font-family: var(--font-headline, 'Bebas Neue'), sans-serif;
-  font-size: 3vw;
+  font-size: 3vw; font-size: 3cqw;
   color: var(--colour-primary-text);
   letter-spacing: 8px;
   margin-top: -6px;
@@ -1111,7 +1131,7 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
 }
 .nextgen-foyer .subtitle {
   font-family: var(--font-body, 'Inter'), sans-serif;
-  font-size: min(3.46vw, 5.19vh);
+  font-size: min(3.46vw, 5.19vh); font-size: min(3.46cqw, 5.19cqh);
   line-height: 1.1;
   color: var(--cream);
   margin-top: -8px;
@@ -1127,7 +1147,7 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
   border-radius: 4px;
   color: var(--colour-accent);
   font-family: var(--font-body, 'Inter'), sans-serif;
-  font-size: min(2.15vw, 3.15vh);
+  font-size: min(2.15vw, 3.15vh); font-size: min(2.15cqw, 3.15cqh);
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -1163,7 +1183,7 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
 /* warning chips (top-3) */
 .nextgen-foyer .warning-list {
   display: grid;
-  grid-template-columns: minmax(300px, 21vw) 1fr;
+  grid-template-columns: minmax(300px, 21vw) 1fr; grid-template-columns: minmax(300px, 21cqw) 1fr;
   column-gap: 3%;
   row-gap: 16px;
   align-items: center;
@@ -1172,7 +1192,7 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
 }
 .nextgen-foyer .warning-tag {
   font-family: var(--font-headline, 'Anton'), sans-serif;
-  font-size: 1.6vw;
+  font-size: 1.6vw; font-size: 1.6cqw;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--poster-yellow);
@@ -1183,7 +1203,7 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
   text-align: center;
 }
 .nextgen-foyer .warning-detail {
-  font-size: min(1.46vw, 2.05vh);
+  font-size: min(1.46vw, 2.05vh); font-size: min(1.46cqw, 2.05cqh);
   color: var(--cream);
   line-height: 1.4;
   text-align: left;
@@ -1197,7 +1217,7 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
   color: var(--poster-yellow);
   border-radius: 3px;
   font-family: 'JetBrains Mono', monospace; /* fixed: monospace tbc marker, not themed */
-  font-size: 0.8vw;
+  font-size: 0.8vw; font-size: 0.8cqw;
   letter-spacing: 1px;
   margin-right: 6px;
 }
@@ -1247,14 +1267,14 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
   text-align: center;
   padding: 18px;
   font-family: 'JetBrains Mono', monospace; /* fixed: monospace placeholder caption, not themed */
-  font-size: 1.77vw;
+  font-size: 1.77vw; font-size: 1.77cqw;
   color: var(--cream-2);
   letter-spacing: 2px;
 }
 .nextgen-foyer .poster-frame .fallback strong {
   display: block;
   font-family: var(--font-headline, 'Anton'), sans-serif;
-  font-size: 1.8vw;
+  font-size: 1.8vw; font-size: 1.8cqw;
   letter-spacing: 3px;
   color: var(--neon-magenta);
   margin-bottom: 8px;
@@ -1313,7 +1333,7 @@ html[data-headline-case="as_written"] .nextgen-foyer .slide .headline {
   text-align: center;
   padding: 18px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 1.77vw;
+  font-size: 1.77vw; font-size: 1.77cqw;
   color: var(--cream-2);
   letter-spacing: 2px;
   background: var(--colour-background, #0d0806);
@@ -1605,7 +1625,7 @@ body[data-phase="event"] .split-layout.event-no-panel {
   background: var(--poster-yellow);
   color: var(--ink);
   font-family: var(--font-headline, 'Anton'), sans-serif;
-  font-size: 1.7vw;
+  font-size: 1.7vw; font-size: 1.7cqw;
   letter-spacing: 3px;
   padding: 16px 24px;
   text-transform: uppercase;
@@ -1616,7 +1636,7 @@ body[data-phase="event"] .split-layout.event-no-panel {
   flex: 1;
   padding: 16px 24px;
   color: var(--cream);
-  font-size: min(1.38vw, 2vh);
+  font-size: min(1.38vw, 2vh); font-size: min(1.38cqw, 2cqh);
   align-self: center;
 }
 
@@ -1650,14 +1670,14 @@ body[data-phase="event"] .split-layout.event-no-panel {
 /* Interval countdown */
 .nextgen-foyer .countdown-display {
   font-family: var(--font-headline, 'Anton'), sans-serif;
-  font-size: 13vw;
+  font-size: 13vw; font-size: 13cqw;
   line-height: 0.9;
   letter-spacing: 5px;
   color: var(--white);
   text-shadow: var(--glow-cyan);
 }
 .nextgen-foyer .countdown-display.is-label {
-  font-size: 6vw;
+  font-size: 6vw; font-size: 6cqw;
 }
 .nextgen-foyer .countdown-caption {
   margin-top: 34px;
@@ -1676,7 +1696,7 @@ body[data-phase="event"] .split-layout.event-no-panel {
   text-align: center;
 }
 .nextgen-foyer .book-qr-frame {
-  width: 8vw;
+  width: 8vw; width: 8cqw;
   max-width: 120px;
   aspect-ratio: 1 / 1;
   background: #FFFFFF;
@@ -1700,7 +1720,7 @@ body[data-phase="event"] .split-layout.event-no-panel {
 }
 .nextgen-foyer .book-qr-caption {
   font-family: 'JetBrains Mono', monospace; /* fixed: monospace QR caption, not themed */
-  font-size: min(3.63vw, 5.19vh);
+  font-size: min(3.63vw, 5.19vh); font-size: min(3.63cqw, 5.19cqh);
   color: var(--cream-2);
   letter-spacing: 2px;
   margin-top: 9px;
@@ -1716,7 +1736,7 @@ body[data-phase="event"] .split-layout.event-no-panel {
 .nextgen-foyer .tickets-pending {
   margin-top: 22px;
   font-family: 'JetBrains Mono', monospace; /* fixed: monospace status line, not themed */
-  font-size: min(2.27vw, 3.15vh);
+  font-size: min(2.27vw, 3.15vh); font-size: min(2.27cqw, 3.15cqh);
   color: var(--cream-2);
   letter-spacing: 1px;
   text-transform: none;
@@ -1753,7 +1773,7 @@ body[data-phase="event"] .split-layout.event-no-panel {
 .nextgen-foyer .price-tier.muted    { --tier-color: var(--cream-2); }
 .nextgen-foyer .price-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: min(3.73vw, 5.19vh);
+  font-size: min(3.73vw, 5.19vh); font-size: min(3.73cqw, 5.19cqh);
   color: var(--tier-color);
   /* 3px -> 1px tracking: at the 56px floor "Under 25" needed ~293px against a
      288px tier box and wrapped to two lines (2026-09-14 type-floor repair). */
@@ -1766,13 +1786,13 @@ body[data-phase="event"] .split-layout.event-no-panel {
 .nextgen-foyer .price-tier.secondary .price-label { color: var(--cream-2); }
 .nextgen-foyer .price-amount {
   font-family: var(--font-headline, 'Anton'), sans-serif;
-  font-size: 4.2vw;
+  font-size: 4.2vw; font-size: 4.2cqw;
   color: var(--white);
   letter-spacing: 2px;
   margin-top: 4px;
 }
 .nextgen-foyer .qr-card {
-  width: 11vw;
+  width: 11vw; width: 11cqw;
   max-width: 170px;
   aspect-ratio: 1 / 1;
   background: #FFFFFF;
@@ -1796,7 +1816,7 @@ body[data-phase="event"] .split-layout.event-no-panel {
 }
 .nextgen-foyer .qr-caption {
   font-family: 'JetBrains Mono', monospace;
-  font-size: min(3.63vw, 5.19vh);
+  font-size: min(3.63vw, 5.19vh); font-size: min(3.63cqw, 5.19cqh);
   color: var(--colour-accent);
   letter-spacing: 2px;
   margin-top: 9px;
@@ -1837,7 +1857,7 @@ body[data-phase="event"] .split-layout.event-no-panel {
 .nextgen-foyer .archive-text .body { max-width: none; font-size: var(--foyer-copy-size); }
 .nextgen-foyer .archive-attribution {
   font-family: 'JetBrains Mono', monospace; /* fixed: monospace attribution/date run, not themed */
-  font-size: min(2.19vw, 3.15vh);
+  font-size: min(2.19vw, 3.15vh); font-size: min(2.19cqw, 3.15cqh);
   color: var(--cream-2);
   letter-spacing: 2px;
   margin-top: 10px;
@@ -1847,9 +1867,9 @@ body[data-phase="event"] .split-layout.event-no-panel {
    token, so a new show retunes them for free. Sized in vw/vh for 3-8m reading. */
 .nextgen-foyer .slide-icon {
   display: block;
-  height: min(6.5vw, 9.5vh);
+  height: min(6.5vw, 9.5vh); height: min(6.5cqw, 9.5cqh);
   width: auto;
-  margin-bottom: 1.4vh;
+  margin-bottom: 1.4vh; margin-bottom: 1.4cqh;
   color: var(--colour-accent);
   flex: 0 0 auto;
   align-self: flex-start;
@@ -1869,7 +1889,7 @@ body[data-phase="event"] .split-layout.event-no-panel {
   display: block;
   font-style: normal;
   font-family: 'JetBrains Mono', monospace; /* fixed: monospace source/URL, not themed */
-  font-size: min(2.19vw, 3.15vh);
+  font-size: min(2.19vw, 3.15vh); font-size: min(2.19cqw, 3.15cqh);
   color: var(--cream-2);
   margin-top: 8px;
   letter-spacing: 2px;
@@ -1890,12 +1910,12 @@ body[data-phase="event"] .split-layout.event-no-panel {
   align-items: baseline;
   gap: 24px;
   font-family: var(--font-body);
-  font-size: min(1.4vw, 2vh);
+  font-size: min(1.4vw, 2vh); font-size: min(1.4cqw, 2cqh);
   color: var(--cream);
 }
 .nextgen-foyer .tour-list li.highlight {
   font-family: var(--font-headline);
-  font-size: min(2.2vw, 3.2vh);
+  font-size: min(2.2vw, 3.2vh); font-size: min(2.2cqw, 3.2cqh);
   color: var(--colour-accent);
 }
 .nextgen-foyer .tour-list .tour-when {
@@ -2033,7 +2053,7 @@ body.nextgen-foyer[data-phase="holding"][data-holding-state="wind-down"] .criter
      twitching as the countdown ticks down each minute. */
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
-  font-size: clamp(13px, 0.95vw, 18px);
+  font-size: clamp(13px, 0.95vw, 18px); font-size: clamp(13px, 0.95cqw, 18px);
   line-height: 1.4;
   letter-spacing: 0.04em;
   text-transform: none;
@@ -2243,7 +2263,7 @@ body.nextgen-foyer[data-phase="holding"][data-holding-state="wind-down"] .criter
 }
 .nextgen-foyer .holding-wake-up .wu-show {
   font-family: var(--font-headline);
-  font-size: 6vw;
+  font-size: 6vw; font-size: 6cqw;
   line-height: 1;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -2561,19 +2581,19 @@ body.motion-reduced .slide .fullbleed-media .photo-fg {
 
 .slide .fullbleed-banner .eyebrow {
   margin: 0 0 10px;
-  font-size: clamp(34px, 2.3vw, 44px);
+  font-size: clamp(34px, 2.3vw, 44px); font-size: clamp(34px, 2.3cqw, 44px);
 }
 
 .slide .fullbleed-banner .headline {
   margin: 0;
-  font-size: clamp(56px, 5.4vw, 94px);
+  font-size: clamp(56px, 5.4vw, 94px); font-size: clamp(56px, 5.4cqw, 94px);
   line-height: 0.98;
   text-wrap: balance;
 }
 
 .slide .fullbleed-banner .body {
   margin-top: 12px;
-  font-size: clamp(42px, 3.5vw, 64px);
+  font-size: clamp(42px, 3.5vw, 64px); font-size: clamp(42px, 3.5cqw, 64px);
   line-height: 1.12;
 }
 
@@ -2587,7 +2607,7 @@ body.motion-reduced .slide .fullbleed-media .photo-fg {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 5vw;
+  gap: 5vw; gap: 5cqw;
   text-align: left;
 }
 
@@ -2602,7 +2622,7 @@ body.motion-reduced .slide .fullbleed-media .photo-fg {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   text-align: center;
-  row-gap: 4vh;
+  row-gap: 4vh; row-gap: 4cqh;
 }
 
 .two-beat-event .two-beat-copy {
@@ -2611,14 +2631,14 @@ body.motion-reduced .slide .fullbleed-media .photo-fg {
 
 .two-beat-event .two-beat-setup {
   font-family: var(--font-headline);
-  font-size: clamp(56px, 4.8vw, 92px);
+  font-size: clamp(56px, 4.8vw, 92px); font-size: clamp(56px, 4.8cqw, 92px);
   line-height: 1.05;
   margin-bottom: 34px;
 }
 
 .two-beat-event .two-beat-reveal {
   font-family: var(--font-headline);
-  font-size: clamp(64px, 6.1vw, 116px);
+  font-size: clamp(64px, 6.1vw, 116px); font-size: clamp(64px, 6.1cqw, 116px);
   line-height: 1;
   color: var(--colour-accent);
   text-wrap: balance;
@@ -2656,7 +2676,7 @@ body.motion-reduced .slide .fullbleed-media .photo-fg {
 
 .cracker-pull {
   position: relative;
-  width: min(52vw, 1000px);
+  width: min(52vw, 1000px); width: min(52cqw, 1000px);
   aspect-ratio: 640 / 240;
 }
 
@@ -2773,13 +2793,13 @@ body.motion-reduced .slide .fullbleed-media .photo-fg {
   top: 50%;
   transform: translate(-50%, -50%) rotate(-2deg);
   margin: 0;
-  max-width: min(34vw, 560px);
+  max-width: min(34vw, 560px); max-width: min(34cqw, 560px);
   padding: 18px 34px;
   background: #fff8ec;
   color: #7a1420;
   border: 2px solid #c89a2c;
   border-radius: 4px;
-  font-size: clamp(34px, 3.2vw, 60px);
+  font-size: clamp(34px, 3.2vw, 60px); font-size: clamp(34px, 3.2cqw, 60px);
   line-height: 1.08;
   text-align: center;
   box-shadow: 0 12px 22px rgba(0,0,0,0.3);
@@ -2826,7 +2846,7 @@ body.motion-reduced .cracker-slip.shown {
 .archive-postcard {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 5vw;
+  gap: 5vw; gap: 5cqw;
   width: 100%;
   height: 100%;
   align-items: center;
@@ -2950,7 +2970,7 @@ body.motion-reduced .cracker-slip.shown {
      running-copy floor); the author line is smaller again. The old scale
      put the quote above the title. */
   font-weight: 600;
-  font-size: clamp(72px, 4.4vw, 92px);
+  font-size: clamp(72px, 4.4vw, 92px); font-size: clamp(72px, 4.4cqw, 92px);
   line-height: 1.05;
   color: var(--colour-muted-text);
   margin-bottom: 24px;
@@ -2958,7 +2978,7 @@ body.motion-reduced .cracker-slip.shown {
 
 .postcard-quote {
   font-family: var(--font-handwriting, var(--font-body));
-  font-size: clamp(56px, 3.6vw, 78px);
+  font-size: clamp(56px, 3.6vw, 78px); font-size: clamp(56px, 3.6cqw, 78px);
   line-height: 1.25;
   color: var(--colour-text);
   /* A sensible measure: quotes up to the 24-word budget wrap to a handful
@@ -2982,7 +3002,7 @@ body.motion-reduced .cracker-slip.shown {
 .postcard-author {
   font-family: var(--font-body);
   font-weight: var(--font-body-weight, 400);
-  font-size: clamp(38px, 2.4vw, 46px);
+  font-size: clamp(38px, 2.4vw, 46px); font-size: clamp(38px, 2.4cqw, 46px);
   line-height: 1.1;
   color: var(--colour-accent);
 }
@@ -3005,7 +3025,7 @@ body.motion-reduced .cracker-slip.shown {
   top: 0;
   left: 0;
   right: 0;
-  height: 4.8vw;
+  height: 4.8vw; height: 4.8cqw;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3016,7 +3036,7 @@ body.motion-reduced .cracker-slip.shown {
   color: #e4d4a8;
   font-family: "Courier New", Courier, monospace;
   font-weight: 700;
-  font-size: 1.9vw;
+  font-size: 1.9vw; font-size: 1.9cqw;
   letter-spacing: 0.14em;
   z-index: 4;
 }
@@ -3025,10 +3045,10 @@ body.motion-reduced .cracker-slip.shown {
    then sits completely still. */
 .nextgen-foyer .archive-pull {
   position: absolute;
-  top: 4.8vw;
-  left: 4.5vw;
-  right: 4.5vw;
-  bottom: 4vw;
+  top: 4.8vw; top: 4.8cqw;
+  left: 4.5vw; left: 4.5cqw;
+  right: 4.5vw; right: 4.5cqw;
+  bottom: 4vw; bottom: 4cqw;
   animation: archive-pull 1.1s cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
 @keyframes archive-pull {
@@ -3050,30 +3070,30 @@ body.motion-reduced .archive-pull {
   position: absolute;
   top: 0;
   left: 0;
-  height: 3.8vw;
-  padding: 0 2.4vw;
+  height: 3.8vw; height: 3.8cqw;
+  padding: 0 2.4vw; padding: 0 2.4cqw;
   display: flex;
   align-items: center;
   background: #cdb984;
   color: #3a2a12;
-  border-radius: 0.8vw 0.8vw 0 0;
+  border-radius: 0.8vw 0.8vw 0 0; border-radius: 0.8cqw 0.8cqw 0 0;
   font-family: "Courier New", Courier, monospace;
   font-weight: 700;
-  font-size: 1.9vw;
+  font-size: 1.9vw; font-size: 1.9cqw;
   letter-spacing: 0.12em;
   z-index: 3; /* above the folder's snow cap: the tab keeps its footing */
 }
 .nextgen-foyer .archive-folder {
   position: absolute;
-  top: 3.6vw;
+  top: 3.6vw; top: 3.6cqw;
   left: 0;
   right: 0;
   bottom: 0;
   background-color: #e4d4a8;
-  background-image: repeating-linear-gradient(0deg, transparent 0 3.2vw, rgba(0,0,0,0.03) 3.2vw 3.3vw);
+  background-image: repeating-linear-gradient(0deg, transparent 0 3.2vw, rgba(0,0,0,0.03) 3.2vw 3.3vw); background-image: repeating-linear-gradient(0deg, transparent 0 3.2cqw, rgba(0,0,0,0.03) 3.2cqw 3.3cqw);
   color: #3a2a12;
-  border-radius: 0 0.8vw 0.8vw 0.8vw;
-  box-shadow: 0 1vw 2.5vw rgba(0,0,0,0.5);
+  border-radius: 0 0.8vw 0.8vw 0.8vw; border-radius: 0 0.8cqw 0.8cqw 0.8cqw;
+  box-shadow: 0 1vw 2.5vw rgba(0,0,0,0.5); box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,0.5);
   /* The file's edge trims its contents: nothing inside the folder paints
      beyond the manila. */
   overflow: hidden;
@@ -3083,9 +3103,9 @@ body.motion-reduced .archive-pull {
    The cap is a child of the pull - the folder clips its contents, so the
    cap must sit outside it to crest above the top edge. */
 .nextgen-foyer .archive-pull > .framed-snow {
-  top: calc(3.6vw - 30px) !important;
-  left: -0.4vw;
-  width: calc(100% + 0.8vw);
+  top: calc(3.6vw - 30px) !important; top: calc(3.6cqw - 30px) !important;
+  left: -0.4vw; left: -0.4cqw;
+  width: calc(100% + 0.8vw); width: calc(100% + 0.8cqw);
   z-index: 2;
 }
 /* Nor do the things on the document: framed pictures lose their own caps
@@ -3095,14 +3115,14 @@ body.motion-reduced .archive-pull {
 }
 .nextgen-foyer .archive-year {
   position: absolute;
-  left: 1.2vw;
+  left: 1.2vw; left: 1.2cqw;
   top: 50%;
   transform: translateY(-50%) rotate(180deg);
   writing-mode: vertical-rl;
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
-  font-size: 11vw;
+  font-size: 11vw; font-size: 11cqw;
   line-height: 0.85;
   letter-spacing: 0.02em;
   color: #3a2a12;
@@ -3110,10 +3130,10 @@ body.motion-reduced .archive-pull {
 }
 .nextgen-foyer .archive-card {
   position: absolute;
-  top: 3.2vw;
-  right: 3.5vw;
-  bottom: 6vw;
-  left: 3.5vw;
+  top: 3.2vw; top: 3.2cqw;
+  right: 3.5vw; right: 3.5cqw;
+  bottom: 6vw; bottom: 6cqw;
+  left: 3.5vw; left: 3.5cqw;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -3122,30 +3142,30 @@ body.motion-reduced .archive-pull {
   /* The stamp rides the folder's bottom-right corner a few px higher than
      the card's bottom edge, so the bottom band of the slot is reserved for
      it: bottom-anchored captions never reach the stamp. */
-  padding-bottom: 2vw;
+  padding-bottom: 2vw; padding-bottom: 2cqw;
   /* Clipped at the top and left edges only: an over-tall document may run
      onto the manila below, but its top edge is always cut by the slot, so
      nothing reaches the strap, the tab or the folder's snow cap, and
      nothing reaches back over the year column. */
-  clip-path: inset(0 -60vw -60vw 0);
+  clip-path: inset(0 -60vw -60vw 0); clip-path: inset(0 -60cqw -60cqw 0);
 }
 .nextgen-foyer .archive-has-year .archive-card {
-  left: 16vw;
+  left: 16vw; left: 16cqw;
 }
 .nextgen-foyer .archive-stamp {
   position: absolute;
-  right: 3.5vw;
+  right: 3.5vw; right: 3.5cqw;
   /* Inside the folder's bottom band, clear of the card above it (the card
      ends 6vw up; this stamp tops out ~5.2vw) - a stamp printed on the file,
      never across the document. */
-  bottom: 0.8vw;
+  bottom: 0.8vw; bottom: 0.8cqw;
   transform: rotate(-9deg);
-  border: 0.45vw solid #a3262a;
-  border-radius: 0.5vw;
-  padding: 0.6vw 1.6vw;
+  border: 0.45vw solid #a3262a; border: 0.45cqw solid #a3262a;
+  border-radius: 0.5vw; border-radius: 0.5cqw;
+  padding: 0.6vw 1.6vw; padding: 0.6cqw 1.6cqw;
   font-family: "Courier New", Courier, monospace;
   font-weight: 700;
-  font-size: 2.2vw;
+  font-size: 2.2vw; font-size: 2.2cqw;
   letter-spacing: 0.12em;
   color: #a3262a;
   opacity: 0.82;
@@ -3190,7 +3210,7 @@ body.motion-reduced .archive-pull {
    bottom-right corner - the column's last block narrows like a hand that
    stops short of the ink. */
 .nextgen-foyer .slide.is-archive .postcard-author {
-  margin-right: 16vw;
+  margin-right: 16vw; margin-right: 16cqw;
 }
 /* The photo or poster prints sepia in a white border, slightly rotated, like
    a print slipped into the file. The postcard's own tilted card and a framed
@@ -3198,9 +3218,9 @@ body.motion-reduced .archive-pull {
 .nextgen-foyer .slide.is-archive .archive-card .poster-frame,
 .nextgen-foyer .slide.is-archive .archive-card .photo-presentation {
   background: #f6efdc;
-  border: 1vw solid #f6efdc;
+  border: 1vw solid #f6efdc; border: 1cqw solid #f6efdc;
   border-radius: 0;
-  box-shadow: 0 0.5vw 1.2vw rgba(0,0,0,0.35);
+  box-shadow: 0 0.5vw 1.2vw rgba(0,0,0,0.35); box-shadow: 0 0.5cqw 1.2cqw rgba(0,0,0,0.35);
 }
 .nextgen-foyer .slide.is-archive .postcard-photo-wrap .photo-presentation,
 .nextgen-foyer .slide.is-archive .framed-picture .photo-presentation,
@@ -3215,12 +3235,12 @@ body.motion-reduced .archive-pull {
      manila. And vw, not the 440px px-cap - that left the print protruding
      over the band (worse at 1366x768, where px is proportionally larger). */
   transform: rotate(-1.6deg);
-  max-height: 18vw;
+  max-height: 18vw; max-height: 18cqw;
 }
 /* photo-set's side portraits run the card's full height; inside the folder
    they must stop short of the stamp's band too. */
 .nextgen-foyer .slide.is-archive .archive-card .photo-set-side-photos {
-  margin-bottom: 3vw;
+  margin-bottom: 3vw; margin-bottom: 3cqw;
 }
 /* The framed feature variant sizes its print in fixed px and its caption
    column at 34% - fine on the full slide, but inside the folder that row
@@ -3228,7 +3248,7 @@ body.motion-reduced .archive-pull {
    padding, a wider caption column and a zoomed-down print bring the whole
    card back inside the document edge. */
 .nextgen-foyer .slide.is-archive .framed-layout {
-  padding: 10px 1vw;
+  padding: 10px 1vw; padding: 10px 1cqw;
 }
 .nextgen-foyer .slide.is-archive .framed-layout--side .framed-caption {
   flex-basis: 50%;
@@ -3280,7 +3300,7 @@ body.motion-reduced .archive-pull {
 .festive-banner-eyebrow,
 .festive-banner-subline {
   font-family: var(--font-body);
-  font-size: clamp(46px, 3.7vw, 70px);
+  font-size: clamp(46px, 3.7vw, 70px); font-size: clamp(46px, 3.7cqw, 70px);
   line-height: 1.08;
   color: var(--colour-muted-text);
 }
@@ -3292,12 +3312,12 @@ body.motion-reduced .archive-pull {
 /* One step down when the subline would need more than two lines; still at
    or above the 56px running-copy floor. */
 .festive-banner-subline--small {
-  font-size: clamp(56px, 3.2vw, 60px);
+  font-size: clamp(56px, 3.2vw, 60px); font-size: clamp(56px, 3.2cqw, 60px);
 }
 
 .festive-banner-headline {
   font-family: var(--font-headline);
-  font-size: clamp(76px, 8.4vw, 162px);
+  font-size: clamp(76px, 8.4vw, 162px); font-size: clamp(76px, 8.4cqw, 162px);
   line-height: 0.94;
   color: var(--colour-accent);
   margin: 30px 0;
@@ -3323,7 +3343,7 @@ body.clean-preview .review-badge {
 }
 
 .nextgen-foyer .two-beat-card {
-  width: min(1420px, 82vw);
+  width: min(1420px, 82vw); width: min(1420px, 82cqw);
   text-align: center;
 }
 .nextgen-foyer .two-beat-setup,
@@ -3844,7 +3864,7 @@ body.nextgen-foyer.ng-preview.ngp-tight .ng-preview-bar #ngp-more-btn {
   max-width: 86%;
 }
 .nextgen-foyer .feature-caption .footline {
-  font-size: min(2.27vw, 3.15vh);
+  font-size: min(2.27vw, 3.15vh); font-size: min(2.27cqw, 3.15cqh);
   letter-spacing: 2px;
 }
 .nextgen-foyer .feature-caption .eyebrow {
@@ -3854,7 +3874,7 @@ body.nextgen-foyer.ng-preview.ngp-tight .ng-preview-bar #ngp-more-btn {
    of the card on its own. Matches .headline.tiny, the size story-montage uses for the
    same job. Other templates using .headline.small are untouched. */
 .nextgen-foyer .feature-caption .headline {
-  font-size: min(4.2vw, 6vh);
+  font-size: min(4.2vw, 6vh); font-size: min(4.2cqw, 6cqh);
 }
 
 /* Framed (C30a, December 2026): the picture hangs on the wall in a gilt
@@ -3869,7 +3889,7 @@ body.nextgen-foyer.ng-preview.ngp-tight .ng-preview-bar #ngp-more-btn {
   gap: 0;
   width: 100%;
   height: 100%;
-  padding: 20px 4vw;
+  padding: 20px 4vw; padding: 20px 4cqw;
   box-sizing: border-box;
   position: relative;
 }
@@ -3884,13 +3904,13 @@ body.nextgen-foyer.ng-preview.ngp-tight .ng-preview-bar #ngp-more-btn {
   /* Flex, not grid: .feature-layout's grid-template-rows would otherwise
      leak in and stretch the caption to a phantom row height. */
   flex-direction: row;
-  column-gap: 4vw;
+  column-gap: 4vw; column-gap: 4cqw;
 }
 .nextgen-foyer .framed-layout--side .framed-caption { flex: 0 0 34%; }
 .nextgen-foyer .framed-layout--side .framed-hero { flex: 0 0 auto; }
 .nextgen-foyer .framed-hero { display: flex; justify-content: center; }
 .nextgen-foyer .framed-caption { min-width: 0; max-width: 640px; }
-.nextgen-foyer .framed-caption .headline { font-size: min(4.2vw, 6vh); }
+.nextgen-foyer .framed-caption .headline { font-size: min(4.2vw, 6vh); font-size: min(4.2cqw, 6cqh); }
 .nextgen-foyer .framed-caption .body {
   font-size: var(--foyer-copy-size);
   max-width: none;
@@ -3911,8 +3931,8 @@ body.nextgen-foyer.ng-preview.ngp-tight .ng-preview-bar #ngp-more-btn {
 .nextgen-foyer .framed-moulding--print { padding: 22px; }
 .nextgen-foyer .framed-media {
   position: relative;
-  width: var(--framed-w, 62vmin);
-  height: var(--framed-h, 42vmin);
+  width: var(--framed-w, 62vmin); width: var(--framed-w, 62cqmin);
+  height: var(--framed-h, 42vmin); height: var(--framed-h, 42cqmin);
   background: #0d1117;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,0.55);
 }
@@ -3983,8 +4003,8 @@ body.motion-reduced .snow-bulb ellipse { animation: none; }
 .nextgen-foyer .framed-ribbon {
   display: flex;
   align-items: stretch;
-  width: min(1440px, calc(var(--framed-pic-w, 62vmin) + 80px));
-  margin-top: calc(var(--framed-pic-h, 46vmin) * -0.12);
+  width: min(1440px, calc(var(--framed-pic-w, 62vmin) + 80px)); width: min(1440px, calc(var(--framed-pic-w, 62cqmin) + 80px));
+  margin-top: calc(var(--framed-pic-h, 46vmin) * -0.12); margin-top: calc(var(--framed-pic-h, 46cqmin) * -0.12);
   z-index: 3;
   filter: drop-shadow(0 14px 18px rgba(0,0,0,0.35));
 }
@@ -4001,11 +4021,11 @@ body.motion-reduced .snow-bulb ellipse { animation: none; }
 /* Foyer type floors apply inside the ribbon too: every line at or above
    the 33.5px small-print floor (the layout guard enforces it). */
 .nextgen-foyer .framed-ribbon .eyebrow {
-  font-size: clamp(34px, 1.9vw, 42px);
+  font-size: clamp(34px, 1.9vw, 42px); font-size: clamp(34px, 1.9cqw, 42px);
   margin-bottom: 4px;
 }
 .nextgen-foyer .framed-headline {
-  font-size: clamp(44px, 3.4vw, 68px);
+  font-size: clamp(44px, 3.4vw, 68px); font-size: clamp(44px, 3.4cqw, 68px);
   line-height: 1.04;
   margin: 0;
   color: #f4ecd8;
@@ -4056,25 +4076,25 @@ body.motion-reduced .snow-bulb ellipse { animation: none; }
    captions below each picture, and credit/draft strip separate at the bottom.
    Supports 1, 2 or 3 usable frames. */
 .nextgen-foyer .headline.tiny {
-  font-size: min(4.2vw, 6vh);
+  font-size: min(4.2vw, 6vh); font-size: min(4.2cqw, 6cqh);
 }
 .nextgen-foyer .story-montage {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
-  padding: 2vh 0;
-  gap: 2vh;
+  padding: 2vh 0; padding: 2cqh 0;
+  gap: 2vh; gap: 2cqh;
 }
 .nextgen-foyer .story-heading {
   flex: 0 0 auto;
   text-align: center;
 }
 .nextgen-foyer .story-heading .eyebrow {
-  margin-bottom: 0.5vh;
+  margin-bottom: 0.5vh; margin-bottom: 0.5cqh;
 }
 .nextgen-foyer .story-heading .headline.tiny {
-  margin-bottom: 0.8vh;
+  margin-bottom: 0.8vh; margin-bottom: 0.8cqh;
 }
 .nextgen-foyer .story-heading .story-body {
   margin: 0 auto;
@@ -4086,7 +4106,7 @@ body.motion-reduced .snow-bulb ellipse { animation: none; }
   display: flex;
   justify-content: center;
   align-items: stretch;
-  gap: 2.2vw;
+  gap: 2.2vw; gap: 2.2cqw;
   /* min-height:auto keeps the 240px photo floor honest: min-height:0 let the
      stage shrink below its content so photos and captions overdrew the credit. */
   min-height: auto;
@@ -4117,23 +4137,23 @@ body.motion-reduced .snow-bulb ellipse { animation: none; }
   flex: 0 0 auto;
   color: var(--cream);
   font-family: var(--font-body, 'Inter'), sans-serif;
-  font-size: min(2.18vw, 3.15vh);
-  padding: 1.2vh 0;
+  font-size: min(2.18vw, 3.15vh); font-size: min(2.18cqw, 3.15cqh);
+  padding: 1.2vh 0; padding: 1.2cqh 0;
   margin: 0;
   text-align: center;
 }
 .nextgen-foyer .story-credit {
   flex: 0 0 auto;
   text-align: center;
-  padding: 0 4vw;
+  padding: 0 4vw; padding: 0 4cqw;
 }
 .nextgen-foyer .story-credit .footline {
-  margin: 0.4vh 0;
+  margin: 0.4vh 0; margin: 0.4cqh 0;
 }
 .nextgen-foyer .story-credit .review-badge {
   display: inline-block;
-  margin-top: 0.8vh;
-  font-size: min(2.15vw, 3.15vh);
+  margin-top: 0.8vh; margin-top: 0.8cqh;
+  font-size: min(2.15vw, 3.15vh); font-size: min(2.15cqw, 3.15cqh);
 }
 
 /* Automatic story reveal keyframes.
@@ -4301,4 +4321,296 @@ html.ng-page:not([data-theme-ready]) body.nextgen-foyer .ng-shell {
 }
 @keyframes ng-theme-failsafe {
   to { visibility: visible; }
+}
+
+/* ---------- BIG MOMENTS (C35, December 2026) ----------
+   One showpiece takeover per event mood (festive.moments in the theme):
+   the layer covers the whole shell opaquely while the rotation holds, all
+   animation is CSS/SVG so it holds frame rate on the OBS browser source.
+   Reduced-motion rule: every element's BASE style is the end frame (windows
+   lit, cracker burst, Godiva home, the video's poster) - animation:none
+   leaves that still up for the duration. */
+
+.moment-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ink, #02101e);
+}
+.moment-layer[hidden] { display: none; }
+
+.moment-layer .moment-scene,
+.moment-layer .moment-scene svg,
+.moment-layer .moment-window-row {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.moment-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 11%;
+  text-align: center;
+}
+.moment-caption-text {
+  display: inline-block;
+  font-family: var(--font-headline);
+  font-size: clamp(44px, 4.6vw, 96px); font-size: clamp(44px, 4.6cqw, 96px);
+  color: var(--cream, #fff8ec);
+  text-shadow: 0 4px 26px rgba(0,0,0,0.65);
+  margin: 0;
+  animation: moment-caption-rise 1.5s cubic-bezier(.2,.85,.3,1.1) 5s both;
+}
+@keyframes moment-caption-rise {
+  0% { opacity: 0; transform: translateY(70px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- coventry-lights: terraces switch on left to right, cathedral glass
+   glows up, a spotlight finds Godiva, the welcome caption rises. ---- */
+.moment-coventry-lights .moment-window {
+  animation: moment-window-on 0.9s ease var(--d, 0s) both;
+}
+.moment-coventry-lights .festive-window {
+  animation: moment-window-on 0.9s ease both;
+}
+.moment-coventry-lights .festive-window:nth-of-type(1) { animation-delay: 0.4s; }
+.moment-coventry-lights .festive-window:nth-of-type(2) { animation-delay: 0.9s; }
+.moment-coventry-lights .festive-window:nth-of-type(3) { animation-delay: 1.4s; }
+.moment-coventry-lights .festive-window:nth-of-type(4) { animation-delay: 1.9s; }
+.moment-coventry-lights .festive-window:nth-of-type(5) { animation-delay: 2.4s; }
+.moment-coventry-lights .festive-window:nth-of-type(6) { animation-delay: 2.9s; }
+.moment-coventry-lights .festive-glass rect {
+  animation: moment-window-on 1.1s ease both;
+}
+.moment-coventry-lights .festive-glass rect:nth-of-type(1) { animation-delay: 3.1s; }
+.moment-coventry-lights .festive-glass rect:nth-of-type(2) { animation-delay: 3.25s; }
+.moment-coventry-lights .festive-glass rect:nth-of-type(3) { animation-delay: 3.4s; }
+.moment-coventry-lights .festive-glass rect:nth-of-type(4) { animation-delay: 3.55s; }
+.moment-coventry-lights .festive-glass rect:nth-of-type(5) { animation-delay: 3.7s; }
+.moment-coventry-lights .festive-glass rect:nth-of-type(6) { animation-delay: 3.85s; }
+.moment-coventry-lights .festive-glass rect:nth-of-type(7) { animation-delay: 4.0s; }
+.moment-coventry-lights .festive-glass rect:nth-of-type(8) { animation-delay: 4.15s; }
+@keyframes moment-window-on {
+  0% { opacity: 0.05; }
+  60% { opacity: 1; }
+  80% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+.moment-coventry-lights .moment-spotlight {
+  position: absolute;
+  left: 4%;
+  top: 55%;
+  width: 20%;
+  height: 34%;
+  background: radial-gradient(ellipse 50% 55% at 50% 62%, rgba(255,244,214,0.30), rgba(255,244,214,0) 72%);
+  animation: moment-window-on 1.8s ease 4.3s both;
+}
+.moment-coventry-lights .festive-window,
+.moment-coventry-lights .festive-star {
+  /* the ambient flicker would fight the switch-on ramp - the moment wins */
+  animation-name: moment-window-on;
+}
+
+/* ---- video: the clip fills the frame; reduced motion is the poster. ---- */
+.moment-layer .moment-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* ---- great-cracker: halves tug twice, shake, BANG, confetti storm. ---- */
+.moment-great-cracker .moment-cracker {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 78vw; width: 78cqw;
+  aspect-ratio: 640 / 240;
+  transform: translate(-50%, -50%);
+}
+.moment-great-cracker .moment-cracker svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 30px 34px rgba(0,0,0,0.35));
+}
+.moment-half {
+  transition: transform 0.55s cubic-bezier(.2,.8,.3,1.1), opacity 0.7s ease 0.4s;
+}
+.moment-tug {
+  animation: moment-tug-l 1s ease-in-out 0.3s 2 both;
+}
+.moment-half-r .moment-tug {
+  animation-name: moment-tug-r;
+  animation-delay: 0.46s;
+}
+@keyframes moment-tug-l {
+  0%, 100% { transform: translate(0,0) rotate(0deg); }
+  30% { transform: translate(-14px, -4px) rotate(-1.4deg); }
+  55% { transform: translate(-24px, 2px) rotate(-2.6deg); }
+  80% { transform: translate(-8px, -2px) rotate(-0.7deg); }
+}
+@keyframes moment-tug-r {
+  0%, 100% { transform: translate(0,0) rotate(0deg); }
+  30% { transform: translate(14px, 4px) rotate(1.4deg); }
+  55% { transform: translate(24px, -2px) rotate(2.6deg); }
+  80% { transform: translate(8px, 2px) rotate(0.7deg); }
+}
+.moment-layer.bang .moment-half-l {
+  transform: translate(-360px, 84px) rotate(-16deg);
+}
+.moment-layer.bang .moment-half-r {
+  transform: translate(360px, -64px) rotate(16deg);
+}
+.moment-layer.bang .moment-tug { animation: none; }
+.moment-layer.shake {
+  animation: moment-shake 0.65s linear;
+}
+@keyframes moment-shake {
+  0%, 100% { transform: translate(0,0); }
+  15% { transform: translate(-14px, 8px); }
+  30% { transform: translate(11px, -9px); }
+  45% { transform: translate(-9px, -6px); }
+  60% { transform: translate(8px, 5px); }
+  75% { transform: translate(-5px, 2px); }
+  90% { transform: translate(3px, -2px); }
+}
+.moment-bang,
+.moment-crown,
+.moment-piece {
+  opacity: 0;
+}
+.moment-layer.bang .moment-bang {
+  opacity: 1;
+  transform: scale(0.3);
+  transform-origin: 320px 120px;
+  animation: moment-burst 1.1s cubic-bezier(.2,.9,.3,1.2) both;
+}
+@keyframes moment-burst {
+  0% { opacity: 1; transform: scale(0.2) rotate(-8deg); }
+  18% { opacity: 1; transform: scale(1.25) rotate(3deg); }
+  42% { opacity: 1; transform: scale(1) rotate(0deg); }
+  68% { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+.moment-bang-word {
+  font-family: var(--font-headline);
+  font-size: 82px;
+  font-weight: 800;
+  fill: #7a1420;
+}
+.moment-layer.bang .moment-crown {
+  opacity: 1;
+  animation: moment-crown-pop 1.2s cubic-bezier(.2,.9,.3,1.3) 0.15s both;
+}
+@keyframes moment-crown-pop {
+  0% { opacity: 0; transform: translate(0, 60px) scale(0.4) rotate(-10deg); }
+  40% { opacity: 1; transform: translate(0, -110px) scale(1.15) rotate(6deg); }
+  70% { transform: translate(0, -80px) scale(1) rotate(-2deg); }
+  100% { opacity: 1; transform: translate(0, -84px) scale(1) rotate(0deg); }
+}
+.moment-layer.bang .moment-piece {
+  opacity: 1;
+  animation: moment-confetti var(--cd, 2s) cubic-bezier(.15,.8,.35,1) var(--cl, 0s) both;
+}
+@keyframes moment-confetti {
+  0% { opacity: 0; transform: translate(320px, 120px) scale(0.4); }
+  12% { opacity: 1; }
+  60% { opacity: 1; transform: translate(calc(320px + var(--cx) * 0.85), calc(120px + var(--cy) * 0.85)) rotate(calc(var(--cr) * 0.6)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(320px + var(--cx)), calc(120px + var(--cy) + 260px)) rotate(var(--cr)) scale(1); }
+}
+.moment-great-cracker .moment-caption-text {
+  animation-delay: 3.6s;
+}
+
+/* ---- godiva-ride: the moon scene, empty plinth, Godiva gallops home. ---- */
+.moment-godiva-ride .moment-godiva-flight {
+  position: absolute;
+  left: 0;
+  top: 58%;
+  width: 300px;
+  height: 236px;
+  opacity: 0;
+}
+.moment-godiva-ride .moment-godiva-flight svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.moment-godiva-ride.riding .moment-godiva-flight {
+  animation: moment-godiva-cross 7.5s linear 0.9s both;
+}
+@keyframes moment-godiva-cross {
+  0% { opacity: 0; transform: translate(-340px, 0); }
+  3% { opacity: 1; }
+  96% { opacity: 1; }
+  100% { opacity: 0; transform: translate(2260px, -40px); }
+}
+.moment-godiva-ride .moment-godiva-bob {
+  width: 100%;
+  height: 100%;
+  animation: moment-godiva-bob 0.55s ease-in-out infinite;
+}
+@keyframes moment-godiva-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
+}
+.moment-godiva-ride .moment-godiva-flight .festive-godiva-plinth {
+  display: none; /* she has stepped down - the plinth stays behind */
+}
+.moment-godiva-ride .festive-godiva-legs {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: moment-godiva-legs 0.42s ease-in-out infinite alternate;
+}
+@keyframes moment-godiva-legs {
+  0% { transform: skewX(-6deg); }
+  100% { transform: skewX(6deg); }
+}
+/* While she rides, the scene's own figure is away - the empty plinth stays. */
+.moment-godiva-ride.riding .moment-scene .festive-godiva-rider {
+  display: none;
+}
+.moment-godiva-ride .moment-caption-text {
+  animation-delay: 6s;
+}
+
+/* ---- reduced motion: the end frame, still ---- */
+body.motion-reduced .moment-window,
+body.motion-reduced .moment-coventry-lights .festive-window,
+body.motion-reduced .moment-coventry-lights .festive-glass rect,
+body.motion-reduced .moment-coventry-lights .moment-spotlight,
+body.motion-reduced .moment-caption-text,
+body.motion-reduced .moment-tug,
+body.motion-reduced .moment-bang,
+body.motion-reduced .moment-crown,
+body.motion-reduced .moment-piece,
+body.motion-reduced .moment-godiva-bob,
+body.motion-reduced .festive-godiva-legs,
+body.motion-reduced .moment-layer.shake {
+  animation: none !important;
+}
+body.motion-reduced .moment-half {
+  transition: none;
+}
+/* The cracker's still end frame: halves apart, the BANG star held at full
+   size, the crown up, the confetti gone (an animation:none piece would pile
+   all 64 at the origin). */
+body.motion-reduced .moment-layer.bang .moment-bang {
+  opacity: 1;
+  transform: scale(1);
+}
+body.motion-reduced .moment-layer.bang .moment-crown {
+  transform: translate(0, -84px);
+}
+body.motion-reduced .moment-layer.bang .moment-piece {
+  opacity: 0 !important;
 }

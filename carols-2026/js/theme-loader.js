@@ -177,6 +177,38 @@ function normalizeFestive(raw) {
     }
     if (Object.keys(moods).length) out.moods = moods;
   }
+  /* C35: festive.moments - one takeover per mood, keyed by mood id. Values
+     are copied untyped (kind included) so the render check can warn on an
+     unknown kind rather than have the normaliser silently drop it. */
+  if (raw.moments && typeof raw.moments === "object" && !Array.isArray(raw.moments)) {
+    const moments = {};
+    for (const [moodId, moment] of Object.entries(raw.moments)) {
+      if (!moment || typeof moment !== "object" || Array.isArray(moment)) continue;
+      const entry = { kind: typeof moment.kind === "string" ? moment.kind.trim() : "" };
+      for (const key of ["first_at_minutes", "every_minutes", "duration_seconds"]) {
+        const value = Number(moment[key]);
+        if (Number.isFinite(value) && value > 0) entry[key] = value;
+      }
+      for (const key of ["video", "then_group", "sound", "caption"]) {
+        if (typeof moment[key] === "string" && moment[key].trim()) {
+          entry[key] = moment[key].trim();
+        }
+      }
+      moments[moodId] = entry;
+    }
+    if (Object.keys(moments).length) out.moments = moments;
+  }
+  /* C35: festive.audio - synthesized Web Audio cues on the moments only.
+     Windows are ["HH:MM","HH:MM"] clock ranges (local time, may cross
+     midnight); a moment plays its sound only inside one. */
+  if (raw.audio && typeof raw.audio === "object" && !Array.isArray(raw.audio)) {
+    const volume = finiteClamp(raw.audio.volume, 0, 1);
+    const windows = (Array.isArray(raw.audio.windows) ? raw.audio.windows : [])
+      .filter(pair => Array.isArray(pair) && pair.length >= 2
+        && /^\d{2}:\d{2}$/.test(String(pair[0])) && /^\d{2}:\d{2}$/.test(String(pair[1])))
+      .map(pair => [String(pair[0]), String(pair[1])]);
+    out.audio = { enabled: raw.audio.enabled === true, volume: volume ?? 0.5, windows };
+  }
   return Object.keys(out).length ? out : null;
 }
 

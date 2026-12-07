@@ -46,6 +46,8 @@ export class Scheduler {
     this.wildcardGroups = [];
     this.groupIndex = 0;
     this.burstQueue = [];
+    // C35: a moment's then_group forces the next pick from a named group.
+    this.pendingGroupTag = null;
     this.canRender = typeof options.canRender === "function"
       ? options.canRender
       : () => true;
@@ -433,11 +435,40 @@ export class Scheduler {
     return pick;
   }
 
+  /* C35: a moment's then_group names a group_rotation tag; the next card
+     after the moment must come from that group ("and now... the awards").
+     The forced pick bypasses anchors/one-shots for that one boundary only -
+     the moment itself consumed the slot - but draws through the group's own
+     bag like any normal pick, so the group's rotation order is untouched.
+     Unknown tags are ignored and false is returned. */
+  jumpToGroup(tag) {
+    const index = this.wildcardGroups.findIndex(group => group.tag === tag);
+    if (index === -1) {
+      return false;
+    }
+    this.burstQueue = [];
+    this.pendingGroupTag = tag;
+    this.groupIndex = index;
+    return true;
+  }
+
   next() {
     this.position += 1;
-    let pick = this.burstQueue.length
+    let pick = null;
+    if (this.pendingGroupTag) {
+      const group = this.wildcardGroups.find(entry => entry.tag === this.pendingGroupTag);
+      this.pendingGroupTag = null;
+      if (group) {
+        if (!group.bag.length) {
+          this.#refillGroupBag(group);
+        }
+        pick = this.#pickFromGroupBag(group);
+        this.groupIndex = (this.wildcardGroups.indexOf(group) + 1) % this.wildcardGroups.length;
+      }
+    }
+    pick = pick || (this.burstQueue.length
       ? this.burstQueue.shift()
-      : (this.#pickAnchor() || this.#pickOnce() || this.#pickWildcard());
+      : (this.#pickAnchor() || this.#pickOnce() || this.#pickWildcard()));
     if (!pick && this.fallbackEntry) {
       pick = cloneEntry(this.fallbackEntry);
     }
@@ -458,6 +489,7 @@ export class Scheduler {
       activeTriggers: new Set(this.activeTriggers),
       bag: this.bag.map(cloneEntry),
       groupIndex: this.groupIndex,
+      pendingGroupTag: this.pendingGroupTag,
       burstQueue: this.burstQueue.map(cloneEntry),
       wildcardGroups: this.wildcardGroups.map(group => ({
         tag: group.tag,
@@ -475,6 +507,7 @@ export class Scheduler {
     this.activeTriggers = snapshot.activeTriggers;
     this.bag = snapshot.bag;
     this.groupIndex = snapshot.groupIndex;
+    this.pendingGroupTag = snapshot.pendingGroupTag;
     this.burstQueue = snapshot.burstQueue;
     this.wildcardGroups = snapshot.wildcardGroups;
     return preview;

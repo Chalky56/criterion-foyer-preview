@@ -84,6 +84,51 @@
         "scene": "coventry-moon",
         "snow": 0.3
       }
+    },
+    "moments": {
+      "warm-up": {
+        "kind": "coventry-lights",
+        "first_at_minutes": 10,
+        "every_minutes": 20,
+        "duration_seconds": 12,
+        "sound": "chime",
+        "caption": "Welcome to the Christmas Cracker"
+      },
+      "arrivals": {
+        "kind": "video",
+        "first_at_minutes": 10,
+        "every_minutes": 20,
+        "duration_seconds": 16,
+        "video": "videos/casper-live.webm",
+        "sound": "fanfare"
+      },
+      "main": {
+        "kind": "great-cracker",
+        "first_at_minutes": 10,
+        "every_minutes": 20,
+        "duration_seconds": 12,
+        "then_group": "awards",
+        "sound": "cracker-bang",
+        "caption": "And now... the Golden Gaffer Tape Awards"
+      },
+      "last-orders": {
+        "kind": "godiva-ride",
+        "first_at_minutes": 10,
+        "every_minutes": 20,
+        "duration_seconds": 12,
+        "sound": "hooves",
+        "caption": "Last orders! Time to head home... preferably dressed."
+      }
+    },
+    "audio": {
+      "enabled": true,
+      "volume": 0.5,
+      "windows": [
+        [
+          "19:00",
+          "19:45"
+        ]
+      ]
     }
   }
 }

@@ -24,7 +24,19 @@
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const ASSET_CACHE = "20261206coventry"; // bumped 6 Dec 2026 (Coventry skyline scene; was 20261206archive): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
+const ASSET_CACHE = "20261208moments"; // bumped 8 Dec 2026 (big moments + audio, C35; was 20261207units): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
+
+/* Stage geometry is written against the 1920x1080 .ng-shell canvas, which
+   is a size query container (C34). Plain inline declarations get a cq twin
+   after the vw one (e.g. font-size:11vw;font-size:11cqw;) - the vw form is
+   the fallback where container units are unknown (OBS's CEF may be old),
+   and at 1920x1080 the two are identical. Custom properties cannot twin
+   the same way - a second --x: declaration always wins, supported or not -
+   so their values are picked here at runtime instead: cqmin where
+   supported (resolves against .ng-shell where the var is used), vmin
+   elsewhere (identical on the foyer screen). */
+const CANVAS_MIN = (typeof CSS !== "undefined" && CSS.supports &&
+                    CSS.supports("width", "1cqmin")) ? "cqmin" : "vmin";
 
 function asset(ctx, path) {
   if (!path) {
@@ -933,7 +945,7 @@ function featureTemplate(item, ctx) {
     const tilt = framedTilt(item.id || mediaKey);
     const mediaStyle = `${plan
       ? `--framed-w:${plan.mediaW.toFixed(1)}px;--framed-h:${plan.mediaH.toFixed(1)}px;`
-      : mode === "ribbon" ? "--framed-w:52vmin;--framed-h:32vmin;" : ""}--framed-dwell:${dwell}s;`;
+      : mode === "ribbon" ? `--framed-w:52${CANVAS_MIN};--framed-h:32${CANVAS_MIN};` : ""}--framed-dwell:${dwell}s;`;
     const framedMedia = item.video
       ? videoFrame(ctx, {
           video: item.video,
@@ -973,7 +985,7 @@ function featureTemplate(item, ctx) {
     }
     /* --framed-pic-w/-h let the ribbon span the frame's width and overlap
        exactly its lower 12%; the under-line flows below the ribbon. */
-    const picVars = `--framed-pic-w:${plan ? `${plan.outerW.toFixed(1)}px` : "calc(52vmin + 60px)"};--framed-pic-h:${plan ? `${plan.outerH.toFixed(1)}px` : "calc(32vmin + 60px)"};`;
+    const picVars = `--framed-pic-w:${plan ? `${plan.outerW.toFixed(1)}px` : `calc(52${CANVAS_MIN} + 60px)`};--framed-pic-h:${plan ? `${plan.outerH.toFixed(1)}px` : `calc(32${CANVAS_MIN} + 60px)`};`;
     return `<div class="feature-layout framed-layout${salesClass}">
       ${particleOverlay(item, ctx, { seed: item.id || "feature", count: 15 })}
       <div class="framed-stack" style="${picVars}">
@@ -1467,6 +1479,38 @@ export function eventMood(ctx) {
     id: mood.id, state: mood.id, mood, moods, performance, curtain, minutes,
     dwell_seconds: mood.dwell_seconds ?? null, pinned: false, unknown: false,
   };
+}
+
+/* C35: one mood's "big moment" showings, computed on the same curtain clock
+   as the mood windows themselves. Theme `festive.moments[moodId]` carries
+   first_at_minutes (from the mood's start) and every_minutes; showings stop
+   at the window's end. Returns [{minutes, at}] - `at` is the absolute Date
+   against the selected performance's curtain, or null when no curtain is
+   known (the render check still prints the minute offsets). */
+export function eventMomentSchedule(ctx, moodId) {
+  const config = ctx?.theme?.festive?.moments?.[moodId];
+  if (!config?.kind) {
+    return [];
+  }
+  const mood = eventMoodWindows(ctx).find(entry => entry.id === moodId);
+  if (!mood) {
+    return [];
+  }
+  const first = Number(config.first_at_minutes) || 0;
+  const every = Math.max(0, Number(config.every_minutes) || 0);
+  const performance = eventSelectedPerformance(ctx);
+  const curtain = performanceMoment(performance?.date, performance?.curtain);
+  const times = [];
+  for (let at = mood.from_minutes + first; at < mood.to_minutes; at += every) {
+    times.push({
+      minutes: at,
+      at: curtain ? new Date(curtain.getTime() + at * 60000) : null,
+    });
+    if (!every) {
+      break;
+    }
+  }
+  return times;
 }
 
 /* Item mood selection: absent means every mood; a string or list selects the
@@ -2339,14 +2383,16 @@ function splitLayoutClass(ctx, extra = "") {
    and the joke slip - which IS the .two-beat-reveal element - unrolls where
    the cracker was, so the reveal timer, the preview pause and the fly-by
    revealPending gate all keep working unchanged. */
-const CRACKER_CONFETTI_COLOURS = ["#f7da8a", "#fbfdff", "#7ee08a", "#7fb6ff", "#d8323b"];
+/* Exported for the great-cracker moment (C35), which reuses the same art at
+   screen size. */
+export const CRACKER_CONFETTI_COLOURS = ["#f7da8a", "#fbfdff", "#7ee08a", "#7fb6ff", "#d8323b"];
 
 /* One half of a conventional Christmas cracker (6 Dec 2026, David: "hard to
    see it's a cracker" - no hands now). Drawn as the LEFT half - frilled end,
    end tube with a gold band, gathered neck tied in gold, then half the fat
    middle with two gold stripes and a star - and mirrored about x=320 for the
    right half. The two halves meet at x=320, where the cracker splits. */
-function crackerHalf(mirror) {
+export function crackerHalf(mirror) {
   const body = `<path d="M108 78 L116 90 L106 100 L118 110 L106 120 L118 130 L106 140 L116 150 L108 162 L148 146 L148 94 Z" fill="url(#cracker-red)" stroke="#6e101b" stroke-width="2.5" stroke-linejoin="round"/>
     <rect x="146" y="97" width="44" height="46" rx="5" fill="url(#cracker-red)" stroke="#6e101b" stroke-width="2.5"/>
     <rect x="158" y="97" width="7" height="46" fill="#f7da8a"/>
@@ -2364,7 +2410,7 @@ function crackerHalf(mirror) {
 }
 
 /* Points for a `spikes`-point star centred at (cx,cy). */
-function crackerStarPoints(cx, cy, spikes, outerR, innerR) {
+export function crackerStarPoints(cx, cy, spikes, outerR, innerR) {
   const pts = [];
   for (let i = 0; i < spikes * 2; i += 1) {
     const r = i % 2 === 0 ? outerR : innerR;
@@ -2446,7 +2492,7 @@ export const slideTemplates = {
     return `<div class="${splitLayoutClass(ctx)}">
         <div class="split-text">
           <p class="eyebrow">${themeMark(ctx, "eyebrow", "welcome")}Tonight at ${venue}</p>
-          <h2 class="headline" style="font-size:11vw;">${title}</h2>
+          <h2 class="headline" style="font-size:11vw;font-size:11cqw;">${title}</h2>
           ${subtitle ? `<p class="subtitle">${subtitle}</p>` : ""}
           <p class="author">BY ${caps(show.author)}</p>
           ${runDates ? `<p class="footline" style="margin-top:32px;">${runDates}</p>` : ""}
@@ -2733,7 +2779,7 @@ export const slideTemplates = {
         <div class="split-text">
           <p class="eyebrow calm">Coming up next at ${ctx.show?.venue || "our theatre"}</p>
           <h2 class="headline small cyan">${upper(prod.title || "Coming soon")}</h2>
-          <p class="subhead cyan" style="font-size:2.2vw; letter-spacing:3px;">${prod.subtitle || ""}</p>
+          <p class="subhead cyan" style="font-size:2.2vw;font-size:2.2cqw; letter-spacing:3px;">${prod.subtitle || ""}</p>
           <p class="body" style="max-width:none;">
             ${prod.synopsis_short || prod.synopsis_full || ""}
           </p>
@@ -3179,7 +3225,7 @@ export const slideTemplates = {
         <div class="split-text">
           <p class="eyebrow calm">Book your next visit</p>
           <h2 class="headline small cyan">${upper(prod.title || "Coming soon")}</h2>
-          <p class="subhead" style="color:var(--lavender); font-size:1.9vw;">${prod.subtitle || ""}${prod.author ? ` &mdash; by ${prod.author}` : ""}</p>
+          <p class="subhead" style="color:var(--lavender); font-size:1.9vw;font-size:1.9cqw;">${prod.subtitle || ""}${prod.author ? ` &mdash; by ${prod.author}` : ""}</p>
           <p class="review-quote">${prod.synopsis_short || ""}</p>
           ${runDates ? `<p class="footline">${runDates}</p>` : ""}
           ${bookBlock(prod, ctx)}

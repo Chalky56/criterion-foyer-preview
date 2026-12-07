@@ -3601,6 +3601,12 @@ body.nextgen-foyer.ng-preview .ng-shell {
 /* Compact-only items have no desktop presence. */
 .ng-preview-bar #ngp-phase-field { display: none; }
 .ng-preview-bar #ngp-more-btn { display: none; }
+/* The Part picker (C36) is populated only for event packs; while it is
+   hidden it has no box, so theatre packs keep a byte-identical bar. The
+   select gets a fixed track like Jump's - its label cannot resize it. */
+.ng-preview-bar .ngp-field[hidden],
+.ngp-drawer .ngp-field[hidden] { display: none; }
+.ng-preview-bar #ngp-part { width: 15ch; }
 .ng-preview-bar .ngp-btn:focus-visible,
 .ng-preview-bar .ngp-select:focus-visible,
 .ng-preview-bar .ngp-input:focus-visible,

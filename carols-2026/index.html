@@ -15,7 +15,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
 }
 </script>
 <title>Criterion Foyer Display</title>
-<link rel="stylesheet" href="style.css?v=20261207polish">
+<link rel="stylesheet" href="style.css?v=20261208picker">
 </head>
 <body class="nextgen-foyer" data-phase="preshow">
 <div class="ng-shell">
@@ -37,12 +37,12 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
 </div>
 
 <script type="module">
-  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261207polish";
-  import { loadTheme } from "./js/theme-loader.js?v=20261207polish";
-  import { Scheduler } from "./js/scheduler.js?v=20261207polish";
-  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods, eventMomentSchedule } from "./js/slide-templates.js?v=20261207polish";
-  import { createFestiveLayer } from "./js/festive-layer.js?v=20261207polish";
-  import { createMomentLayer, audioWindowOpen, MOMENT_KINDS, primeMomentAudio } from "./js/moment-layer.js?v=20261207polish";
+  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261208picker";
+  import { loadTheme } from "./js/theme-loader.js?v=20261208picker";
+  import { Scheduler } from "./js/scheduler.js?v=20261208picker";
+  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods, eventMomentSchedule } from "./js/slide-templates.js?v=20261208picker";
+  import { createFestiveLayer } from "./js/festive-layer.js?v=20261208picker";
+  import { createMomentLayer, audioWindowOpen, MOMENT_KINDS, primeMomentAudio } from "./js/moment-layer.js?v=20261208picker";
 
   const params = new URLSearchParams(window.location.search);
   const dwellSeconds = params.get("dwell");
@@ -116,6 +116,13 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
   const preview = params.get("preview") === "1";
   const cleanPreview = preview && params.get("clean") === "1";
   const requestedEventMood = (params.get("mood") || "").trim();
+  // C36: &holding=wind-down|overnight|wake-up pins the holding state for
+  // review - preview only (the buildScheduler guard below applies it);
+  // without ?preview=1 the clock decides, exactly as before. Both pins
+  // start at the URL value and the Part picker drives them from there.
+  const requestedHoldingState = (params.get("holding") || "").trim();
+  let previewMoodPin = requestedEventMood;
+  let previewHoldingPin = requestedHoldingState;
   let previewPaused = false;
   let previewDwellOverride = null;
   let remainingMs = 0;
@@ -187,7 +194,11 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
   // the dark screen, never a lit one.
   function syncHoldingStateAttr() {
     if (route?.phase === "holding") {
-      document.body.dataset.holdingState = document.body.dataset.holdingState || "overnight";
+      // A valid preview pin is the first render's state, so a pinned review
+      // never flashes the overnight blackout while the page loads.
+      const pinned = preview && ["wind-down", "overnight", "wake-up"].includes(previewHoldingPin)
+        ? previewHoldingPin : null;
+      document.body.dataset.holdingState = document.body.dataset.holdingState || pinned || "overnight";
     } else {
       delete document.body.dataset.holdingState;
     }
@@ -989,13 +1000,22 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
       cleanPreview,
       reducedMotion: document.body.classList.contains("motion-reduced"),
     };
-    if (route?.phase === "event" && preview && requestedEventMood) {
-      ctx.eventMoodPin = requestedEventMood;
-      if (!ctx.eventMoods.some(mood => mood.id === requestedEventMood)) {
-        ctx.eventMoodError = requestedEventMood;
+    if (route?.phase === "event" && preview && previewMoodPin) {
+      ctx.eventMoodPin = previewMoodPin;
+      if (!ctx.eventMoods.some(mood => mood.id === previewMoodPin)) {
+        ctx.eventMoodError = previewMoodPin;
       }
     }
-    ctx.eventPreviewAll = preview && route?.phase === "event" && !requestedEventMood;
+    ctx.eventPreviewAll = preview && route?.phase === "event" && !previewMoodPin;
+    // C36: the holding pin is preview-only - the `preview &&` here is the
+    // whole gate, so a bare &holding= URL changes nothing in broadcast.
+    if (route?.phase === "holding" && preview && previewHoldingPin) {
+      ctx.holdingStatePin = previewHoldingPin;
+      if (!["wind-down", "overnight", "wake-up"].includes(previewHoldingPin)) {
+        previewLinkNotice = `Unknown holding state '${previewHoldingPin}' - try wind-down, overnight or wake-up.`;
+        updatePreviewLinkNotice();
+      }
+    }
     showLabel.textContent = showMeta.title || showInfo.id;
     phaseLabel.textContent = route.name;
     if (!route.template) {
@@ -1048,6 +1068,8 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
         `<option value="${btn.dataset.phase}${btn.dataset.pip === "1" ? "|pip" : ""}">${escapeHTML(btn.textContent)}</option>`
       ).join("");
     }
+    // C36: the Part picker lives only where an event pack's parts exist.
+    syncPreviewPartPicker();
   }
 
   // =====================================================================
@@ -1452,6 +1474,167 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     refreshPreviewControls();
   }
 
+  // --- The Part picker (C36) -------------------------------------------
+  // Event packs only: a select listing the event moods then the holding
+  // states the pack carries, so a reviewer jumps straight to "Warm-up" or
+  // "Safe home" instead of waiting on the clock. Choosing a mood pins
+  // &mood= and restarts the event rotation on that mood's first card;
+  // choosing a holding state pins the preview-only &holding= and loads the
+  // holding phase. The URL is rewritten so the link can be shared.
+
+  /* The event and holding playlists are only loaded when their phases run,
+     but the picker lists both sets of parts from every phase - fetch each
+     once, lazily. An absent or unreadable file just means "moods only" or
+     "no holding states" in the picker. */
+  let previewPartPlaylistCache = { base: null, event: null, holding: null };
+  function previewPartPlaylist(name) {
+    const base = ctx?.foyerPackBase;
+    // Keyed on the pack base so a show:changed reboot refetches rather than
+    // serving the previous show's parts.
+    if (previewPartPlaylistCache.base !== base) {
+      previewPartPlaylistCache = { base, event: null, holding: null };
+    }
+    if (!previewPartPlaylistCache[name]) {
+      previewPartPlaylistCache[name] = base
+        ? fetchJson(`${base}/playlists/${name}.json`).catch(() => null)
+        : Promise.resolve(null);
+    }
+    return previewPartPlaylistCache[name];
+  }
+
+  /* A mood's picker label: the pack's own `label` when it carries one,
+     else the id made readable. Slug tails of three or more letters become
+     separate words ("last-orders" -> "Last orders") while short suffixes
+     stay hyphenated as one word ("warm-up" -> "Warm-up") - matching how
+     the parts are named in the show docs. */
+  function previewPartLabel(mood) {
+    if (mood?.label) {
+      return String(mood.label);
+    }
+    const id = String(mood?.id || "");
+    return id.replace(/-[a-z0-9]{3,}/gi, tail => ` ${tail.slice(1)}`)
+      .replace(/^./, c => c.toUpperCase());
+  }
+
+  function syncPreviewPartSelection() {
+    const select = document.getElementById("ngp-part");
+    if (!select) {
+      return;
+    }
+    let value = "";
+    if (route?.phase === "event" && ctx) {
+      const moodId = previewMoodPin || eventMood(ctx).id;
+      if (moodId) {
+        value = `mood:${moodId}`;
+      }
+    } else if (route?.phase === "holding" && ctx) {
+      // The pinned or clock state; a clock state outside the picker's list
+      // (a wake-up in force, say) selects nothing rather than a wrong part.
+      value = `holding:${holdingState(ctx).state}`;
+    }
+    select.value = value;
+    if (select.value !== value) {
+      select.selectedIndex = -1;
+    }
+  }
+
+  /* Populates the picker for the loaded pack. Event packs only - for every
+     other kind the field stays hidden and the bar is unchanged (C31: the
+     hidden field has no box, so it cannot move anything). Called from
+     applyEventPackPhases() once ctx exists, and safe to call again after a
+     phase switch. */
+  function syncPreviewPartPicker() {
+    const field = document.getElementById("ngp-part-field");
+    const select = document.getElementById("ngp-part");
+    if (!field || !select) {
+      return;
+    }
+    if (!preview || ctx?.show?.kind !== "event") {
+      field.hidden = true;
+      return;
+    }
+    /* ctx.eventPlaylist/eventMoods describe the phase under way, so on the
+       holding phase they would read the holding playlist and the moods would
+       vanish. The picker reads the event playlist it fetched itself; the
+       in-flight ctx copy only wins while the fetch is outstanding. */
+    Promise.all([
+      previewPartPlaylist("event"),
+      previewPartPlaylist("holding"),
+    ]).then(([eventPlaylist, holdingPlaylist]) => {
+      const moodSource = eventPlaylist
+        || (route?.phase === "event" ? ctx?.eventPlaylist : null);
+      const moods = eventMoodWindows(moodSource || {});
+      const rawMoods = Array.isArray(moodSource?.policy?.moods)
+        ? moodSource.policy.moods : [];
+      const options = moods.map(mood => {
+        const raw = rawMoods.find(entry => entry?.id === mood.id);
+        return { value: `mood:${mood.id}`, label: previewPartLabel(raw || mood) };
+      });
+      const items = Array.isArray(holdingPlaylist?.items) ? holdingPlaylist.items : [];
+      // "the holding states that pack has": Safe home needs the wind-down
+      // window (policy minutes AND items); Overnight needs overnight items.
+      if (holdingWindows(holdingPlaylist).wind_down_minutes > 0) {
+        options.push({ value: "holding:wind-down", label: "Safe home" });
+      }
+      if (items.some(item => item?.holding_state === "overnight")) {
+        options.push({ value: "holding:overnight", label: "Overnight" });
+      }
+      select.innerHTML = options.map(opt =>
+        `<option value="${escapeHTML(opt.value)}">${escapeHTML(opt.label)}</option>`
+      ).join("");
+      field.hidden = false;
+      syncPreviewPartSelection();
+      // The field now has a real box: rerun the sacrifice order so it finds
+      // its place or lands in the More drawer (C31).
+      syncCompactChrome();
+    });
+  }
+
+  /* Rewrites the address bar so a reviewer's link carries what they are
+     looking at: preview + phase + the pins. &mood= is the shareable mood
+     form (it predates the picker); &holding= is its holding twin. The
+     &day= test anchor survives so pinned-time links stay pinned. */
+  function previewShareUrl() {
+    if (!preview || !window.history?.replaceState) {
+      return;
+    }
+    const share = new URLSearchParams();
+    share.set("preview", "1");
+    if (route?.phase) {
+      share.set("phase", route.phase);
+    }
+    if (route?.pip) {
+      share.set("pip", "1");
+    }
+    if (previewMoodPin) {
+      share.set("mood", previewMoodPin);
+    }
+    if (previewHoldingPin) {
+      share.set("holding", previewHoldingPin);
+    }
+    const day = params.get("day");
+    if (day) {
+      share.set("day", day);
+    }
+    window.history.replaceState(null, "", `${location.pathname}?${share.toString()}`);
+  }
+
+  async function previewSetPart(value) {
+    const sep = value.indexOf(":");
+    const kind = value.slice(0, sep);
+    const id = value.slice(sep + 1);
+    if (kind === "mood") {
+      previewMoodPin = id;
+      await previewSetPhase("event", false);
+    } else if (kind === "holding") {
+      previewHoldingPin = id;
+      await previewSetPhase("holding", false);
+    } else {
+      return;
+    }
+    previewShareUrl();
+  }
+
   function updatePreviewLinkNotice() {
     const target = document.getElementById("ngp-link-status");
     if (!target) return;
@@ -1565,6 +1748,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     updatePreviewNowShowing(currentItem);
     updatePreviewLinkNotice();
     updatePreviewPlayButton();
+    syncPreviewPartSelection();
   }
 
   // build-info.json is fetched once and shared by the bar's shape (site key)
@@ -1750,17 +1934,18 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
   // story-frame pair and the brand block move into the More drawer - the
   // same nodes, so their listeners and state travel with them. The full set
   // is wider than 1920, so above that breakpoint fields leave in sacrifice
-  // order (passive readouts first) only until the row fits; the More button
-  // appears whenever the drawer holds anything. Back on a wide window each
-  // field is re-inserted immediately before the Screen button in bar order;
-  // the brand goes back to the front.
+  // order (passive readouts first, then the Part picker before Jump - C36)
+  // only until the row fits; the More button appears whenever the drawer
+  // holds anything. Back on a wide window each field is re-inserted
+  // immediately before the Screen button in bar order; the brand goes back
+  // to the front.
   const previewCompactQuery = window.matchMedia("(max-width: 1299px)");
   const previewDrawerIds = [
-    "ngp-now-field", "ngp-dwell-field", "ngp-motion-field",
+    "ngp-now-field", "ngp-part-field", "ngp-dwell-field", "ngp-motion-field",
     "ngp-jump-field", "ngp-story-group", "ngp-brand",
   ];
   const previewBarOrder = [
-    "ngp-story-group", "ngp-jump-field", "ngp-now-field",
+    "ngp-story-group", "ngp-jump-field", "ngp-part-field", "ngp-now-field",
     "ngp-dwell-field", "ngp-motion-field",
   ];
 
@@ -1937,6 +2122,9 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
       <label class="ngp-field" id="ngp-jump-field"><span class="ngp-field-label">Jump</span>
         <select class="ngp-select" id="ngp-jump" title="Jump to slide"></select>
       </label>
+      <label class="ngp-field" id="ngp-part-field" hidden><span class="ngp-field-label">Part</span>
+        <select class="ngp-select" id="ngp-part" title="Part of the event"></select>
+      </label>
       <label class="ngp-field" id="ngp-now-field"><span class="ngp-field-label">Now showing</span>
         <span class="ngp-stamp" id="ngp-now">No slide</span>
       </label>
@@ -2013,6 +2201,11 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     document.getElementById("ngp-jump").addEventListener("change", event => {
       if (event.target.value) {
         previewJump(event.target.value);
+      }
+    });
+    document.getElementById("ngp-part").addEventListener("change", event => {
+      if (event.target.value) {
+        previewSetPart(event.target.value);
       }
     });
     document.getElementById("ngp-dwell").addEventListener("change", event => {

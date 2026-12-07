@@ -24,7 +24,7 @@
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const ASSET_CACHE = "20261207polish"; // bumped 7 Dec 2026 (show name lifted into the snow band; was 20261208moments): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
+const ASSET_CACHE = "20261208picker"; // bumped 8 Dec 2026 (Part picker + &holding= pin, C36; was 20261207polish): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
 
 /* Stage geometry is written against the 1920x1080 .ng-shell canvas, which
    is a size query container (C34). Plain inline declarations get a cq twin
@@ -1294,6 +1294,21 @@ function holdingMoments(ctx) {
   return moments;
 }
 
+/* The moment a pinned holding state stands in for: the performance the
+   event phase would select (today, else the next future date, else the
+   last entry), so &holding= previews fill the same placeholders the night
+   itself would. */
+function holdingSelectedMoment(ctx, moments) {
+  const list = Array.isArray(moments) ? moments : [];
+  if (!list.length) {
+    return null;
+  }
+  const selected = eventSelectedPerformance(ctx);
+  return list.find(m => m.entry === selected)
+    || list.find(m => m.entry?.date === selected?.date && m.entry?.curtain === selected?.curtain)
+    || list[list.length - 1];
+}
+
 /* The one pure state function (design section 2). Returns
    { state: "wake-up" | "wind-down" | "overnight", performance, variant,
    moments, windows } - wake-up is checked first so it wins any overlap
@@ -1305,6 +1320,30 @@ export function holdingState(ctx) {
   const wakeMin = Number(windows.wake_up_minutes) || 0;
   const windMin = Number(windows.wind_down_minutes) || 0;
   const moments = holdingMoments(ctx);
+  /* Preview-only pin (&holding=, C36): the review bar's Part picker and the
+     index's Safe home / Overnight links set ctx.holdingStatePin. Broadcast
+     never sets it, so the clock path below is unchanged. The pin answers
+     with the selected performance's moment so wind-down and wake-up cards
+     fill the same placeholders they would on the night; an overnight pin
+     keeps the natural overnight shape (no performance). Unrecognised
+     values are not pins and fall through to the clock. */
+  const pin = typeof ctx?.holdingStatePin === "string" ? ctx.holdingStatePin.trim() : "";
+  if (pin === "wind-down" || pin === "overnight" || pin === "wake-up") {
+    const pinned = holdingSelectedMoment(ctx, moments);
+    if (pin === "overnight" || !pinned) {
+      return { state: pin, performance: null, moments: null, windows };
+    }
+    if (pin === "wind-down") {
+      const isLast = !moments.some(other => (
+        other !== pinned && other.curtain.getTime() > pinned.curtain.getTime()
+      ));
+      const variant = pinned.entry?.dress_rehearsal === true
+        ? "dress"
+        : (isLast ? "final" : "normal");
+      return { state: "wind-down", performance: pinned.entry, variant, moments: pinned, windows };
+    }
+    return { state: "wake-up", performance: pinned.entry, moments: pinned, windows };
+  }
   if (!moments) {
     return { state: "overnight", performance: null, moments: null, windows };
   }

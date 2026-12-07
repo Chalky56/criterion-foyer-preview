@@ -2503,6 +2503,9 @@ body.festive-snowline-active .ng-show {
   color: #10243d;
   text-shadow: 0 1px 0 rgba(251,253,255,0.75);
 }
+/* 7 Dec 2026 (David): with the snowline on, the show name sat across the scallop
+   edge. Lift the top line into the solid white band (0-54px of the 1080 canvas). */
+body.festive-snowline-active .ng-topline { top: 10px; }
 
 body.motion-reduced .festive-bulb,
 body.motion-reduced .festive-window,

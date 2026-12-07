@@ -24,7 +24,7 @@
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const ASSET_CACHE = "20261208moments"; // bumped 8 Dec 2026 (big moments + audio, C35; was 20261207units): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
+const ASSET_CACHE = "20261207polish"; // bumped 7 Dec 2026 (show name lifted into the snow band; was 20261208moments): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
 
 /* Stage geometry is written against the 1920x1080 .ng-shell canvas, which
    is a size query container (C34). Plain inline declarations get a cq twin

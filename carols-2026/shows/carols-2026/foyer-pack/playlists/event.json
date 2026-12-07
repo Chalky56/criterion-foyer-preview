@@ -1961,11 +1961,11 @@
         "headline": "Springboard Festival",
         "body": "A week of new work, then the fastest strike in Earlsdon."
       },
-      "video": "videos/springboard-strike-timelapse.webm",
-      "poster": "videos/springboard-strike-timelapse.jpg",
+      "video": "videos/springboard-strike-timelapse-v2.webm",
+      "poster": "videos/springboard-strike-timelapse-v2.jpg",
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
-      "_source": "Timelapse reused from the SiL pack."
+      "_source": "Timelapse reused from the SiL pack. v2, 7 Dec 2026: last frame held 4.2 s (16.4 s) so the 14 s card plays it once, no restart."
     },
     {
       "kind": "wildcard",

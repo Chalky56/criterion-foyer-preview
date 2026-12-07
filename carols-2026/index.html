@@ -15,7 +15,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
 }
 </script>
 <title>Criterion Foyer Display</title>
-<link rel="stylesheet" href="style.css?v=20261208moments">
+<link rel="stylesheet" href="style.css?v=20261207polish">
 </head>
 <body class="nextgen-foyer" data-phase="preshow">
 <div class="ng-shell">
@@ -37,12 +37,12 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
 </div>
 
 <script type="module">
-  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261208moments";
-  import { loadTheme } from "./js/theme-loader.js?v=20261208moments";
-  import { Scheduler } from "./js/scheduler.js?v=20261208moments";
-  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods, eventMomentSchedule } from "./js/slide-templates.js?v=20261208moments";
-  import { createFestiveLayer } from "./js/festive-layer.js?v=20261208moments";
-  import { createMomentLayer, audioWindowOpen, MOMENT_KINDS, primeMomentAudio } from "./js/moment-layer.js?v=20261208moments";
+  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261207polish";
+  import { loadTheme } from "./js/theme-loader.js?v=20261207polish";
+  import { Scheduler } from "./js/scheduler.js?v=20261207polish";
+  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods, eventMomentSchedule } from "./js/slide-templates.js?v=20261207polish";
+  import { createFestiveLayer } from "./js/festive-layer.js?v=20261207polish";
+  import { createMomentLayer, audioWindowOpen, MOMENT_KINDS, primeMomentAudio } from "./js/moment-layer.js?v=20261207polish";
 
   const params = new URLSearchParams(window.location.search);
   const dwellSeconds = params.get("dwell");

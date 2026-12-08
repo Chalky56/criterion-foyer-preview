@@ -418,7 +418,7 @@
       "content": {
         "eyebrow": "Did you know",
         "headline": "You're standing in a chapel",
-        "body": "This building was a Methodist chapel in 1884. It became a theatre in 1960. The carols feel right at home."
+        "body": "This building was a Methodist chapel in 1884. It opened as a theatre in 1961. The carols feel right at home."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -436,8 +436,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What do you call a man who claps at Christmas?",
-        "reveal": "Santa Clap.",
+        "setup": "Why do carol singers sound so confident in the first verse?",
+        "reveal": "Nobody knows the second.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -1083,8 +1083,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What do you call a reindeer with no eyes?",
-        "reveal": "No idea.",
+        "setup": "How do you know it's nearly last orders at the Criterion?",
+        "reveal": "The tenors have started on the descant.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -1102,8 +1102,8 @@
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "Cracker joke",
-        "setup": "What do you call a reindeer with no eyes and no legs?",
-        "reveal": "Still no idea.",
+        "setup": "Why is Father Christmas the perfect leading man?",
+        "reveal": "He works one night a year and never stays for notes.",
         "reveal_after_seconds": 6
       },
       "review_status": "approved",
@@ -1195,12 +1195,14 @@
       "dwell_seconds": 16,
       "content": {
         "eyebrow": "Christmas quiz",
-        "setup": "Which Shakespeare play is named after the last night of Christmas?",
-        "reveal": "Twelfth Night.",
-        "reveal_after_seconds": 8
+        "setup": "This building's foundation stone was laid in 1884. On which holiday?",
+        "reveal": "Easter Tuesday, 15 April. Two Coventry MPs laid stones too.",
+        "reveal_after_seconds": 8,
+        "footline": "Source: criteriontheatre.co.uk; earlsdon.org.uk"
       },
       "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "criteriontheatre.co.uk/about/theatre (Our History), checked 8 Dec 2026; earlsdon.org.uk/history/chapel.html (Heritage Trail stop 5), checked 8 Dec 2026"
     },
     {
       "kind": "wildcard",
@@ -1213,12 +1215,14 @@
       "dwell_seconds": 16,
       "content": {
         "eyebrow": "Christmas quiz",
-        "setup": "Which Shakespeare character exits 'pursued by a bear'?",
-        "reveal": "Antigonus, in The Winter's Tale.",
-        "reveal_after_seconds": 8
+        "setup": "Why did the Methodists move in before their chapel was finished?",
+        "reveal": "A gas explosion wrecked their old home, a ribbon-weaving shed.",
+        "reveal_after_seconds": 8,
+        "footline": "Source: criteriontheatre.co.uk; earlsdon.org.uk"
       },
       "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "criteriontheatre.co.uk/about/theatre (Our History), checked 8 Dec 2026 (gas explosion); earlsdon.org.uk/history/chapel.html (Heritage Trail stop 5), checked 8 Dec 2026 (the old weaving shed)"
     },
     {
       "kind": "wildcard",
@@ -1232,12 +1236,14 @@
       "dwell_seconds": 16,
       "content": {
         "eyebrow": "Christmas quiz",
-        "setup": "Which country sends London the Trafalgar Square Christmas tree every year?",
-        "reveal": "Norway, every year since 1947.",
-        "reveal_after_seconds": 8
+        "setup": "What did this old chapel become during the war?",
+        "reveal": "An army base.",
+        "reveal_after_seconds": 8,
+        "footline": "Source: criteriontheatre.co.uk; earlsdon.org.uk"
       },
       "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "criteriontheatre.co.uk/about/theatre (Our History), checked 8 Dec 2026; earlsdon.org.uk/history/chapel.html (Heritage Trail stop 5), checked 8 Dec 2026"
     },
     {
       "kind": "wildcard",
@@ -1269,12 +1275,14 @@
       "dwell_seconds": 16,
       "content": {
         "eyebrow": "Christmas quiz",
-        "setup": "How many points does a snowflake have?",
-        "reveal": "Six. Every single time.",
-        "reveal_after_seconds": 8
+        "setup": "Earlsdon was laid out in 1852 for workers in which Coventry trade?",
+        "reveal": "Watchmaking. Even the man who bought this plot made watches.",
+        "reveal_after_seconds": 8,
+        "footline": "Source: earlsdon.org.uk; criteriontheatre.co.uk"
       },
       "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "earlsdon.org.uk/ald/zone1.htm (251 plots laid out 1852) and earlsdon.org.uk/history/history.html (watchmaking boom); criteriontheatre.co.uk/about/theatre (Our History), checked 8 Dec 2026 (Robert Waddington, watch manufacturer, bought the plot in 1882)"
     },
     {
       "kind": "wildcard",
@@ -1288,12 +1296,14 @@
       "dwell_seconds": 16,
       "content": {
         "eyebrow": "Christmas quiz",
-        "setup": "What is Scrooge's first name?",
-        "reveal": "Ebenezer.",
-        "reveal_after_seconds": 8
+        "setup": "The builder quoted \u00a3800 for this chapel. Was that on budget?",
+        "reveal": "About \u00a3300 over. Some things never change.",
+        "reveal_after_seconds": 8,
+        "footline": "Source: earlsdon.org.uk"
       },
       "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "earlsdon.org.uk/history/chapel.html (Heritage Trail stop 5), checked 8 Dec 2026 (Mr Beecham of Allesley, \u00a3800, about \u00a3300 more than anticipated)"
     },
     {
       "kind": "wildcard",
@@ -1307,12 +1317,14 @@
       "dwell_seconds": 16,
       "content": {
         "eyebrow": "Christmas quiz",
-        "setup": "In what year did this building become a theatre?",
-        "reveal": "1960. It had been a Methodist chapel since 1884.",
-        "reveal_after_seconds": 8
+        "setup": "In what year did this chapel open as the Criterion Theatre?",
+        "reveal": "1961. The members bought it in 1960 and converted it themselves.",
+        "reveal_after_seconds": 8,
+        "footline": "Source: criteriontheatre.co.uk; Theatres Trust"
       },
       "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "criteriontheatre.co.uk/about/theatre (Our History), checked 8 Dec 2026 (sale completed 1960, opened 1961); Theatres Trust database, theatre 3955"
     },
     {
       "kind": "wildcard",
@@ -1325,12 +1337,14 @@
       "dwell_seconds": 16,
       "content": {
         "eyebrow": "Christmas quiz",
-        "setup": "In what year did the Criterion stage its first production?",
-        "reveal": "1955. The archive starts with 'Meet A Body'.",
-        "reveal_after_seconds": 8
+        "setup": "Who officially opened the Criterion in 1961?",
+        "reveal": "S. H. Newshome, boss of the Coventry Theatre, and our patron.",
+        "reveal_after_seconds": 8,
+        "footline": "Source: criteriontheatre.co.uk"
       },
       "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "criteriontheatre.co.uk/about/theatre (Our History), checked 8 Dec 2026 (Patron Mr S. H. Newshome, then Managing Director of Coventry Theatre)"
     },
     {
       "kind": "wildcard",
@@ -1344,12 +1358,14 @@
       "dwell_seconds": 16,
       "content": {
         "eyebrow": "Christmas quiz",
-        "setup": "What do you shout when the villain creeps up on the panto hero?",
-        "reveal": "'He's behind you!'",
-        "reveal_after_seconds": 8
+        "setup": "Which Thunderbirds and Doctor Who actor started out on this stage?",
+        "reveal": "Ron Cook, our patron since 2004.",
+        "reveal_after_seconds": 8,
+        "footline": "Source: criteriontheatre.co.uk; Wikipedia"
       },
       "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
+      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
+      "_source": "criteriontheatre.co.uk/about/theatre (Our History), checked 8 Dec 2026 (Ron Cook, actor and former member, patron 2004 to present); en.wikipedia.org/wiki/Criterion_Theatre_(Coventry) (Thunderbirds, Doctor Who)"
     },
     {
       "kind": "wildcard",
@@ -2427,26 +2443,6 @@
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
       "_source": "Portrait supplied by David in chat on 4 December 2026. David's brief records that Jon Elves provided the photo and agreed to the elf clip. Approved by Jon Elves, 6 Dec 2026."
-    },
-    {
-      "kind": "wildcard",
-      "id": "thanks-chris",
-      "template": "did-you-know-criterion",
-      "tag": "thanks",
-      "mood": [
-        "warm-up",
-        "arrivals",
-        "main",
-        "last-orders"
-      ],
-      "dwell_seconds": 13,
-      "content": {
-        "eyebrow": "Thank you",
-        "headline": "Chris Firth, our compere",
-        "body": "For the carols, the games and every one of the jokes. Yes, even that one."
-      },
-      "review_status": "approved",
-      "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
     },
     {
       "kind": "wildcard",

@@ -22,14 +22,12 @@
   "tickets_on_sale": false,
   "cast": [],
   "credits": {
-    "lines": [
-      "Compered by Chris Firth"
-    ]
+    "lines": []
   },
   "foyer_content": {
     "venue": {
       "headline": "The Criterion",
-      "body": "The Criterion has staged <b>over 450 productions</b> since 1955, in a building that is <b>over 140 years old</b> \u2014 an 1884 Methodist chapel that became a theatre in 1960. It is run entirely by its members: <b>no paid employees</b>, on stage or off.",
+      "body": "The Criterion has staged <b>over 450 productions</b> since 1955, in a building that is <b>over 140 years old</b> \u2014 an 1884 Methodist chapel that opened as a theatre in 1961. It is run entirely by its members: <b>no paid employees</b>, on stage or off.",
       "footline": "Registered charity 1161430 <span class=\"sep\">&#8226;</span> A volunteer-run theatre in Earlsdon, Coventry"
     },
     "volunteer": {

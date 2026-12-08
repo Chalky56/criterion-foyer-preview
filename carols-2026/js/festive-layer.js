@@ -404,6 +404,8 @@ export function createFestiveLayer(ambient) {
     const allowedMoods = config.flyby.moods || [];
     if (!moodId || !allowedMoods.includes(moodId)) return false;
     if (revealPending()) return false;
+    // Fly-by cadence and suppression are pacing, not time of day: they stay
+    // on the real clock even under a `clock=` override.
     const now = Date.now();
     if (now < flybyBlockedUntil) return false;
     const everyMs = Math.max(1, Number(config.flyby.every_seconds) || 180) * 1000;
@@ -451,6 +453,8 @@ export function createFestiveLayer(ambient) {
     // scheduler suppresses fly-bys around each moment.
     revealPending,
     suppressFlyby(ms) {
+      // The suppression window is a duration measured in real elapsed time,
+      // deliberately unaffected by the simulated time-of-day clock.
       const until = Date.now() + Math.max(0, Number(ms) || 0);
       flybyBlockedUntil = Math.max(flybyBlockedUntil, until);
       // Nothing may cross inside the blackout window - one already in

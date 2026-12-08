@@ -19,8 +19,9 @@ export const MOMENT_SOUNDS = Object.freeze(["sleigh-bells", "cracker-bang", "hoo
 
 /* `festive.audio` windows are ["HH:MM","HH:MM"] local-clock ranges; a window
    may cross midnight. Returns true when audio is enabled and `nowMs` falls
-   inside a window. */
-export function audioWindowOpen(audio, nowMs = Date.now()) {
+   inside a window. The caller supplies `nowMs`: this module must not invent
+   evening time from the real clock under a simulated-clock page. */
+export function audioWindowOpen(audio, nowMs) {
   if (audio?.enabled !== true) {
     return false;
   }
@@ -193,6 +194,7 @@ export function playMomentCue(name, volume = 0.5) {
     return false;
   }
   window.__momentAudioRequests = window.__momentAudioRequests || [];
+  // This timestamp is a test request log, not evening time: it stays real.
   window.__momentAudioRequests.push({ cue: name, at: Date.now() });
   const ctx = getAudioContext();
   if (!ctx) {

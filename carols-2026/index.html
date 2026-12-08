@@ -15,7 +15,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
 }
 </script>
 <title>Criterion Foyer Display</title>
-<link rel="stylesheet" href="style.css?v=20261208picker">
+<link rel="stylesheet" href="style.css?v=20261209clock">
 </head>
 <body class="nextgen-foyer" data-phase="preshow">
 <div class="ng-shell">
@@ -37,12 +37,13 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
 </div>
 
 <script type="module">
-  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261208picker";
-  import { loadTheme } from "./js/theme-loader.js?v=20261208picker";
-  import { Scheduler } from "./js/scheduler.js?v=20261208picker";
-  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods, eventMomentSchedule } from "./js/slide-templates.js?v=20261208picker";
-  import { createFestiveLayer } from "./js/festive-layer.js?v=20261208picker";
-  import { createMomentLayer, audioWindowOpen, MOMENT_KINDS, primeMomentAudio } from "./js/moment-layer.js?v=20261208picker";
+  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261209clock";
+  import { loadTheme } from "./js/theme-loader.js?v=20261209clock";
+  import { Scheduler } from "./js/scheduler.js?v=20261209clock";
+  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods, eventMomentSchedule, ctxNow } from "./js/slide-templates.js?v=20261209clock";
+  import { createFestiveLayer } from "./js/festive-layer.js?v=20261209clock";
+  import { createMomentLayer, audioWindowOpen, MOMENT_KINDS, primeMomentAudio } from "./js/moment-layer.js?v=20261209clock";
+  import { createClock } from "./js/clock.js?v=20261209clock";
 
   const params = new URLSearchParams(window.location.search);
   const dwellSeconds = params.get("dwell");
@@ -185,6 +186,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
   let wakeupTimer = null;
   let showInfo = null;
   let ctx = null;
+  let clock = null;
   const missingSources = new Set();
 
   // The holding phase carries three states (wind-down / overnight / wake-up)
@@ -206,11 +208,71 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
   syncHoldingStateAttr();
 
   async function fetchJson(url) {
+    // Cache-busting is transport pacing, not time-of-day: it stays on the
+    // real clock even while a `clock=` override is driving the evening.
     const response = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`Failed to load ${url}`);
     }
     return response.json();
+  }
+
+  function clockNow() {
+    return clock ? clock.now() : Date.now();
+  }
+
+  function localDayKey(ms) {
+    const value = new Date(ms);
+    return [
+      value.getFullYear(),
+      String(value.getMonth() + 1).padStart(2, "0"),
+      String(value.getDate()).padStart(2, "0"),
+    ].join("-");
+  }
+
+  /* The badge is the safety marker for a bench/OBS URL running evening time
+     at the wrong hour. It lives inside .ng-shell so it scales with the
+     stage in preview, sits above the moment layer in broadcast, and cannot
+     be switched off while the override is active. */
+  function installSimulatedClockBadge() {
+    if (!clock?.simulated || document.getElementById("sim-clock-badge")) {
+      return;
+    }
+    const badge = document.createElement("div");
+    badge.id = "sim-clock-badge";
+    badge.className = "sim-clock-badge";
+    badge.setAttribute("aria-hidden", "true");
+    const paint = () => {
+      const at = new Date(clock.now());
+      const time = [
+        at.getHours(),
+        at.getMinutes(),
+        at.getSeconds(),
+      ].map(part => String(part).padStart(2, "0")).join(":");
+      badge.textContent = `SIMULATED ${time}${clock.speed > 1 ? ` x${clock.speed}` : ""}`;
+      badge.dataset.date = localDayKey(clock.now());
+    };
+    paint();
+    document.querySelector(".ng-shell").appendChild(badge);
+    window.setInterval(paint, 1000);
+  }
+
+  /* One clock instance per page load. It is created only when the pack's
+     performances have been read, because a bare `clock=` defaults to the
+     performance selectPerformance() would choose on the real today. */
+  function ensureClock(defaultDate) {
+    if (clock) {
+      return clock;
+    }
+    clock = createClock(params, { defaultDate });
+    if (clock.warning && preview) {
+      previewLinkNotice = [previewLinkNotice, clock.warning].filter(Boolean).join(" ");
+      updatePreviewLinkNotice();
+    }
+    if (clock.simulated) {
+      installSimulatedClockBadge();
+    }
+    return clock;
   }
 
   function describeItem(item) {
@@ -447,6 +509,12 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
       reveal.hidden = false;
       reveal.classList.add("shown");
     }
+    // A quiz source is part of the answer, not the setup: it appears on the
+    // same beat as the reveal.
+    stage.querySelectorAll(".two-beat-source").forEach(source => {
+      source.hidden = false;
+      source.classList.add("shown");
+    });
   }
 
   function pauseTwoBeat() {
@@ -477,6 +545,10 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     if (document.body.classList.contains("motion-reduced")) {
       reveal.hidden = false;
       reveal.classList.add("shown");
+      stage.querySelectorAll(".two-beat-source").forEach(source => {
+        source.hidden = false;
+        source.classList.add("shown");
+      });
       return;
     }
     const dwellSeconds = Math.max(1, remainingMs / 1000);
@@ -537,7 +609,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     setStoryPaused(preview && previewPaused);
     if (entry.template === "countdown") {
       updateCountdown();
-      countdownTimer = window.setInterval(updateCountdown, 60 * 1000);
+      countdownTimer = window.setInterval(updateCountdown, Math.max(1000, (60 * 1000) / (clock?.speed || 1)));
     }
     startWakeUpTicker();
   }
@@ -553,7 +625,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     if (!card) {
       return;
     }
-    const remainingMs = Number(card.dataset.houseOpen || 0) - Date.now();
+    const remainingMs = Number(card.dataset.houseOpen || 0) - clockNow();
     const leadEl = card.querySelector(".wu-lead");
     const countEl = card.querySelector(".wu-count");
     const reduced = document.body.classList.contains("motion-reduced");
@@ -574,7 +646,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     // The "next" highlight follows the clock: the first row still in the
     // future carries it, whether that is doors open or, after they are open,
     // curtain.
-    const now = Date.now();
+    const now = clockNow();
     let marked = false;
     card.querySelectorAll(".wu-row").forEach(row => {
       const isNext = !marked && Number(row.dataset.at || 0) > now;
@@ -655,15 +727,10 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     return Math.round((end - start) / 60000);
   }
 
-  function selectPerformance(performances) {
+  function selectPerformance(performances, nowMs = clockNow()) {
     const list = performances?.performances || [];
     const requestedDay = params.get("day");
-    const today = new Date();
-    const localDay = [
-      today.getFullYear(),
-      String(today.getMonth() + 1).padStart(2, "0"),
-      String(today.getDate()).padStart(2, "0"),
-    ].join("-");
+    const localDay = localDayKey(nowMs);
     return list.find(entry => entry.date === requestedDay)
       || list.find(entry => entry.date === localDay)
       || list.find(entry => entry.date >= localDay)
@@ -694,7 +761,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     if (!target) {
       return { minutes: null, state: "clear" };
     }
-    const remainingMs = target.getTime() - Date.now();
+    const remainingMs = target.getTime() - clockNow();
     const countdownWindowMs = ((ctx.countdownWindowMinutes || 20) + 5) * 60000;
     if (remainingMs > 0) {
       if (remainingMs > countdownWindowMs) {
@@ -961,12 +1028,19 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     if (route.heldTemplates) {
       playlist = heldRoutePlaylist(route, nextProductions);
     }
-    const performance = selectPerformance(performances);
+    /* A bare `clock=` takes its date from the performance the real today
+       would select (the selectPerformance rule); then the engine's actual
+       selection is rerun on the shared clock, so an explicit `date=` behaves
+       as that day rather than merely relabelling the same hour. */
+    const realTodayPerformance = selectPerformance(performances, Date.now());
+    ensureClock(realTodayPerformance?.date || localDayKey(Date.now()));
+    const performance = selectPerformance(performances, clockNow());
     const countdownWindowMinutes = minutesBetween(
       performance?.interval_at_estimated,
       performance?.act_2_at_estimated,
     ) || Number(showMeta?.interval_minutes) || 20;
     ctx = {
+      now: clock.now,
       show: showMeta,
       nextProductions,
       archiveMemories,
@@ -1006,7 +1080,10 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
         ctx.eventMoodError = previewMoodPin;
       }
     }
-    ctx.eventPreviewAll = preview && route?.phase === "event" && !previewMoodPin;
+    // Unpinned preview ordinarily rotates every mood together for review.
+    // A clock override instead makes preview behave like broadcast: the
+    // simulated clock chooses the mood unless an explicit `mood=` pin wins.
+    ctx.eventPreviewAll = preview && route?.phase === "event" && !previewMoodPin && clock?.simulated !== true;
     // C36: the holding pin is preview-only - the `preview &&` here is the
     // whole gate, so a bare &holding= URL changes nothing in broadcast.
     if (route?.phase === "holding" && preview && previewHoldingPin) {
@@ -1016,6 +1093,9 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
         updatePreviewLinkNotice();
       }
     }
+    // Browser acceptance tests read the effective clock through this hook;
+    // the engine itself never does.
+    window.__foyerCtx = ctx;
     showLabel.textContent = showMeta.title || showInfo.id;
     phaseLabel.textContent = route.name;
     if (!route.template) {
@@ -1097,7 +1177,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     if (muted || (preview && !previewSoundOn)) {
       return false;
     }
-    return audioWindowOpen(ctx?.theme?.festive?.audio, Date.now());
+    return audioWindowOpen(ctx?.theme?.festive?.audio, ctxNow(ctx));
   }
 
   /* The mood's configured moment, if any. Unknown kinds warn once and never
@@ -1137,7 +1217,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     if (!current) {
       return;
     }
-    const now = Date.now();
+    const now = ctxNow(ctx);
     for (const slot of eventMomentSchedule(ctx, current.moodId)) {
       const key = `${current.moodId}@${slot.minutes}`;
       if (!slot.at || momentState.played.has(key)) {
@@ -1211,6 +1291,8 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
       scheduler?.jumpToGroup(due.config.then_group);
     }
     momentState.playing = false;
+    // Spacing between takeovers is pacing, not time of day: it stays on the
+    // real clock even under a `clock=` override.
     momentState.lastEndAt = Date.now();
     await advance();
   }
@@ -1233,7 +1315,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
       window.clearTimeout(momentState.timer);
       momentState.timer = null;
     }
-    await startMoment({ ...current, at: new Date() });
+    await startMoment({ ...current, at: new Date(ctxNow(ctx)) });
   }
 
   function renderEventMoodError(mood) {
@@ -1615,6 +1697,14 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     const day = params.get("day");
     if (day) {
       share.set("day", day);
+    }
+    // Clock parameters are load-time inputs, not a moving readout: carry the
+    // original values so a shared link starts at the same simulated evening.
+    for (const key of ["clock", "date", "speed"]) {
+      const value = params.get(key);
+      if (value != null) {
+        share.set(key, value);
+      }
     }
     window.history.replaceState(null, "", `${location.pathname}?${share.toString()}`);
   }

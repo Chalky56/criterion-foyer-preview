@@ -24,7 +24,7 @@
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const ASSET_CACHE = "20261208picker"; // bumped 8 Dec 2026 (Part picker + &holding= pin, C36; was 20261207polish): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
+const ASSET_CACHE = "20261209clock"; // bumped 9 Dec 2026 (simulated clock + quiz source line, C37; was 20261208picker): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
 
 /* Stage geometry is written against the 1920x1080 .ng-shell canvas, which
    is a size query container (C34). Plain inline declarations get a cq twin
@@ -1143,12 +1143,19 @@ function holdingPerformances(ctx) {
   return Array.isArray(list) ? list : null;
 }
 
-/* The wall clock for holding maths. ctx.now (an ms epoch or a Date)
-   overrides it so tools/foyer-pack-render-check.mjs --today can exercise the
-   countdown and "run ended" branches on a fixed date; when it is absent,
+/* The wall clock for holding maths. ctx.now (an ms epoch, a Date, or - in
+   the browser engine - the shared clock's now function) overrides it so
+   tools/foyer-pack-render-check.mjs --today and `clock=` URLs can exercise
+   the countdown and calendar branches on a fixed date; when it is absent,
    behaviour is exactly the wall clock as before. */
-function ctxNow(ctx) {
+export function ctxNow(ctx) {
   const value = ctx?.now;
+  if (typeof value === "function") {
+    const read = value();
+    if (typeof read === "number" && Number.isFinite(read)) {
+      return read;
+    }
+  }
   if (typeof value === "number" && Number.isFinite(value)) {
     return value;
   }
@@ -3132,7 +3139,11 @@ export const slideTemplates = {
       return "";
     }
     const eyebrow = String(content.eyebrow || "").trim();
+    const footline = String(content.footline || "").trim();
     const reduced = ctx?.reducedMotion === true;
+    const source = footline
+      ? `<p class="footline two-beat-source"${reduced ? "" : " hidden"}>${footline}</p>`
+      : "";
     if (ctx?.phase === "event") {
       const prop = String(ctx?.theme?.festive?.joke_prop || "").trim();
       const hasProp = prop === "cracker";
@@ -3148,6 +3159,7 @@ export const slideTemplates = {
           ${crackerPull(item)}
           <p class="two-beat-reveal cracker-slip"${reduced ? "" : " hidden"}>${reveal}</p>
         </div>
+        ${source}
       </div>`;
       }
       return `<div class="two-beat-card two-beat-event two-beat-no-prop">
@@ -3155,6 +3167,7 @@ export const slideTemplates = {
           ${eyebrow ? `<p class="eyebrow calm">${eyebrow}</p>` : ""}
           <p class="two-beat-setup">${setup}</p>
           <p class="two-beat-reveal"${reduced ? "" : " hidden"}>${reveal}</p>
+          ${source}
         </div>
       </div>`;
     }
@@ -3162,6 +3175,7 @@ export const slideTemplates = {
         ${eyebrow ? `<p class="eyebrow calm">${eyebrow}</p>` : ""}
         <p class="two-beat-setup">${setup}</p>
         <p class="two-beat-reveal"${reduced ? "" : " hidden"}>${reveal}</p>
+        ${source}
       </div>`;
   },
 

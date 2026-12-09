@@ -163,6 +163,32 @@ function normalizeFestive(raw) {
     out.default_layout = raw.default_layout;
   }
   if (raw.joke_prop === "cracker") out.joke_prop = "cracker";
+  if (raw.quiz_prop === "advent-door") out.quiz_prop = "advent-door";
+  /* C38: skyline lighting is all-or-nothing. A partial or malformed block
+     must not invent a half-lit state, so every required pair and count is
+     validated before any of it reaches the layer; invalid means the pack
+     keeps the pre-C38 flickering windows. */
+  if (raw.lighting && typeof raw.lighting === "object" && !Array.isArray(raw.lighting)) {
+    const source = raw.lighting;
+    const pairKeys = ["windows_on", "windows_off", "glass_on", "glass_pulse", "glass_off", "moon_rise"];
+    const windows = Number(source.windows);
+    const keepOn = Number(source.keep_on);
+    const pairsValid = pairKeys.every(key => {
+      const pair = source[key];
+      return Array.isArray(pair) && pair.length >= 2
+        && Number.isFinite(Number(pair[0])) && Number.isFinite(Number(pair[1]))
+        && Number(pair[0]) < Number(pair[1]);
+    });
+    if (pairsValid
+      && Number.isInteger(windows) && windows >= 1 && windows <= 16
+      && Number.isInteger(keepOn) && keepOn >= 0 && keepOn <= windows) {
+      out.lighting = {
+        windows,
+        keep_on: keepOn,
+        ...Object.fromEntries(pairKeys.map(key => [key, [Number(source[key][0]), Number(source[key][1])]])),
+      };
+    }
+  }
   if (raw.moods && typeof raw.moods === "object" && !Array.isArray(raw.moods)) {
     const moods = {};
     for (const [id, mood] of Object.entries(raw.moods)) {

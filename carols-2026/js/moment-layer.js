@@ -12,7 +12,7 @@
    under body.motion-reduced leaving that still up for the duration. */
 
 import { crackerHalf, crackerStarPoints, CRACKER_CONFETTI_COLOURS } from "./slide-templates.js";
-import { coventrySceneMarkup, godivaSvg } from "./festive-layer.js";
+import { coventrySceneMarkup, godivaSvg, skylineLighting, applySkylineLighting } from "./festive-layer.js";
 
 export const MOMENT_KINDS = Object.freeze(["coventry-lights", "video", "great-cracker", "godiva-ride"]);
 export const MOMENT_SOUNDS = Object.freeze(["sleigh-bells", "cracker-bang", "hooves", "chime", "fanfare"]);
@@ -245,10 +245,11 @@ function captionMarkup(config) {
   return `<div class="moment-caption" aria-hidden="true"><p class="moment-caption-text">${safe}</p></div>`;
 }
 
-function coventryLightsMarkup(config, mood) {
+function coventryLightsMarkup(config, mood, lighting = null) {
   const ground = mood?.ground || "#1f2d4f";
-  return `<div class="moment-scene">${coventrySceneMarkup(ground, false)}</div>
-    ${lightsExtraWindows()}
+  const moon = mood?.scene === "coventry-moon";
+  return `<div class="moment-scene">${coventrySceneMarkup(ground, moon, lighting)}</div>
+    ${lighting ? "" : lightsExtraWindows()}
     <div class="moment-spotlight" aria-hidden="true"></div>
     ${captionMarkup({ caption: config.caption || "Welcome to the Christmas Cracker" })}`;
 }
@@ -295,23 +296,24 @@ function greatCrackerMarkup(config) {
 
 /* The crackerHalf art paints with fill="url(#cracker-red)"; the moment svg
    re-declares that same gradient id so the card art colours identically. */
-function godivaRideMarkup(config, mood) {
+function godivaRideMarkup(config, mood, lighting = null) {
   const ground = mood?.ground || "#0b1630";
-  return `<div class="moment-scene">${coventrySceneMarkup(ground, true)}</div>
+  const moon = mood?.scene === "coventry-moon";
+  return `<div class="moment-scene">${coventrySceneMarkup(ground, moon, lighting)}</div>
     <div class="moment-godiva-flight" aria-hidden="true"><div class="moment-godiva-bob">
-      <svg viewBox="-140 -180 280 220" focusable="false">${godivaSvg("#000a16", 0, 0, 1.35)}</svg>
+      <svg viewBox="-140 -180 280 220" focusable="false">${godivaSvg("#f4e7b5", 0, 0, 1.35)}</svg>
     </div></div>
     ${captionMarkup({ caption: config.caption || "Last orders! Time to head home... preferably dressed." })}`;
 }
 
 /* Kind markup signatures differ (scene kinds need the mood palette, the
    video needs ctx+reduced) - one dispatch keeps play() readable. */
-function buildMarkup(kind, config, moodConfig, ctx, reduced) {
+function buildMarkup(kind, config, moodConfig, ctx, reduced, lighting = null) {
   if (kind === "coventry-lights") {
-    return coventryLightsMarkup(config, moodConfig);
+    return coventryLightsMarkup(config, moodConfig, lighting);
   }
   if (kind === "godiva-ride") {
-    return godivaRideMarkup(config, moodConfig);
+    return godivaRideMarkup(config, moodConfig, lighting);
   }
   if (kind === "video") {
     return videoMarkup(config, ctx, reduced);
@@ -331,11 +333,12 @@ export function createMomentLayer(shell) {
 
   let active = null;
   let phaseTimer = null;
+  let lightingTimer = null;
 
   /* Begins the takeover. `options`: { config, moodConfig, ctx, reduced,
-     soundAllowed }. Returns the media element when the kind is video so the
-     caller may wire `ended` -> early finish. */
-  function play({ config, moodConfig = null, ctx = null, reduced = false, soundAllowed = false } = {}) {
+     soundAllowed, lightingMinutes }. Returns the media element when the kind
+     is video so the caller may wire `ended` -> early finish. */
+  function play({ config, moodConfig = null, ctx = null, reduced = false, soundAllowed = false, lightingMinutes = null } = {}) {
     end();
     const kind = config?.kind;
     if (!MOMENT_KINDS.includes(kind)) {
@@ -347,7 +350,19 @@ export function createMomentLayer(shell) {
     // Opaque takeover: the mood's own ground behind the scene art, plain
     // black behind the video letterbox.
     root.style.background = kind === "video" ? "#000" : (moodConfig?.ground || "#02101e");
-    root.innerHTML = buildMarkup(kind, config, moodConfig, ctx, reduced);
+    const lighting = ctx?.theme?.festive?.lighting || null;
+    root.innerHTML = buildMarkup(kind, config, moodConfig, ctx, reduced, lighting);
+    if (lighting && (kind === "coventry-lights" || kind === "godiva-ride")) {
+      const applyLighting = () => {
+        const minutes = typeof lightingMinutes === "function" ? lightingMinutes() : lightingMinutes;
+        if (!Number.isFinite(Number(minutes))) {
+          return;
+        }
+        applySkylineLighting(root, skylineLighting(lighting, Number(minutes)));
+      };
+      applyLighting();
+      lightingTimer = window.setInterval(applyLighting, 1000);
+    }
     // The cracker's bang is a timed second beat; under reduced motion the
     // still is the burst frame, so it starts already banged.
     if (kind === "great-cracker" && !reduced) {
@@ -380,6 +395,10 @@ export function createMomentLayer(shell) {
     if (phaseTimer) {
       window.clearTimeout(phaseTimer);
       phaseTimer = null;
+    }
+    if (lightingTimer) {
+      window.clearInterval(lightingTimer);
+      lightingTimer = null;
     }
     active = null;
     root.hidden = true;

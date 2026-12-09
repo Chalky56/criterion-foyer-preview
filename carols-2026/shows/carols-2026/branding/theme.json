@@ -59,6 +59,35 @@
     },
     "default_layout": "framed",
     "joke_prop": "cracker",
+    "quiz_prop": "advent-door",
+    "lighting": {
+      "windows": 10,
+      "keep_on": 2,
+      "windows_on": [
+        -60,
+        -15
+      ],
+      "windows_off": [
+        150,
+        180
+      ],
+      "glass_on": [
+        -60,
+        -15
+      ],
+      "glass_pulse": [
+        45,
+        150
+      ],
+      "glass_off": [
+        150,
+        180
+      ],
+      "moon_rise": [
+        150,
+        180
+      ]
+    },
     "moods": {
       "warm-up": {
         "ground": "#1f2d4f",
@@ -87,7 +116,7 @@
     },
     "moments": {
       "warm-up": {
-        "kind": "coventry-lights",
+        "kind": "godiva-ride",
         "first_at_minutes": 10,
         "every_minutes": 20,
         "duration_seconds": 12,

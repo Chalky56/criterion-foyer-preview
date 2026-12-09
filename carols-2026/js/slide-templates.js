@@ -24,7 +24,7 @@
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const ASSET_CACHE = "20261209clock"; // bumped 9 Dec 2026 (simulated clock + quiz source line, C37; was 20261208picker): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
+const ASSET_CACHE = "20261210lights"; // bumped 10 Dec 2026 (skyline lighting, Godiva visibility and quiz advent door, C38; was 20261209clock): every ?v= tag in nextgen-foyer.html must equal this - test_foyer_framed_cracker.py checks
 
 /* Stage geometry is written against the 1920x1080 .ng-shell canvas, which
    is a size query container (C34). Plain inline declarations get a cq twin
@@ -850,8 +850,11 @@ function featureTemplate(item, ctx) {
   const showContent = show.foyer_content?.features?.[featureKey] || {};
   const eyebrow = content.eyebrow || showContent.eyebrow || "From tonight's production";
   const body = content.body || showContent.body || show.synopsis || "";
+  // An explicit empty footline ("") means no footline at all (David, 9 Dec 2026:
+  // the Carols award cards); only an absent one falls back to the default.
+  const explicitNoFootline = content.footline === "" || (content.footline === undefined && showContent.footline === "");
   const customFootline = content.footline || showContent.footline;
-  const footline = customFootline || "Production feature";
+  const footline = explicitNoFootline ? "" : (customFootline || "Production feature");
   const reviewStatus = item.review_status || content.review_status || "";
   const draftOwner = reviewStatus === "draft"
     ? (content.draft_owner || item.draft_owner || showContent.draft_owner || "Department")
@@ -1004,7 +1007,7 @@ function featureTemplate(item, ctx) {
         <p class="eyebrow calm">${eyebrow}</p>
         <h2 class="headline small" style="color:var(--poster-yellow);">${upper(title)}</h2>
         <p class="body" style="max-width:none;">${body}</p>
-        ${ctx?.cleanPreview === true && !customFootline ? "" : `<p class="footline">${footline}</p>`}
+        ${(ctx?.cleanPreview === true && !customFootline) || !footline ? "" : `<p class="footline">${footline}</p>`}
         ${badge}
       </div>
     </div>`;
@@ -3145,6 +3148,35 @@ export const slideTemplates = {
       ? `<p class="footline two-beat-source"${reduced ? "" : " hidden"}>${footline}</p>`
       : "";
     if (ctx?.phase === "event") {
+      const quizProp = String(ctx?.theme?.festive?.quiz_prop || "").trim();
+      if (quizProp === "advent-door" && item?.tag === "quiz") {
+        const doorValue = Number(content.door);
+        const doorNumber = Number.isFinite(doorValue) && doorValue > 0 ? String(Math.trunc(doorValue)) : "";
+        const answerSize = reveal.length > 80 ? "xlong" : (reveal.length > 55 ? "long" : (reveal.length > 32 ? "medium" : "short"));
+        return `<div class="two-beat-card two-beat-event two-beat-advent">
+        <div class="two-beat-copy">
+          ${eyebrow ? `<p class="eyebrow calm">${eyebrow}</p>` : ""}
+          <p class="two-beat-setup">${setup}</p>
+        </div>
+        <div class="advent-stage">
+          <div class="advent-frame">
+            <div class="advent-inside">
+              <p class="two-beat-reveal advent-answer advent-answer-${answerSize}"${reduced ? "" : " hidden"}>${reveal}</p>
+            </div>
+            <div class="advent-door">
+              <svg class="advent-holly" viewBox="0 0 92 72" aria-hidden="true" focusable="false">
+                <path d="M15 45C10 29 22 15 43 13C38 24 40 34 50 41C37 43 27 47 15 45Z" fill="#2f7d46"/>
+                <path d="M77 45C82 29 70 15 49 13C54 24 52 34 42 41C55 43 65 47 77 45Z" fill="#1d5a3a"/>
+                <circle cx="43" cy="49" r="7" fill="#b71c2b"/><circle cx="55" cy="47" r="6" fill="#d42a35"/><circle cx="48" cy="59" r="6" fill="#8f1622"/>
+              </svg>
+              ${doorNumber ? `<span class="advent-number">${doorNumber}</span>` : ""}
+              <span class="advent-knob" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        ${source}
+      </div>`;
+      }
       const prop = String(ctx?.theme?.festive?.joke_prop || "").trim();
       const hasProp = prop === "cracker";
       if (hasProp) {

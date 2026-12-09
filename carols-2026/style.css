@@ -2470,9 +2470,39 @@ body.nextgen-foyer[data-phase="performance"] .criterion-mark { opacity: 0.4; }
   60% { opacity: 0.65; }
 }
 
+/* C38 clock-worked skyline lighting: no flicker classes here. The one
+   window or pane crossing its threshold fades; the moon and glass dimming
+   move in small clock-driven steps without rebuilding the SVG. */
+.nextgen-foyer .festive-skyline-window,
+.nextgen-foyer .festive-glass-pane {
+  transition: opacity 1.5s ease;
+}
+
+.nextgen-foyer .festive-moon-group {
+  transition: transform 1s linear;
+}
+
+.nextgen-foyer .festive-glass-pulse .festive-glass-pane {
+  animation: festive-pane-pulse 6s ease-in-out infinite;
+}
+.nextgen-foyer .festive-glass-pulse .festive-glass-pane:nth-child(2n) { animation-delay: -1.5s; }
+.nextgen-foyer .festive-glass-pulse .festive-glass-pane:nth-child(3n) { animation-delay: -3s; }
+
+@keyframes festive-pane-pulse {
+  0%, 100% { filter: brightness(0.85); }
+  50% { filter: brightness(1.35) drop-shadow(0 0 6px currentColor); }
+}
+
+body.motion-reduced .festive-skyline-window,
+body.motion-reduced .festive-glass-pane,
+body.motion-reduced .festive-moon-group {
+  transition: none !important;
+  animation: none !important;
+}
+
 .nextgen-foyer .festive-flyby {
   position: absolute;
-  z-index: 8;
+  z-index: 30;
   top: 78px;
   left: 0;
   width: 560px;
@@ -2720,6 +2750,145 @@ body.motion-reduced .two-beat-cracker > .two-beat-source.shown {
   0% { opacity: 0; transform: scale(0.4); }
   72% { opacity: 1; transform: scale(1.08); }
   100% { opacity: 1; transform: scale(1); }
+}
+
+/* C38 quiz advent door (approved concept A): the question stays in the
+   two-beat position, but quiz answers hide behind a numbered green door
+   rather than another cracker. The reveal element is still .two-beat-reveal,
+   so the engine's timing, pause and fly-by gates are unchanged. */
+.two-beat-card.two-beat-event.two-beat-advent {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  text-align: center;
+  row-gap: 1.4vh; row-gap: 1.4cqh;
+}
+
+.two-beat-advent .two-beat-copy {
+  max-width: 86%;
+  margin: 0 auto;
+}
+
+.two-beat-advent .two-beat-setup {
+  margin-bottom: 0;
+}
+
+.advent-stage {
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 120vw; perspective: 120cqw;
+}
+
+.advent-frame {
+  position: relative;
+  width: 36vw; width: 36cqw;
+  height: 38vh; height: 38cqh;
+  transform-style: preserve-3d;
+}
+
+.advent-inside,
+.advent-door {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.2vw; border-radius: 1.2cqw;
+  box-shadow: 0 1vw 2vw rgba(0,0,0,0.46); box-shadow: 0 1cqw 2cqw rgba(0,0,0,0.46);
+}
+
+.advent-inside {
+  display: grid;
+  place-items: center;
+  padding: 1.4vw; padding: 1.4cqw;
+  background: #fff8e7;
+  box-shadow: inset 0 0 0 0.5vw #c79a3b, 0 1vw 2vw rgba(0,0,0,0.46);
+  box-shadow: inset 0 0 0 0.5cqw #c79a3b, 0 1cqw 2cqw rgba(0,0,0,0.46);
+  overflow: hidden;
+}
+
+.two-beat-event .two-beat-reveal.advent-answer {
+  width: 100%;
+  box-sizing: border-box;
+  color: #7a1020;
+  font-family: var(--font-body);
+  font-weight: var(--font-body-weight, 600);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin: 0;
+  max-width: 100%;
+}
+
+.two-beat-event .two-beat-reveal.advent-answer-short { font-size: 2.6vw; font-size: 2.6cqw; }
+.two-beat-event .two-beat-reveal.advent-answer-medium { font-size: 2.45vw; font-size: 2.45cqw; }
+.two-beat-event .two-beat-reveal.advent-answer-long { font-size: 2.3vw; font-size: 2.3cqw; }
+.two-beat-event .two-beat-reveal.advent-answer-xlong { font-size: 2.1vw; font-size: 2.1cqw; }
+
+.two-beat-event .two-beat-reveal.advent-answer.shown {
+  animation: advent-answer-in 0.45s ease 0.55s both;
+}
+
+@keyframes advent-answer-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.advent-door {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #1d5a3a, #123a27);
+  border: 0.5vw solid #c79a3b; border: 0.5cqw solid #c79a3b;
+  transform-origin: left center;
+  transition: transform 1.6s cubic-bezier(.4,.1,.2,1);
+  backface-visibility: hidden;
+}
+
+.two-beat-advent:has(.two-beat-reveal.shown) .advent-door {
+  transform: rotateY(-105deg);
+}
+
+.advent-number {
+  font-family: var(--font-headline);
+  font-size: 11vw; font-size: 11cqw;
+  font-weight: 700;
+  line-height: 1;
+  color: #f2c46a;
+  text-shadow: 0 0.3vw 0 rgba(0,0,0,0.32); text-shadow: 0 0.3cqw 0 rgba(0,0,0,0.32);
+}
+
+.advent-knob {
+  position: absolute;
+  right: 1.6vw; right: 1.6cqw;
+  top: 50%;
+  width: 1.35vw; width: 1.35cqw;
+  height: 1.35vw; height: 1.35cqw;
+  border-radius: 50%;
+  background: #f2c46a;
+  box-shadow: 0 0 0.5vw rgba(0,0,0,0.35); box-shadow: 0 0 0.5cqw rgba(0,0,0,0.35);
+  transform: translateY(-50%);
+}
+
+.advent-holly {
+  position: absolute;
+  left: 1.2vw; left: 1.2cqw;
+  top: 1vw; top: 1cqw;
+  width: 4.6vw; width: 4.6cqw;
+  height: auto;
+}
+
+.two-beat-advent > .two-beat-source {
+  text-align: center;
+  margin-top: 0;
+}
+
+body.motion-reduced .two-beat-advent:has(.two-beat-reveal:not([hidden])) .advent-door {
+  display: none;
+}
+
+body.motion-reduced .two-beat-event .two-beat-reveal.advent-answer.shown {
+  animation: none;
+  opacity: 1;
 }
 
 /* The cracker pull (C30a, December 2026 - concepts page section 7). Whole
@@ -4604,10 +4773,11 @@ html.ng-page:not([data-theme-ready]) body.nextgen-foyer .ng-shell {
 .moment-godiva-ride .moment-godiva-flight {
   position: absolute;
   left: 0;
-  top: 58%;
-  width: 300px;
-  height: 236px;
+  top: 38%;
+  width: 39.1vw; width: 39.1cqw;
+  height: 54.6vh; height: 54.6cqh;
   opacity: 0;
+  filter: drop-shadow(0 0 18px rgba(244, 231, 181, 0.52)) drop-shadow(0 0 46px rgba(242, 196, 106, 0.28));
 }
 .moment-godiva-ride .moment-godiva-flight svg {
   width: 100%;
@@ -4615,13 +4785,13 @@ html.ng-page:not([data-theme-ready]) body.nextgen-foyer .ng-shell {
   overflow: visible;
 }
 .moment-godiva-ride.riding .moment-godiva-flight {
-  animation: moment-godiva-cross 7.5s linear 0.9s both;
+  animation: moment-godiva-cross 9.5s linear 0.2s both;
 }
 @keyframes moment-godiva-cross {
-  0% { opacity: 0; transform: translate(-340px, 0); }
+  0% { opacity: 0; transform: translate(-48vw, 0); transform: translate(-48cqw, 0); }
   3% { opacity: 1; }
   96% { opacity: 1; }
-  100% { opacity: 0; transform: translate(2260px, -40px); }
+  100% { opacity: 0; transform: translate(118vw, -5vh); transform: translate(118cqw, -5cqh); }
 }
 .moment-godiva-ride .moment-godiva-bob {
   width: 100%;
@@ -4649,7 +4819,14 @@ html.ng-page:not([data-theme-ready]) body.nextgen-foyer .ng-shell {
   display: none;
 }
 .moment-godiva-ride .moment-caption-text {
-  animation-delay: 6s;
+  animation-delay: 0.2s;
+}
+
+/* Reduced motion does not make her vanish: the ride is a large, light still
+   instead of a crossing. */
+body.motion-reduced .moment-godiva-ride .moment-godiva-flight {
+  opacity: 1;
+  transform: translate(30vw, 0); transform: translate(30cqw, 0);
 }
 
 /* ---- reduced motion: the end frame, still ---- */

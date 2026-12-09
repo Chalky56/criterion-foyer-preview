@@ -1178,7 +1178,8 @@
         "eyebrow": "Christmas quiz",
         "setup": "How many gifts in all does the true love give in The Twelve Days of Christmas?",
         "reveal": "364. One for every day of the year, bar one.",
-        "reveal_after_seconds": 8
+        "reveal_after_seconds": 8,
+        "door": 1
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -1198,6 +1199,7 @@
         "setup": "This building's foundation stone was laid in 1884. On which holiday?",
         "reveal": "Easter Tuesday, 15 April. Two Coventry MPs laid stones too.",
         "reveal_after_seconds": 8,
+        "door": 2,
         "footline": "Source: criteriontheatre.co.uk; earlsdon.org.uk"
       },
       "review_status": "approved",
@@ -1218,6 +1220,7 @@
         "setup": "Why did the Methodists move in before their chapel was finished?",
         "reveal": "A gas explosion wrecked their old home, a ribbon-weaving shed.",
         "reveal_after_seconds": 8,
+        "door": 3,
         "footline": "Source: criteriontheatre.co.uk; earlsdon.org.uk"
       },
       "review_status": "approved",
@@ -1239,6 +1242,7 @@
         "setup": "What did this old chapel become during the war?",
         "reveal": "An army base.",
         "reveal_after_seconds": 8,
+        "door": 4,
         "footline": "Source: criteriontheatre.co.uk; earlsdon.org.uk"
       },
       "review_status": "approved",
@@ -1258,7 +1262,8 @@
         "eyebrow": "Christmas quiz",
         "setup": "What makes the bang in a Christmas cracker?",
         "reveal": "A strip of card with a tiny dab of silver fulminate.",
-        "reveal_after_seconds": 8
+        "reveal_after_seconds": 8,
+        "door": 5
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -1278,6 +1283,7 @@
         "setup": "Earlsdon was laid out in 1852 for workers in which Coventry trade?",
         "reveal": "Watchmaking. Even the man who bought this plot made watches.",
         "reveal_after_seconds": 8,
+        "door": 6,
         "footline": "Source: earlsdon.org.uk; criteriontheatre.co.uk"
       },
       "review_status": "approved",
@@ -1299,6 +1305,7 @@
         "setup": "The builder quoted \u00a3800 for this chapel. Was that on budget?",
         "reveal": "About \u00a3300 over. Some things never change.",
         "reveal_after_seconds": 8,
+        "door": 7,
         "footline": "Source: earlsdon.org.uk"
       },
       "review_status": "approved",
@@ -1320,6 +1327,7 @@
         "setup": "In what year did this chapel open as the Criterion Theatre?",
         "reveal": "1961. The members bought it in 1960 and converted it themselves.",
         "reveal_after_seconds": 8,
+        "door": 8,
         "footline": "Source: criteriontheatre.co.uk; Theatres Trust"
       },
       "review_status": "approved",
@@ -1340,6 +1348,7 @@
         "setup": "Who officially opened the Criterion in 1961?",
         "reveal": "S. H. Newshome, boss of the Coventry Theatre, and our patron.",
         "reveal_after_seconds": 8,
+        "door": 9,
         "footline": "Source: criteriontheatre.co.uk"
       },
       "review_status": "approved",
@@ -1361,6 +1370,7 @@
         "setup": "Which Thunderbirds and Doctor Who actor started out on this stage?",
         "reveal": "Ron Cook, our patron since 2004.",
         "reveal_after_seconds": 8,
+        "door": 10,
         "footline": "Source: criteriontheatre.co.uk; Wikipedia"
       },
       "review_status": "approved",
@@ -1380,7 +1390,8 @@
         "eyebrow": "Christmas quiz",
         "setup": "Which German Christmas loaf hides a seam of marzipan?",
         "reveal": "Stollen.",
-        "reveal_after_seconds": 8
+        "reveal_after_seconds": 8,
+        "door": 11
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -1398,7 +1409,8 @@
         "eyebrow": "Christmas quiz",
         "setup": "What does 'wassail' mean, roughly?",
         "reveal": "'Be well' - from the old greeting 'waes hael'.",
-        "reveal_after_seconds": 8
+        "reveal_after_seconds": 8,
+        "door": 12
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -1416,7 +1428,8 @@
         "eyebrow": "Christmas quiz",
         "setup": "Where was 'Silent Night' first sung, in 1818?",
         "reveal": "Oberndorf, Austria - to a guitar.",
-        "reveal_after_seconds": 8
+        "reveal_after_seconds": 8,
+        "door": 13
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -1435,7 +1448,8 @@
         "eyebrow": "Christmas quiz",
         "setup": "Which Coventry carol comes from a medieval play?",
         "reveal": "The Coventry Carol - 'Lully, lullay'.",
-        "reveal_after_seconds": 8
+        "reveal_after_seconds": 8,
+        "door": 14
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -1454,7 +1468,8 @@
         "eyebrow": "Christmas quiz",
         "setup": "How many productions has the Criterion staged since 1955?",
         "reveal": "Over 450. All of them by volunteers.",
-        "reveal_after_seconds": 8
+        "reveal_after_seconds": 8,
+        "door": 15
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -2182,7 +2197,8 @@
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Best Supporting Prop",
-        "body": "And the winner is... The giant star-shaped pork pie (Underdog)."
+        "body": "And the winner is... The giant star-shaped pork pie (Underdog).",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -2201,7 +2217,8 @@
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Most Breakable Performance",
-        "body": "And the winner is... Home-made sugar glass (Underdog)."
+        "body": "And the winner is... Home-made sugar glass (Underdog).",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -2220,7 +2237,8 @@
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Best Performance by a Dog",
-        "body": "And the winner is... Casper, as Spot (Shakespeare in Love)."
+        "body": "And the winner is... Casper, as Spot (Shakespeare in Love).",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -2239,7 +2257,8 @@
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Best Vessel",
-        "body": "And the winner is... The boat the set team built from scratch (Shakespeare in Love)."
+        "body": "And the winner is... The boat the set team built from scratch (Shakespeare in Love).",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -2258,7 +2277,8 @@
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Loudest Bang",
-        "body": "And the winner is... The gunshots in Act II (Popcorn)."
+        "body": "And the winner is... The gunshots in Act II (Popcorn).",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -2277,7 +2297,8 @@
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Best Band Nobody Saw",
-        "body": "And the winner is... The live band, playing offstage (Tommy)."
+        "body": "And the winner is... The live band, playing offstage (Tommy).",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -2296,7 +2317,8 @@
       "content": {
         "eyebrow": "The Golden Gaffer Tape Awards",
         "headline": "Longest and Loudest Fart",
-        "body": "And the winner is... the sound department, for PC Junkin's finest moment (The Unfriend)."
+        "body": "And the winner is... the sound department, for PC Junkin's finest moment (The Unfriend).",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",

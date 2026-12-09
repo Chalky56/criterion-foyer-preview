@@ -1,6 +1,127 @@
 export const FESTIVE_PATTERNS = Object.freeze(["snowflake", "holly", "candy-stripe", "stars", "none"]);
 export const FESTIVE_SCENES = Object.freeze(["rooftops", "coventry", "coventry-moon", "fairy-lights", "tinsel", "moon-horizon", "none"]);
 
+/* C38 approved skyline lighting order (docs/plans/2026-12-08-carols-skyline-lighting-concept.html).
+   [x, y] in the 1920x1080 scene; index is the order the windows light. */
+export const SKYLINE_WINDOWS = Object.freeze([[520, 942], [1252, 902], [60, 940], [880, 944], [1612, 904], [1822, 940], [702, 900], [420, 944], [1380, 942], [1012, 906]]);
+export const SKYLINE_OFF_ORDER = Object.freeze([6, 2, 9, 4, 0, 7, 3, 5]);
+const SKYLINE_GLASS_COLOURS = Object.freeze(["#f2c46a", "#7fb6ff", "#ff7a6b", "#f2c46a", "#7ee08a", "#7fb6ff", "#f2c46a", "#ff7a6b"]);
+
+function lightingPair(lighting, key, fallback) {
+  const pair = Array.isArray(lighting?.[key]) ? lighting[key] : fallback;
+  return { from: Number(pair?.[0]), to: Number(pair?.[1]) };
+}
+
+/* The evening's skyline as a pure function of minutes from curtain. The
+   returned arrays are booleans in lighting order (windows) and pane order
+   (glass); `glass` and `moon` are 0..1 intensities. Invalid input is
+   deliberately inert rather than a guessed halfway state. */
+export function skylineLighting(lighting, minutesFromCurtain) {
+  const count = Math.max(1, Math.min(16, Math.trunc(Number(lighting?.windows) || 0)));
+  const keepOn = Math.max(0, Math.min(count, Math.trunc(Number(lighting?.keep_on) || 0)));
+  const minutes = Number(minutesFromCurtain);
+  const empty = {
+    windowsOn: Array(count).fill(false),
+    panesOn: Array(8).fill(false),
+    glass: 0,
+    pulse: false,
+    moon: 0,
+  };
+  if (!lighting || !Number.isFinite(minutes) || !count) {
+    return empty;
+  }
+  const on = lightingPair(lighting, "windows_on", [-60, -15]);
+  const off = lightingPair(lighting, "windows_off", [150, 180]);
+  const glassOn = lightingPair(lighting, "glass_on", [-60, -15]);
+  const glassPulse = lightingPair(lighting, "glass_pulse", [45, 150]);
+  const glassOff = lightingPair(lighting, "glass_off", [150, 180]);
+  const moonRise = lightingPair(lighting, "moon_rise", [150, 180]);
+  if (minutes <= on.from) {
+    return empty;
+  }
+
+  // The approved order names the eight early extinguishments; any indexes it
+  // does not name (for Carols, 1 and 8) are the keepers. Appending missing
+  // indexes keeps the same answer for Carols while making the rule total for
+  // the schema's 1..16 range.
+  const sequence = [...SKYLINE_OFF_ORDER];
+  for (let i = 0; i < count; i += 1) {
+    if (!sequence.includes(i)) sequence.push(i);
+  }
+  const earlyOffCount = Math.max(0, count - keepOn);
+  const windowsOn = Array.from({ length: count }, (_, i) => {
+    const onAt = on.from + (i + 0.5) * (on.to - on.from) / count;
+    let lit = minutes >= onAt;
+    const offIndex = sequence.indexOf(i);
+    if (offIndex >= 0 && offIndex < earlyOffCount) {
+      const offAt = off.from + (offIndex + 0.5) * (off.to - off.from) / earlyOffCount;
+      if (minutes >= offAt) lit = false;
+    } else if (minutes >= off.to) {
+      lit = false;
+    }
+    return lit;
+  });
+
+  const paneSpan = glassOn.to - glassOn.from;
+  const panesOn = Array.from({ length: 8 }, (_, i) =>
+    minutes >= glassOn.from + (i + 0.5) * paneSpan / 8
+  );
+  let glass = 1;
+  if (minutes >= glassOff.to) {
+    glass = 0;
+  } else if (minutes >= glassOff.from) {
+    glass = Math.max(0, Math.min(1, 1 - (minutes - glassOff.from) / (glassOff.to - glassOff.from)));
+  }
+  const pulse = minutes >= glassPulse.from && minutes < glassPulse.to;
+  let moon = 0;
+  if (minutes >= moonRise.to) {
+    moon = 1;
+  } else if (minutes >= moonRise.from) {
+    moon = Math.max(0, Math.min(1, (minutes - moonRise.from) / (moonRise.to - moonRise.from)));
+  }
+  return {
+    windowsOn,
+    panesOn: panesOn.map(lit => lit && glass > 0),
+    glass,
+    pulse,
+    moon,
+  };
+}
+
+/* Apply a skylineLighting() state to an already-drawn Coventry scene. This
+   deliberately mutates the existing nodes: the card-to-card continuity rule
+   is that the scene is not rebuilt just because a light changes. */
+export function applySkylineLighting(root, state) {
+  if (!root || !state) {
+    return;
+  }
+  const scope = root instanceof SVGElement || root instanceof HTMLElement ? root : null;
+  if (!scope) {
+    return;
+  }
+  scope.querySelectorAll("[data-skyline-window]").forEach(node => {
+    const index = Number(node.dataset.skylineWindow);
+    const lit = state.windowsOn[index] === true;
+    node.dataset.lit = lit ? "true" : "false";
+    node.style.opacity = lit ? "1" : "0";
+  });
+  scope.querySelectorAll("[data-skyline-pane]").forEach(node => {
+    const index = Number(node.dataset.skylinePane);
+    const lit = state.panesOn[index] === true;
+    node.dataset.lit = lit ? "true" : "false";
+    node.style.opacity = lit ? String(Math.max(0, Math.min(1, 0.9 * state.glass))) : "0";
+  });
+  scope.querySelectorAll("[data-skyline-glass]").forEach(node => {
+    node.classList.toggle("festive-glass-pulse", state.pulse === true);
+    node.dataset.glass = String(state.glass);
+  });
+  scope.querySelectorAll("[data-skyline-moon]").forEach(node => {
+    const drop = Math.round((1 - Math.max(0, Math.min(1, state.moon))) * 760);
+    node.dataset.moon = String(state.moon);
+    node.style.transform = `translateY(${drop}px)`;
+  });
+}
+
 const warnedFestive = new Set();
 
 function warnOnce(message) {
@@ -93,7 +214,7 @@ export function godivaSvg(fill, x, y, s) {
 
 /* Exported for the moment layer (C35): the coventry-lights and godiva-ride
    moments repaint this skyline across the whole stage. */
-export function coventrySceneMarkup(ground, moon = false) {
+export function coventrySceneMarkup(ground, moon = false, lighting = null) {
   const dark = shade(ground, -0.48);
   const mid = shade(ground, -0.3);
   const spires = [
@@ -116,15 +237,24 @@ export function coventrySceneMarkup(ground, moon = false) {
     x += w;
   }
   terraces += "M130 1000V938h220V1000Z";
-  const glassColours = ["#f2c46a", "#7fb6ff", "#ff7a6b", "#f2c46a", "#7ee08a", "#7fb6ff", "#f2c46a", "#ff7a6b"];
-  const glass = glassColours.map((c, i) => `<rect x="${1530 + i * 24}" y="760" width="6" height="64" fill="${c}" opacity="0.85"/>`).join("");
+  const lightingActive = Boolean(lighting);
+  const glassColours = SKYLINE_GLASS_COLOURS;
+  const glass = lightingActive
+    ? glassColours.map((c, i) => `<rect class="festive-glass-pane" data-skyline-pane="${i}" x="${1530 + i * 24}" y="760" width="6" height="64" fill="${c}" style="color:${c}" opacity="0"/>`).join("")
+    : glassColours.map((c, i) => `<rect x="${1530 + i * 24}" y="760" width="6" height="64" fill="${c}" opacity="0.85"/>`).join("");
   const windowSpots = [[60, 904, ""], [520, 908, " festive-window-b"], [880, 902, " festive-window-c"], [1240, 906, ""], [1610, 900, " festive-window-b"], [1820, 904, " festive-window-c"]];
-  const windows = windowSpots.map(([x, y, cls]) => `<rect class="festive-window${cls}" x="${x}" y="${y}" width="16" height="20"/>`).join("");
+  const windows = lightingActive
+    ? SKYLINE_WINDOWS.slice(0, Math.max(1, Math.min(SKYLINE_WINDOWS.length, Number(lighting.windows) || SKYLINE_WINDOWS.length)))
+      .map(([x, y], i) => `<rect class="festive-skyline-window" data-skyline-window="${i}" x="${x}" y="${y}" width="16" height="20" opacity="0"/>`).join("")
+    : windowSpots.map(([x, y, cls]) => `<rect class="festive-window${cls}" x="${x}" y="${y}" width="16" height="20"/>`).join("");
   // coventry-moon (last orders): the moon-horizon crescent and stars above the spires.
-  const sky = moon ? `<circle class="festive-moon" cx="1640" cy="170" r="76" fill="#f4e7b5"/><circle cx="1668" cy="153" r="68" fill="${ground}"/>
-      <g fill="#dbe4ff"><circle class="festive-star" cx="1440" cy="130" r="4"/><circle class="festive-star festive-star-b" cx="1780" cy="280" r="3.4"/>
+  const stars = moon ? `<g fill="#dbe4ff"><circle class="festive-star" cx="1440" cy="130" r="4"/><circle class="festive-star festive-star-b" cx="1780" cy="280" r="3.4"/>
         <circle class="festive-star festive-star-c" cx="1535" cy="260" r="3"/><circle class="festive-star festive-star-b" cx="1840" cy="140" r="3"/>
         <circle class="festive-star festive-star-c" cx="1250" cy="200" r="3"/></g>` : "";
+  const sky = lightingActive
+    ? `<g class="festive-moon-group" data-skyline-moon style="transform:translateY(760px)"><circle class="festive-moon" cx="1640" cy="170" r="76" fill="#f4e7b5"/><circle cx="1668" cy="153" r="68" fill="${ground}"/></g>${stars}`
+    : (moon ? `<circle class="festive-moon" cx="1640" cy="170" r="76" fill="#f4e7b5"/><circle cx="1668" cy="153" r="68" fill="${ground}"/>
+      ${stars}` : "");
   return `<svg class="festive-scene festive-scene-coventry${moon ? " festive-scene-coventry-moon" : ""}" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
       ${sky}
       <path d="M0 900V836h90v-30h40V900Z M330 900V836h80v44h60V900Z M1780 900v-70h60v-24h80V900Z" fill="${mid}"/>
@@ -132,15 +262,15 @@ export function coventrySceneMarkup(ground, moon = false) {
       <path class="festive-ruins" fill-rule="evenodd" d="${ruin}" fill="${dark}"/>
       <path d="${terraces}" fill="${dark}"/>
       ${godivaSvg(dark, 236, 880, 1.5)}
-      <g class="festive-glass">${glass}</g>
+      <g class="festive-glass"${lightingActive ? " data-skyline-glass" : ""}>${glass}</g>
       <g fill="#f2c46a">${windows}</g>
       <path d="M0 990q240-50 480 0t480 0t480 0t480 0v90H0z" fill="#e9eef6"/>
     </svg>`;
 }
 
-function sceneMarkup(name, ground) {
+function sceneMarkup(name, ground, lighting = null) {
   if (name === "coventry" || name === "coventry-moon") {
-    return coventrySceneMarkup(ground, name === "coventry-moon");
+    return coventrySceneMarkup(ground, name === "coventry-moon", lighting);
   }
   if (name === "rooftops") {
     return `<svg class="festive-scene festive-scene-rooftops" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
@@ -254,6 +384,11 @@ export function createFestiveLayer(ambient) {
   canvas.className = "festive-snow-canvas";
   root.appendChild(canvas);
   ambient.appendChild(root);
+  // The fly-by must be able to stack above the stage. It cannot do that from
+  // inside .ng-ambient (z-index 1, with opacity forming a stacking context),
+  // so only the airborne overlay is reparented to the shell; the skyline,
+  // pattern and snow stay ambient as before.
+  const flybyHost = ambient.closest?.(".ng-shell") || ambient;
 
   let config = null;
   let moodId = null;
@@ -268,6 +403,30 @@ export function createFestiveLayer(ambient) {
   // C35: a big moment suppresses fly-by starts for its run plus 30 s either
   // side; suppressFlyby(ms) extends the blackout window.
   let flybyBlockedUntil = 0;
+  // C38: minutes-from-curtain is owned by the engine (it knows preview pins
+  // and the simulated clock). The layer only reads the callback once a
+  // second and mutates the existing skyline nodes.
+  let lightingMinutesSource = null;
+
+  function currentLightingState() {
+    if (!config?.lighting) {
+      return null;
+    }
+    const minutes = typeof lightingMinutesSource === "function"
+      ? lightingMinutesSource()
+      : lightingMinutesSource;
+    if (!Number.isFinite(Number(minutes))) {
+      return null;
+    }
+    return skylineLighting(config.lighting, Number(minutes));
+  }
+
+  function applyLightingState() {
+    const state = currentLightingState();
+    if (state) {
+      applySkylineLighting(staticRoot, state);
+    }
+  }
 
   function currentMoodConfig() {
     if (!config || phase !== "event" || !moodId) return null;
@@ -297,7 +456,7 @@ export function createFestiveLayer(ambient) {
     const mood = currentMoodConfig();
     const motifs = validMotifs(mood);
     const ground = mood?.ground || "#02101E";
-    const key = JSON.stringify({ moodId, phase, mood, snowline: config.snowline === true });
+    const key = JSON.stringify({ moodId, phase, mood, snowline: config.snowline === true, lighting: Boolean(config.lighting) });
     if (key === staticKey) return;
     staticKey = key;
     staticRoot.innerHTML = "";
@@ -315,7 +474,7 @@ export function createFestiveLayer(ambient) {
       holder.innerHTML = `<svg viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs>${pattern}</defs><rect width="1920" height="1080" fill="url(#festive-pattern)"/></svg>`;
       staticRoot.appendChild(holder);
     }
-    const scene = sceneMarkup(motifs.scene, ground);
+    const scene = sceneMarkup(motifs.scene, ground, config.lighting || null);
     if (scene) {
       const holder = document.createElement("div");
       holder.className = "festive-scene-layer";
@@ -328,6 +487,17 @@ export function createFestiveLayer(ambient) {
       holder.className = "festive-snowline-layer";
       holder.innerHTML = snowlineMarkup();
       staticRoot.appendChild(holder);
+    }
+    const lighting = currentLightingState();
+    if (lighting) {
+      applySkylineLighting(staticRoot, lighting);
+    }
+  }
+
+  function lightingTick() {
+    const lighting = currentLightingState();
+    if (lighting) {
+      applySkylineLighting(staticRoot, lighting);
     }
   }
 
@@ -416,7 +586,7 @@ export function createFestiveLayer(ambient) {
     node.dataset.direction = "left-to-right";
     node.innerHTML = `<div class="festive-flyby-bob">${flybySvg()}</div>`;
     node.addEventListener("animationend", removeFlyby, { once: true });
-    root.appendChild(node);
+    flybyHost.appendChild(node);
     flybyActive = node;
     window.setTimeout(() => {
       if (flybyActive === node) removeFlyby();
@@ -425,15 +595,16 @@ export function createFestiveLayer(ambient) {
   }
 
   const flybyTimer = window.setInterval(() => startFlyby(false), 1000);
+  const lightingTimer = window.setInterval(lightingTick, 1000);
 
   return {
-    update({ theme, mood = null, phase: nextPhase = null, reducedMotion = false } = {}) {
+    update({ theme, mood = null, phase: nextPhase = null, reducedMotion = false, lightingMinutes = null } = {}) {
       config = theme?.festive || null;
       moodId = mood;
       phase = nextPhase;
       reduced = reducedMotion === true;
+      lightingMinutesSource = lightingMinutes;
       document.body.classList.toggle("festive-snowline-active", config?.snowline === true);
-      staticKey = "";
       renderStatic();
       configureSnow();
       if (!config?.flyby || reduced) removeFlyby();
@@ -463,6 +634,7 @@ export function createFestiveLayer(ambient) {
     },
     destroy() {
       window.clearInterval(flybyTimer);
+      window.clearInterval(lightingTimer);
       stopSnow();
       removeFlyby();
       root.remove();

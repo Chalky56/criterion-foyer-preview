@@ -15,7 +15,7 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
 }
 </script>
 <title>Criterion Foyer Display</title>
-<link rel="stylesheet" href="style.css?v=20261210lights">
+<link rel="stylesheet" href="style.css?v=20261209snags">
 </head>
 <body class="nextgen-foyer" data-phase="preshow">
 <div class="ng-shell">
@@ -37,13 +37,13 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
 </div>
 
 <script type="module">
-  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261210lights";
-  import { loadTheme } from "./js/theme-loader.js?v=20261210lights";
-  import { Scheduler } from "./js/scheduler.js?v=20261210lights";
-  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods, eventMomentSchedule, ctxNow } from "./js/slide-templates.js?v=20261210lights";
-  import { createFestiveLayer } from "./js/festive-layer.js?v=20261210lights";
-  import { createMomentLayer, audioWindowOpen, MOMENT_KINDS, primeMomentAudio } from "./js/moment-layer.js?v=20261210lights";
-  import { createClock } from "./js/clock.js?v=20261210lights";
+  import { getActiveShow, getVisitingCompany, startShowPolling } from "./js/show-resolver.js?v=20261209snags";
+  import { loadTheme } from "./js/theme-loader.js?v=20261209snags";
+  import { Scheduler } from "./js/scheduler.js?v=20261209snags";
+  import { renderSlideHTML, canRenderSlide, holdingState, holdingWindows, performanceState, performanceDefaultPlaylist, eventMood, eventMoodWindows, eventItemMoods, eventMomentSchedule, ctxNow } from "./js/slide-templates.js?v=20261209snags";
+  import { createFestiveLayer } from "./js/festive-layer.js?v=20261209snags";
+  import { createMomentLayer, audioWindowOpen, MOMENT_KINDS, primeMomentAudio } from "./js/moment-layer.js?v=20261209snags";
+  import { createClock } from "./js/clock.js?v=20261209snags";
 
   const params = new URLSearchParams(window.location.search);
   const dwellSeconds = params.get("dwell");

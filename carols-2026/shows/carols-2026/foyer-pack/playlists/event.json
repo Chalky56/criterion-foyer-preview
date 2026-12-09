@@ -36,13 +36,23 @@
       "teaser",
       "joke",
       "past",
+      "clip",
       "quiz",
       "lookback",
-      "fact",
       "joke",
+      "fact",
+      "awards",
+      "clip",
+      "joke",
+      "past",
+      "quiz",
+      "lookback",
+      "clip",
+      "joke",
+      "fact",
       "awards",
       "thanks",
-      "clip"
+      "lookback"
     ]
   },
   "items": [
@@ -60,7 +70,8 @@
       "content": {
         "eyebrow": "Tonight at the Criterion",
         "headline": "The Christmas Cracker",
-        "body": "Carols from 20:00. The bar is open all evening."
+        "body": "Carols from about 20:00. The bar is open all evening.",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -80,7 +91,8 @@
       "content": {
         "eyebrow": "From everyone at the Criterion",
         "headline": "Merry Christmas",
-        "body": "Find a seat, find a friend, and save your best high note for later."
+        "body": "Find a seat, find a friend, and save your best high note for later.",
+        "footline": ""
       },
       "video": "videos/merry-christmas-v4.webm",
       "poster": "videos/merry-christmas-v4.jpg",
@@ -271,7 +283,7 @@
       "content": {
         "eyebrow": "Tonight at the Criterion",
         "headline": "The Christmas Cracker",
-        "body": "Carols from 20:00 in the auditorium. The bar is open all night."
+        "body": "Carols from about 20:00 in the auditorium. The bar is open all night."
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -306,7 +318,8 @@
       "content": {
         "eyebrow": "Before we start",
         "headline": "The bar is open",
-        "body": "Poured, as always, by volunteers. Be nice to them. They know where the mulled wine is."
+        "body": "Poured, as always, by volunteers. Be nice to them. They know where the mulled wine is.",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -318,7 +331,8 @@
       "template": "did-you-know-criterion",
       "tag": "teaser",
       "mood": [
-        "warm-up"
+        "warm-up",
+        "arrivals"
       ],
       "dwell_seconds": 15,
       "content": {
@@ -335,14 +349,16 @@
       "template": "feature",
       "tag": "teaser",
       "mood": [
-        "warm-up"
+        "warm-up",
+        "arrivals"
       ],
       "source": "assets/archive/meet-a-body-1955.jpg",
       "dwell_seconds": 15,
       "content": {
         "eyebrow": "Coming up later",
         "headline": "Christmas Past",
-        "body": "Seventy years of the Criterion, decade by decade. Spot anyone you know?"
+        "body": "Seventy years of the Criterion, decade by decade. Spot anyone you know?",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7)."
@@ -353,7 +369,8 @@
       "template": "two-beat",
       "tag": "teaser",
       "mood": [
-        "warm-up"
+        "warm-up",
+        "arrivals"
       ],
       "dwell_seconds": 15,
       "content": {
@@ -371,7 +388,8 @@
       "template": "two-beat",
       "tag": "teaser",
       "mood": [
-        "warm-up"
+        "warm-up",
+        "arrivals"
       ],
       "dwell_seconds": 15,
       "content": {
@@ -390,7 +408,7 @@
       "tag": "teaser",
       "mood": [
         "warm-up",
-        "main"
+        "arrivals"
       ],
       "dwell_seconds": 12,
       "content": {
@@ -1705,10 +1723,11 @@
       "source": "assets/archive/meet-a-body-1955.jpg",
       "dwell_seconds": 14,
       "content": {
-        "eyebrow": "Christmas Past: the 1950s",
+        "eyebrow": "Christmas Past",
         "headline": "Meet A Body, 1955",
         "year": "1955",
-        "body": "Where the archive begins. Directed by Geoff Bennett, who also played Sir Gregory Upshott."
+        "body": "Where the archive begins. Directed by Geoff Bennett, who also played Sir Gregory Upshott.",
+        "footline": ""
       },
       "archive": true,
       "review_status": "approved",
@@ -1928,7 +1947,7 @@
       ],
       "dwell_seconds": 14,
       "content": {
-        "eyebrow": "Christmas Past: the 2020s",
+        "eyebrow": "Christmas Past",
         "headline": "Midsummer, 2022",
         "year": "2022",
         "body": "\u201cA set that got crazier by the day, right up to opening night.\u201d Mandy Sutton, set designer"
@@ -1944,15 +1963,18 @@
       "template": "feature",
       "tag": "lookback",
       "mood": [
+        "warm-up",
         "arrivals",
-        "main"
+        "main",
+        "last-orders"
       ],
       "source": "assets/posters/tommy-2026.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "2026: January",
         "headline": "The Who's Tommy",
-        "body": "Debra Relton Elves directed, with a live band hidden offstage."
+        "body": "Debra Relton Elves directed, with a live band hidden offstage.",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -1964,15 +1986,18 @@
       "template": "feature",
       "tag": "lookback",
       "mood": [
+        "warm-up",
         "arrivals",
-        "main"
+        "main",
+        "last-orders"
       ],
       "source": "assets/posters/the-unfriend-2026.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "2026: March",
         "headline": "The Unfriend",
-        "body": "Steven Moffat's comedy of very bad manners, directed by John Ruscoe. Reviewers loved the new side screens."
+        "body": "Steven Moffat's comedy of very bad manners, directed by John Ruscoe. Reviewers loved the new side screens.",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -1984,6 +2009,8 @@
       "template": "feature",
       "tag": "lookback",
       "mood": [
+        "warm-up",
+        "arrivals",
         "main",
         "last-orders"
       ],
@@ -1991,7 +2018,8 @@
       "content": {
         "eyebrow": "2026: May",
         "headline": "Springboard Festival",
-        "body": "A week of new work, then the fastest strike in Earlsdon."
+        "body": "A week of new work, then the fastest strike in Earlsdon.",
+        "footline": ""
       },
       "video": "videos/springboard-strike-timelapse-v2.webm",
       "poster": "videos/springboard-strike-timelapse-v2.jpg",
@@ -2005,15 +2033,18 @@
       "template": "feature",
       "tag": "lookback",
       "mood": [
+        "warm-up",
         "arrivals",
-        "main"
+        "main",
+        "last-orders"
       ],
       "source": "assets/posters/popcorn-2026.jpg",
       "dwell_seconds": 14,
       "content": {
         "eyebrow": "2026: June",
         "headline": "Popcorn",
-        "body": "Ben Elton's dark comedy, directed by Dean Sheridan. One scene played live on a TV screen."
+        "body": "Ben Elton's dark comedy, directed by Dean Sheridan. One scene played live on a TV screen.",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -2025,14 +2056,18 @@
       "template": "feature",
       "tag": "lookback",
       "mood": [
-        "main"
+        "warm-up",
+        "arrivals",
+        "main",
+        "last-orders"
       ],
       "source": "assets/posters/lovett-tour-poster.jpg",
       "dwell_seconds": 13,
       "content": {
         "eyebrow": "2026: August",
         "headline": "Lovett",
-        "body": "Boondog Theatre came to visit, with Jamie Firth directing. We kept the pies."
+        "body": "Boondog Theatre came to visit, with Jamie Firth directing. We kept the pies.",
+        "footline": ""
       },
       "review_status": "approved",
       "_approval": "David, 4 Dec 2026: show cards as they will look. Jon Elves and Chris Firth still see the preview before the night (design note D7).",
@@ -2044,6 +2079,7 @@
       "template": "photo-set",
       "tag": "lookback",
       "mood": [
+        "warm-up",
         "arrivals",
         "main",
         "last-orders"
@@ -2105,7 +2141,10 @@
       "template": "photo-set",
       "tag": "lookback",
       "mood": [
-        "main"
+        "warm-up",
+        "arrivals",
+        "main",
+        "last-orders"
       ],
       "dwell_seconds": 13,
       "content": {
@@ -2133,6 +2172,7 @@
       "tag": "lookback",
       "mood": [
         "warm-up",
+        "arrivals",
         "main",
         "last-orders"
       ],
@@ -2172,6 +2212,8 @@
       "template": "did-you-know-criterion",
       "tag": "lookback",
       "mood": [
+        "warm-up",
+        "arrivals",
         "main",
         "last-orders"
       ],
@@ -2331,6 +2373,7 @@
       "tag": "clip",
       "mood": [
         "warm-up",
+        "arrivals",
         "main",
         "last-orders"
       ],
@@ -2338,7 +2381,8 @@
       "content": {
         "eyebrow": "Thank you",
         "headline": "Set builders, unite",
-        "body": "Built by volunteers, one screw at a time. Fancy joining them in 2027?"
+        "body": "Built by volunteers, one screw at a time. Fancy joining them in 2027?",
+        "footline": ""
       },
       "video": "videos/set-builders-unite-v2.webm",
       "poster": "videos/set-builders-unite-v2.jpg",
@@ -2353,13 +2397,16 @@
       "tag": "clip",
       "mood": [
         "warm-up",
-        "main"
+        "arrivals",
+        "main",
+        "last-orders"
       ],
       "dwell_seconds": 10,
       "content": {
         "eyebrow": "Tonight",
         "headline": "Pull a cracker",
-        "body": "Cross your arms, pull together, and whoever wins the hat wears the hat."
+        "body": "Cross your arms, pull together, and whoever wins the hat wears the hat.",
+        "footline": ""
       },
       "video": "videos/cracker-pull.webm",
       "poster": "videos/cracker-pull.jpg",
@@ -2372,13 +2419,17 @@
       "template": "feature",
       "tag": "clip",
       "mood": [
-        "main"
+        "warm-up",
+        "arrivals",
+        "main",
+        "last-orders"
       ],
       "dwell_seconds": 10,
       "content": {
         "eyebrow": "Tonight",
         "headline": "Somebody's had a mulled wine",
-        "body": "One mulled wine and he thinks he can reach the descant. So can you."
+        "body": "One mulled wine and he thinks he can reach the descant. So can you.",
+        "footline": ""
       },
       "video": "videos/snowman-dance.webm",
       "poster": "videos/snowman-dance.jpg",
@@ -2391,14 +2442,17 @@
       "template": "feature",
       "tag": "clip",
       "mood": [
+        "warm-up",
         "arrivals",
-        "main"
+        "main",
+        "last-orders"
       ],
       "dwell_seconds": 10,
       "content": {
         "eyebrow": "Tonight",
         "headline": "Dashing through the foyer",
-        "body": "Mind the antlers on your way to the bar."
+        "body": "Mind the antlers on your way to the bar.",
+        "footline": ""
       },
       "video": "videos/reindeer-trot.webm",
       "poster": "videos/reindeer-trot.jpg",
@@ -2412,13 +2466,16 @@
       "tag": "clip",
       "mood": [
         "warm-up",
+        "arrivals",
+        "main",
         "last-orders"
       ],
       "dwell_seconds": 12,
       "content": {
         "eyebrow": "Merry Christmas",
         "headline": "Come in from the cold",
-        "body": "Shake off the snow, get a drink in, and join the next carol."
+        "body": "Shake off the snow, get a drink in, and join the next carol.",
+        "footline": ""
       },
       "video": "videos/snow-doors.webm",
       "poster": "videos/snow-doors.jpg",
@@ -2432,13 +2489,16 @@
       "tag": "clip",
       "mood": [
         "warm-up",
-        "main"
+        "arrivals",
+        "main",
+        "last-orders"
       ],
       "dwell_seconds": 10,
       "content": {
         "eyebrow": "Spotted tonight",
         "headline": "Someone's checking the guttering",
-        "body": "He's checking the roof. We're checking the singing. Louder, please!"
+        "body": "He's checking the roof. We're checking the singing. Louder, please!",
+        "footline": ""
       },
       "video": "videos/santa-roof.webm",
       "poster": "videos/santa-roof.jpg",
@@ -2452,13 +2512,17 @@
       "template": "feature",
       "tag": "clip",
       "mood": [
-        "main"
+        "warm-up",
+        "arrivals",
+        "main",
+        "last-orders"
       ],
       "dwell_seconds": 10,
       "content": {
         "eyebrow": "Spotted tonight",
         "headline": "Our Chair, living up to his name",
-        "body": "Small hat, big heart. Merry Christmas, Jon."
+        "body": "Small hat, big heart. Merry Christmas, Jon.",
+        "footline": ""
       },
       "video": "videos/jon-elf.webm",
       "poster": "videos/jon-elf.jpg",
@@ -2486,6 +2550,7 @@
       "template": "bar-stays-open",
       "tag": "thanks",
       "mood": [
+        "arrivals",
         "main",
         "last-orders"
       ],
@@ -2502,6 +2567,7 @@
       "template": "criterion-charity",
       "tag": "thanks",
       "mood": [
+        "arrivals",
         "main",
         "last-orders"
       ],

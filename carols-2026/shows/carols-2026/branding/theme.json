@@ -120,7 +120,7 @@
         "first_at_minutes": 10,
         "every_minutes": 20,
         "duration_seconds": 12,
-        "sound": "chime",
+        "sound": "hooves",
         "caption": "Welcome to the Christmas Cracker"
       },
       "arrivals": {

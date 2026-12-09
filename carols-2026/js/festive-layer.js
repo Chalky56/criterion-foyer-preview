@@ -56,8 +56,6 @@ export function skylineLighting(lighting, minutesFromCurtain) {
     if (offIndex >= 0 && offIndex < earlyOffCount) {
       const offAt = off.from + (offIndex + 0.5) * (off.to - off.from) / earlyOffCount;
       if (minutes >= offAt) lit = false;
-    } else if (minutes >= off.to) {
-      lit = false;
     }
     return lit;
   });
@@ -116,9 +114,11 @@ export function applySkylineLighting(root, state) {
     node.dataset.glass = String(state.glass);
   });
   scope.querySelectorAll("[data-skyline-moon]").forEach(node => {
-    const drop = Math.round((1 - Math.max(0, Math.min(1, state.moon))) * 760);
+    const moon = Math.max(0, Math.min(1, state.moon));
+    const drop = Math.round((1 - moon) * 760);
     node.dataset.moon = String(state.moon);
     node.style.transform = `translateY(${drop}px)`;
+    node.style.display = moon > 0 ? "inline" : "none";
   });
 }
 
@@ -147,6 +147,40 @@ function shade(value, amount) {
   return `#${mixed.map(channel => channel.toString(16).padStart(2, "0")).join("")}`;
 }
 
+const HOLLY_LEAF_PATH = "M0 0 L7.7 -4.0 L15.3 -11.3 L23.0 -8.1 L30.7 -11.3 L38.3 -4.0 L46.0 -0.0 L38.3 4.0 L30.7 11.3 L23.0 8.1 L15.3 11.3 L7.7 4.0 L0.0 0.0Z";
+const HOLLY_SPRIGS = Object.freeze([
+  [247, 137, 53, 1.06], [457, 86, 125, 0.88], [383, 274, 44, 0.93],
+  [77, 365, 358, 1.17], [312, 569, 174, 0.98], [665, 70, 37, 0.79],
+  [589, 225, 95, 0.92], [78, 172, 58, 1.16], [548, 487, 342, 0.76],
+  [454, 676, 53, 1.01], [56, 600, 10, 1.02],
+]);
+const HOLLY_LOOSE_BERRIES = Object.freeze([
+  ["380", "705", "2.8"], ["501", "188", "2.1"], ["120", "556", "2.3"],
+  ["561", "237", "1.8"], ["584", "709", "2.8"], ["580", "589", "2.6"],
+  ["163", "373", "2.0"], ["21", "20", "1.9"], ["187", "499", "2.9"],
+  ["322", "675", "3.0"], ["688", "263", "1.8"], ["163", "142", "1.8"],
+  ["449", "648", "2.8"], ["345", "470", "2.7"], ["61", "476", "2.9"],
+  ["563", "540", "2.2"], ["129", "568", "2.0"], ["577", "700", "2.1"],
+  ["289", "682", "2.6"], ["122", "91", "1.7"], ["651", "581", "1.7"],
+  ["595", "706", "2.5"], ["252", "395", "1.7"], ["10", "699", "2.5"],
+  ["379", "672", "2.2"], ["628", "595", "1.8"],
+]);
+
+function hollyPatternMarkup(dark, light) {
+  const sprigs = [];
+  for (const [x, y, angle, scale] of HOLLY_SPRIGS) {
+    for (const dx of [-720, 0, 720]) {
+      for (const dy of [-720, 0, 720]) {
+        sprigs.push(`<g transform="translate(${x + dx} ${y + dy}) rotate(${angle}) scale(${scale})"><path d="${HOLLY_LEAF_PATH}" fill="${light}" transform="rotate(-28)"/><path d="${HOLLY_LEAF_PATH}" fill="${light}" transform="rotate(28) scale(.92)"/><path d="${HOLLY_LEAF_PATH}" fill="${dark}" transform="rotate(180) scale(.6)" opacity=".8"/><circle cx="-4" cy="-3" r="6" fill="#6a2a2a"/><circle cx="5" cy="2" r="6" fill="#6a2a2a"/><circle cx="-3" cy="7" r="5.5" fill="#6a2a2a"/></g>`);
+      }
+    }
+  }
+  const loose = HOLLY_LOOSE_BERRIES.map(([x, y, radius]) =>
+    `<circle cx="${x}" cy="${y}" r="${radius}" fill="#6a2a2a" opacity=".55"/>`
+  ).join("");
+  return `<pattern id="festive-pattern" width="720" height="720" patternUnits="userSpaceOnUse">${sprigs.join("")}${loose}</pattern>`;
+}
+
 function patternMarkup(name, ground) {
   const dark = shade(ground, -0.12);
   const light = shade(ground, 0.01);
@@ -158,10 +192,7 @@ function patternMarkup(name, ground) {
     </pattern>`;
   }
   if (name === "holly") {
-    return `<pattern id="festive-pattern" width="90" height="90" patternUnits="userSpaceOnUse">
-      <g transform="translate(2,2)"><path d="M28 46q10-18 17 0q7-18 17 0q-11 7-17 18q-6-11-17-18z" fill="${dark}"/><circle cx="45" cy="43" r="4" fill="#592424"/></g>
-      <path d="M28 46q10-18 17 0q7-18 17 0q-11 7-17 18q-6-11-17-18z" fill="${light}"/><circle cx="45" cy="43" r="4" fill="#6a2a2a"/>
-    </pattern>`;
+    return hollyPatternMarkup(dark, light);
   }
   if (name === "candy-stripe") {
     return `<pattern id="festive-pattern" width="76" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
@@ -233,10 +264,10 @@ export function coventrySceneMarkup(ground, moon = false, lighting = null) {
     const w = widths[i % widths.length];
     const h = heights[i % heights.length];
     // Leave an open square (x 130-350) so Lady Godiva stands against the sky.
-    if (x + w <= 130 || x >= 350) terraces += `M${x} 1000V${930 - h}l${w / 2} -26l${w / 2} 26V1000Z`;
+    if (x + w <= 130 || x >= 350) terraces += `M${x} 1020V${930 - h}l${w / 2} -26l${w / 2} 26V1020Z`;
     x += w;
   }
-  terraces += "M130 1000V938h220V1000Z";
+  terraces += "M130 1020V938h220V1020Z";
   const lightingActive = Boolean(lighting);
   const glassColours = SKYLINE_GLASS_COLOURS;
   const glass = lightingActive
@@ -252,7 +283,7 @@ export function coventrySceneMarkup(ground, moon = false, lighting = null) {
         <circle class="festive-star festive-star-c" cx="1535" cy="260" r="3"/><circle class="festive-star festive-star-b" cx="1840" cy="140" r="3"/>
         <circle class="festive-star festive-star-c" cx="1250" cy="200" r="3"/></g>` : "";
   const sky = lightingActive
-    ? `<g class="festive-moon-group" data-skyline-moon style="transform:translateY(760px)"><circle class="festive-moon" cx="1640" cy="170" r="76" fill="#f4e7b5"/><circle cx="1668" cy="153" r="68" fill="${ground}"/></g>${stars}`
+    ? `<defs><clipPath id="festive-sky-clip"><rect x="0" y="0" width="1920" height="900"/></clipPath></defs><g clip-path="url(#festive-sky-clip)"><g class="festive-moon-group" data-skyline-moon style="transform:translateY(760px);display:none"><circle class="festive-moon" cx="1640" cy="170" r="76" fill="#f4e7b5"/><circle cx="1668" cy="153" r="68" fill="${ground}"/></g></g>${stars}`
     : (moon ? `<circle class="festive-moon" cx="1640" cy="170" r="76" fill="#f4e7b5"/><circle cx="1668" cy="153" r="68" fill="${ground}"/>
       ${stars}` : "");
   return `<svg class="festive-scene festive-scene-coventry${moon ? " festive-scene-coventry-moon" : ""}" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
@@ -264,7 +295,7 @@ export function coventrySceneMarkup(ground, moon = false, lighting = null) {
       ${godivaSvg(dark, 236, 880, 1.5)}
       <g class="festive-glass"${lightingActive ? " data-skyline-glass" : ""}>${glass}</g>
       <g fill="#f2c46a">${windows}</g>
-      <path d="M0 990q240-50 480 0t480 0t480 0t480 0v90H0z" fill="#e9eef6"/>
+      <path d="M0 1015q240-50 480 0t480 0t480 0t480 0v65H0z" fill="#e9eef6"/>
     </svg>`;
 }
 
@@ -280,7 +311,7 @@ function sceneMarkup(name, ground, lighting = null) {
         <rect class="festive-window festive-window-c" x="1090" y="850" width="24" height="28"/><rect class="festive-window festive-window-b" x="1400" y="870" width="20" height="26"/>
         <rect class="festive-window festive-window-c" x="1665" y="842" width="22" height="28"/>
       </g>
-      <path d="M0 990q240-50 480 0t480 0t480 0t480 0v90H0z" fill="#e9eef6"/>
+      <path d="M0 1015q240-50 480 0t480 0t480 0t480 0v65H0z" fill="#e9eef6"/>
     </svg>`;
   }
   if (name === "fairy-lights") {
